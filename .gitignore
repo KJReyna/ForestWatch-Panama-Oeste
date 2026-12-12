@@ -1,0 +1,9 @@
+# Dependencias y datos locales — NO subir
+node_modules/
+server/data/
+.env
+__pycache__/
+*.pyc
+.tmp/
+.freebuff/
+*.db

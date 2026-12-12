@@ -1,0 +1,13 @@
+{
+  "name": "forestwatch-panama",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ForestWatch Panamá: reportes ciudadanos y verificación de pérdida de cobertura forestal.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

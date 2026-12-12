@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForestWatch Panamá — Documento Informativo Digital</title>
+<style>
+:root{--ink:#17301f;--green:#1e5c3a;--soft:#4a6b57;--bg:#f4f8f3;--card:#ffffff;--line:#d7e6d5}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--green);color:#fff;padding:44px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:38px} header p{margin:4px 0;opacity:.92}
+.wrap{max-width:1020px;margin:0 auto;padding:24px 18px 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.kpi b{display:block;font-size:30px;color:var(--green)} .kpi span{color:var(--soft)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+h2{color:var(--green);margin-top:0} table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:9px;text-align:left} th{background:#e7f1e4}
+td.n,th.n{text-align:right} .fig{text-align:center} .fig img{max-width:100%;border-radius:10px}
+.fig figcaption{color:var(--soft);font-size:14px;margin-top:6px}
+.note{background:#eef6ec;border-left:5px solid var(--green);padding:12px 16px;border-radius:8px}
+.badge{display:inline-block;background:#e7f1e4;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px}
+footer{text-align:center;color:var(--soft);padding:24px}
+@media print{body{background:#fff} section,.kpi{break-inside:avoid}}
+</style></head><body>
+<header><h1>ForestWatch Panamá</h1>
+<p><b>Documento Informativo Digital</b> · Vigilancia de la cobertura vegetal de Panamá Oeste</p>
+<p>Datos reales Sentinel-2 (2023 vs 2025) · Autores: [nombres] · [Asignatura] · 2026</p></header>
+<div class="wrap">
+<div class="kpis">
+<div class="kpi"><b>4.458 ha</b><span>área analizada</span></div>
+<div class="kpi"><b>27</b><span>alertas</span></div>
+<div class="kpi"><b>52,69 ha</b><span>pérdida detectada</span></div>
+<div class="kpi"><b>59 %</b><span>confianza promedio*</span></div>
+<div class="kpi"><b>5</b><span>zonas de Panamá Oeste</span></div>
+</div>
+<div class="note">* La confianza mide la fuerza del cambio del NDVI dentro de cada celda. <b>No</b> es una probabilidad de deforestación ni un modelo de Machine Learning entrenado.</div>
+<section><h2>¿Qué problema aborda?</h2>
+<p>La vegetación de Panamá Oeste protege el agua de las quebradas, el suelo y la biodiversidad. Cuando se pierde por tala, quema, construcción o caminos, el daño se nota tarde porque no existe un registro claro y actualizado. ForestWatch Panamá vigila ese cambio con satélite y con reportes de los vecinos.</p></section>
+<section><h2>Resultados por zona</h2>
+<table><tr><th>Zona</th><th>Distrito</th><th class="n">Pérdida (ha)</th><th class="n">Alertas</th><th>NDVI 2023 → 2025</th></tr>
+<tr><td>Valle Hermoso</td><td>Arraiján</td><td class="n">26,29</td><td class="n">13</td><td>0,416 → 0,419</td></tr>
+<tr><td>La Chorrera</td><td>La Chorrera</td><td class="n">1,02</td><td class="n">1</td><td>0,321 → 0,363</td></tr>
+<tr><td>Capira</td><td>Capira</td><td class="n">15,45</td><td class="n">8</td><td>0,690 → 0,696</td></tr>
+<tr><td>Chame</td><td>Chame</td><td class="n">0,00</td><td class="n">0</td><td>0,751 → 0,795</td></tr>
+<tr><td>San Carlos</td><td>San Carlos</td><td class="n">9,93</td><td class="n">5</td><td>0,676 → 0,687</td></tr>
+</table>
+<p>El NDVI medio subió en las cinco zonas: no hubo pérdida generalizada, sino pérdidas localizadas. Chame fue analizada y no presentó pérdida sobre el umbral.</p></section>
+<section><h2>Cómo se obtuvo (método breve)</h2>
+<p><span class="badge">Sentinel-2 L2A</span><span class="badge">Earth Search · AWS Open Data</span><span class="badge">5 escenas × periodo</span><span class="badge">Celdas de 400 m</span><span class="badge">NDVI (B08−B04)/(B08+B04)</span></p>
+<p>Se compararon las temporadas secas de 2023 y 2025. Se descartaron nubes con la capa SCL (mínimo 50 % de área despejada), se combinaron escenas con la mediana y se marcó alerta donde la pérdida suma ≥1 ha con caída fuerte de NDVI. El área de la alerta son solo los píxeles con pérdida dentro de la celda de 16 ha.</p></section>
+<section><h2>Evidencia visual</h2>
+<figure class="fig"><img src="img/valle_2023.png" alt="Mapa NDVI 2023 de Valle Hermoso"><figcaption>NDVI 2023 — Valle Hermoso (verde intenso = vegetación vigorosa).</figcaption></figure>
+<figure class="fig"><img src="img/valle_2025.png" alt="Mapa NDVI 2025 de Valle Hermoso"><figcaption>NDVI 2025 — Valle Hermoso. El cambio general es pequeño; las alertas marcan pérdidas localizadas.</figcaption></figure>
+</section>
+<section><h2>Qué puede hacer la herramienta</h2>
+<ul><li>Ver totales reales y un mapa de alertas por nivel.</li>
+<li>Buscar alertas por barriada o sector (ej.: Valle Hermoso, Capira).</li>
+<li>Comparar NDVI 2023 vs 2025 por zona.</li>
+<li>Reportar un daño con ubicación y foto; la administración lo verifica.</li></ul>
+<p><b>Limitaciones:</b> una caída de NDVI no prueba deforestación (también puede ser sequía, cosecha o incendio) y toda alerta requiere verificación en campo.</p></section>
+<section><h2>Autores y uso</h2>
+<p>Autores: [nombres completos] · Profesora: [nombre] · Asignatura: [nombre].</p>
+<p>Archivo de la app + documento resumen + esta versión digital. Fuentes: Sentinel-2 (Copernicus/ESA) vía Earth Search; límites ADM3 de geoBoundaries (CC BY 4.0).</p></section>
+</div><footer>ForestWatch Panamá · Panamá Oeste · 2026</footer>
+</body></html>

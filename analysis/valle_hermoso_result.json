@@ -1,0 +1,1058 @@
+{
+  "place": "Valle Hermoso",
+  "district": "Arraiján",
+  "bbox": [
+    -79.7395,
+    8.9142,
+    -79.7126,
+    8.9412
+  ],
+  "area_ha": 891.0,
+  "loss_ha": 26.29,
+  "period_before": "2023-01-01 a 2023-04-30",
+  "period_after": "2025-01-01 a 2025-04-30",
+  "period": "2023-01-01 a 2023-04-30 → 2025-01-01 a 2025-04-30",
+  "scenes_before": 5,
+  "scenes_after": 5,
+  "scenes": "5 antes / 5 después",
+  "ndvi_before": 0.416,
+  "ndvi_after": 0.419,
+  "mean_drop": 0.006,
+  "date": "2025-03-31",
+  "source": "Sentinel-2 L2A (Earth Search / AWS Open Data)",
+  "method": "Mediana NDVI estacional, máscara SCL y umbral de cambio",
+  "alerts": [
+    {
+      "area_ha": 1.86,
+      "ndvi_before": 0.57,
+      "ndvi_after": 0.5,
+      "mean_drop": 0.075,
+      "confidence": 0.61,
+      "level": "baja",
+      "lat": 8.939453,
+      "lng": -79.730412,
+      "coords": [
+        [
+          8.94126763657923,
+          -79.73222421581724
+        ],
+        [
+          8.941255177272264,
+          -79.7285864905966
+        ],
+        [
+          8.937638025681235,
+          -79.72859903606003
+        ],
+        [
+          8.937650479868347,
+          -79.7322367254095
+        ]
+      ],
+      "valid_fraction": 0.511,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 3.37,
+      "ndvi_before": 0.65,
+      "ndvi_after": 0.57,
+      "mean_drop": 0.077,
+      "confidence": 0.62,
+      "level": "media",
+      "lat": 8.925009,
+      "lng": -79.737737,
+      "coords": [
+        [
+          8.926823776211645,
+          -79.73954940202101
+        ],
+        [
+          8.92681140861929,
+          -79.73591180967652
+        ],
+        [
+          8.923194243920024,
+          -79.73592426239006
+        ],
+        [
+          8.923206606422232,
+          -79.73956181892326
+        ]
+      ],
+      "valid_fraction": 0.843,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 2.64,
+      "ndvi_before": 0.53,
+      "ndvi_after": 0.45,
+      "mean_drop": 0.077,
+      "confidence": 0.62,
+      "level": "media",
+      "lat": 8.924997,
+      "lng": -79.734099,
+      "coords": [
+        [
+          8.92681140861929,
+          -79.73591180967652
+        ],
+        [
+          8.926799005408922,
+          -79.73227422258346
+        ],
+        [
+          8.923181845814465,
+          -79.73228671110802
+        ],
+        [
+          8.923194243920024,
+          -79.73592426239006
+        ]
+      ],
+      "valid_fraction": 0.606,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 2.04,
+      "ndvi_before": 0.48,
+      "ndvi_after": 0.41,
+      "mean_drop": 0.074,
+      "confidence": 0.61,
+      "level": "media",
+      "lat": 8.924934,
+      "lng": -79.715911,
+      "coords": [
+        [
+          8.926749036392328,
+          -79.71772392702762
+        ],
+        [
+          8.926736455095647,
+          -79.71408636641827
+        ],
+        [
+          8.923119321245116,
+          -79.71409903399417
+        ],
+        [
+          8.923131897363696,
+          -79.71773655879377
+        ]
+      ],
+      "valid_fraction": 0.586,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 1.18,
+      "ndvi_before": 0.62,
+      "ndvi_after": 0.58,
+      "mean_drop": 0.042,
+      "confidence": 0.56,
+      "level": "baja",
+      "lat": 8.921392,
+      "lng": -79.737749,
+      "coords": [
+        [
+          8.923206606422232,
+          -79.73956181892326
+        ],
+        [
+          8.923194243920024,
+          -79.73592426239006
+        ],
+        [
+          8.919577078500671,
+          -79.7359367098524
+        ],
+        [
+          8.919589435912822,
+          -79.73957423058944
+        ]
+      ],
+      "valid_fraction": 0.578,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 4.39,
+      "ndvi_before": 0.65,
+      "ndvi_after": 0.55,
+      "mean_drop": 0.094,
+      "confidence": 0.64,
+      "level": "media",
+      "lat": 8.917775,
+      "lng": -79.737762,
+      "coords": [
+        [
+          8.919589435912822,
+          -79.73957423058944
+        ],
+        [
+          8.919577078500671,
+          -79.7359367098524
+        ],
+        [
+          8.915959912361512,
+          -79.73594915206382
+        ],
+        [
+          8.915972264683704,
+          -79.73958663701977
+        ]
+      ],
+      "valid_fraction": 0.993,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 2.69,
+      "ndvi_before": 0.67,
+      "ndvi_after": 0.58,
+      "mean_drop": 0.094,
+      "confidence": 0.64,
+      "level": "media",
+      "lat": 8.917762,
+      "lng": -79.734124,
+      "coords": [
+        [
+          8.919577078500671,
+          -79.7359367098524
+        ],
+        [
+          8.919564685499829,
+          -79.7322991943663
+        ],
+        [
+          8.915947524465281,
+          -79.73231167235855
+        ],
+        [
+          8.915959912361512,
+          -79.73594915206382
+        ]
+      ],
+      "valid_fraction": 0.664,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 1.15,
+      "ndvi_before": 0.75,
+      "ndvi_after": 0.74,
+      "mean_drop": 0.013,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.91775,
+      "lng": -79.730487,
+      "coords": [
+        [
+          8.919564685499829,
+          -79.7322991943663
+        ],
+        [
+          8.919552256910535,
+          -79.72866168414625
+        ],
+        [
+          8.915935100995268,
+          -79.72867419791908
+        ],
+        [
+          8.915947524465281,
+          -79.73231167235855
+        ]
+      ],
+      "valid_fraction": 0.768,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 2.1,
+      "ndvi_before": 0.5,
+      "ndvi_after": 0.44,
+      "mean_drop": 0.057,
+      "confidence": 0.59,
+      "level": "media",
+      "lat": 8.917712,
+      "lng": -79.719574,
+      "coords": [
+        [
+          8.919527292967622,
+          -79.72138667956462
+        ],
+        [
+          8.919514757614492,
+          -79.71774918523325
+        ],
+        [
+          8.915897617144998,
+          -79.71776180634629
+        ],
+        [
+          8.915910147334875,
+          -79.72139926489784
+        ]
+      ],
+      "valid_fraction": 0.67,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 1.23,
+      "ndvi_before": 0.47,
+      "ndvi_after": 0.46,
+      "mean_drop": 0.014,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.9177,
+      "lng": -79.715937,
+      "coords": [
+        [
+          8.919514757614492,
+          -79.71774918523325
+        ],
+        [
+          8.919502186673917,
+          -79.7141116962283
+        ],
+        [
+          8.915885051382327,
+          -79.71412435312091
+        ],
+        [
+          8.915897617144998,
+          -79.71776180634629
+        ]
+      ],
+      "valid_fraction": 0.894,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 1.08,
+      "ndvi_before": 0.58,
+      "ndvi_after": 0.53,
+      "mean_drop": 0.05,
+      "confidence": 0.57,
+      "level": "baja",
+      "lat": 8.917691,
+      "lng": -79.713345,
+      "coords": [
+        [
+          8.919502186673917,
+          -79.7141116962283
+        ],
+        [
+          8.91949683324791,
+          -79.71256576501781
+        ],
+        [
+          8.915879700161373,
+          -79.71257843711665
+        ],
+        [
+          8.915885051382327,
+          -79.71412435312091
+        ]
+      ],
+      "valid_fraction": 0.837,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 1.48,
+      "ndvi_before": 0.65,
+      "ndvi_after": 0.59,
+      "mean_drop": 0.063,
+      "confidence": 0.59,
+      "level": "baja",
+      "lat": 8.915012,
+      "lng": -79.723221,
+      "coords": [
+        [
+          8.915922641951717,
+          -79.72503672876046
+        ],
+        [
+          8.915910147334875,
+          -79.72139926489784
+        ],
+        [
+          8.91410157424852,
+          -79.72140555557277
+        ],
+        [
+          8.914114066291102,
+          -79.72504300155104
+        ]
+      ],
+      "valid_fraction": 0.885,
+      "sector": "Juan Demóstenes Arosemena"
+    },
+    {
+      "area_ha": 1.08,
+      "ndvi_before": 0.41,
+      "ndvi_after": 0.36,
+      "mean_drop": 0.05,
+      "confidence": 0.57,
+      "level": "baja",
+      "lat": 8.915,
+      "lng": -79.719584,
+      "coords": [
+        [
+          8.915910147334875,
+          -79.72139926489784
+        ],
+        [
+          8.915897617144998,
+          -79.71776180634629
+        ],
+        [
+          8.91408904664023,
+          -79.71776811490547
+        ],
+        [
+          8.91410157424852,
+          -79.72140555557277
+        ]
+      ],
+      "valid_fraction": 0.671,
+      "sector": "Juan Demóstenes Arosemena"
+    }
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "area_ha": 0.03,
+      "ndvi_before": 0.351,
+      "ndvi_after": 0.382,
+      "mean_drop": -0.031,
+      "valid_fraction": 0.361,
+      "loss_pixels": 3
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "area_ha": 0.1,
+      "ndvi_before": 0.384,
+      "ndvi_after": 0.422,
+      "mean_drop": -0.038,
+      "valid_fraction": 0.36,
+      "loss_pixels": 10
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "area_ha": 1.86,
+      "ndvi_before": 0.573,
+      "ndvi_after": 0.498,
+      "mean_drop": 0.075,
+      "valid_fraction": 0.511,
+      "loss_pixels": 186
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "area_ha": 0.48,
+      "ndvi_before": 0.482,
+      "ndvi_after": 0.515,
+      "mean_drop": -0.033,
+      "valid_fraction": 0.381,
+      "loss_pixels": 48
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "area_ha": 0.66,
+      "ndvi_before": 0.541,
+      "ndvi_after": 0.558,
+      "mean_drop": -0.017,
+      "valid_fraction": 0.824,
+      "loss_pixels": 66
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "area_ha": 0.68,
+      "ndvi_before": 0.636,
+      "ndvi_after": 0.636,
+      "mean_drop": 0.001,
+      "valid_fraction": 0.837,
+      "loss_pixels": 68
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "area_ha": 0.22,
+      "ndvi_before": 0.514,
+      "ndvi_after": 0.54,
+      "mean_drop": -0.026,
+      "valid_fraction": 0.47,
+      "loss_pixels": 22
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.783,
+      "ndvi_after": 0.794,
+      "mean_drop": -0.011,
+      "valid_fraction": 0.938,
+      "loss_pixels": 0
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "area_ha": 0.29,
+      "ndvi_before": 0.467,
+      "ndvi_after": 0.505,
+      "mean_drop": -0.038,
+      "valid_fraction": 0.446,
+      "loss_pixels": 29
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "area_ha": 0.01,
+      "ndvi_before": 0.444,
+      "ndvi_after": 0.465,
+      "mean_drop": -0.021,
+      "valid_fraction": 0.481,
+      "loss_pixels": 1
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "area_ha": 0.01,
+      "ndvi_before": 0.528,
+      "ndvi_after": 0.547,
+      "mean_drop": -0.019,
+      "valid_fraction": 0.468,
+      "loss_pixels": 1
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "area_ha": 0.12,
+      "ndvi_before": 0.505,
+      "ndvi_after": 0.523,
+      "mean_drop": -0.018,
+      "valid_fraction": 0.661,
+      "loss_pixels": 12
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "area_ha": 0.05,
+      "ndvi_before": 0.466,
+      "ndvi_after": 0.502,
+      "mean_drop": -0.035,
+      "valid_fraction": 0.341,
+      "loss_pixels": 5
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "area_ha": 0.01,
+      "ndvi_before": 0.614,
+      "ndvi_after": 0.651,
+      "mean_drop": -0.037,
+      "valid_fraction": 0.657,
+      "loss_pixels": 1
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "area_ha": 0.52,
+      "ndvi_before": 0.527,
+      "ndvi_after": 0.526,
+      "mean_drop": 0.001,
+      "valid_fraction": 0.795,
+      "loss_pixels": 52
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "area_ha": 0.37,
+      "ndvi_before": 0.493,
+      "ndvi_after": 0.476,
+      "mean_drop": 0.017,
+      "valid_fraction": 0.893,
+      "loss_pixels": 37
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "area_ha": 0.03,
+      "ndvi_before": 0.588,
+      "ndvi_after": 0.616,
+      "mean_drop": -0.029,
+      "valid_fraction": 0.679,
+      "loss_pixels": 3
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "area_ha": 0.12,
+      "ndvi_before": 0.559,
+      "ndvi_after": 0.577,
+      "mean_drop": -0.018,
+      "valid_fraction": 0.896,
+      "loss_pixels": 12
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "area_ha": 0.11,
+      "ndvi_before": 0.473,
+      "ndvi_after": 0.501,
+      "mean_drop": -0.028,
+      "valid_fraction": 0.528,
+      "loss_pixels": 11
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "area_ha": 0.04,
+      "ndvi_before": 0.289,
+      "ndvi_after": 0.295,
+      "mean_drop": -0.006,
+      "valid_fraction": 0.548,
+      "loss_pixels": 4
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "area_ha": 0.19,
+      "ndvi_before": 0.557,
+      "ndvi_after": 0.581,
+      "mean_drop": -0.024,
+      "valid_fraction": 0.717,
+      "loss_pixels": 19
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "area_ha": 0.44,
+      "ndvi_before": 0.459,
+      "ndvi_after": 0.484,
+      "mean_drop": -0.025,
+      "valid_fraction": 0.692,
+      "loss_pixels": 44
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "area_ha": 0.07,
+      "ndvi_before": 0.518,
+      "ndvi_after": 0.519,
+      "mean_drop": -0.001,
+      "valid_fraction": 0.675,
+      "loss_pixels": 7
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "area_ha": 0.04,
+      "ndvi_before": 0.584,
+      "ndvi_after": 0.576,
+      "mean_drop": 0.008,
+      "valid_fraction": 0.687,
+      "loss_pixels": 4
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "area_ha": 0.52,
+      "ndvi_before": 0.691,
+      "ndvi_after": 0.694,
+      "mean_drop": -0.003,
+      "valid_fraction": 0.863,
+      "loss_pixels": 52
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "area_ha": 0.33,
+      "ndvi_before": 0.526,
+      "ndvi_after": 0.514,
+      "mean_drop": 0.012,
+      "valid_fraction": 0.781,
+      "loss_pixels": 33
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "area_ha": 0.5,
+      "ndvi_before": 0.574,
+      "ndvi_after": 0.56,
+      "mean_drop": 0.014,
+      "valid_fraction": 0.58,
+      "loss_pixels": 50
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "area_ha": 0.14,
+      "ndvi_before": 0.337,
+      "ndvi_after": 0.33,
+      "mean_drop": 0.007,
+      "valid_fraction": 0.404,
+      "loss_pixels": 14
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "area_ha": 0.16,
+      "ndvi_before": 0.47,
+      "ndvi_after": 0.497,
+      "mean_drop": -0.027,
+      "valid_fraction": 0.81,
+      "loss_pixels": 16
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "area_ha": 0.4,
+      "ndvi_before": 0.514,
+      "ndvi_after": 0.521,
+      "mean_drop": -0.007,
+      "valid_fraction": 0.889,
+      "loss_pixels": 40
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "area_ha": 0.18,
+      "ndvi_before": 0.458,
+      "ndvi_after": 0.472,
+      "mean_drop": -0.013,
+      "valid_fraction": 0.797,
+      "loss_pixels": 18
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "area_ha": 0.23,
+      "ndvi_before": 0.481,
+      "ndvi_after": 0.483,
+      "mean_drop": -0.002,
+      "valid_fraction": 0.728,
+      "loss_pixels": 23
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "area_ha": 3.37,
+      "ndvi_before": 0.649,
+      "ndvi_after": 0.571,
+      "mean_drop": 0.077,
+      "valid_fraction": 0.843,
+      "loss_pixels": 337
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "area_ha": 2.64,
+      "ndvi_before": 0.528,
+      "ndvi_after": 0.451,
+      "mean_drop": 0.077,
+      "valid_fraction": 0.606,
+      "loss_pixels": 264
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "area_ha": 0.72,
+      "ndvi_before": 0.608,
+      "ndvi_after": 0.605,
+      "mean_drop": 0.003,
+      "valid_fraction": 0.651,
+      "loss_pixels": 72
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "area_ha": 0.69,
+      "ndvi_before": 0.479,
+      "ndvi_after": 0.46,
+      "mean_drop": 0.019,
+      "valid_fraction": 0.666,
+      "loss_pixels": 69
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "area_ha": 0.24,
+      "ndvi_before": 0.474,
+      "ndvi_after": 0.467,
+      "mean_drop": 0.007,
+      "valid_fraction": 0.726,
+      "loss_pixels": 24
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "area_ha": 0.19,
+      "ndvi_before": 0.44,
+      "ndvi_after": 0.455,
+      "mean_drop": -0.014,
+      "valid_fraction": 0.642,
+      "loss_pixels": 19
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "area_ha": 2.04,
+      "ndvi_before": 0.48,
+      "ndvi_after": 0.406,
+      "mean_drop": 0.074,
+      "valid_fraction": 0.586,
+      "loss_pixels": 204
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "area_ha": 0.37,
+      "ndvi_before": 0.511,
+      "ndvi_after": 0.47,
+      "mean_drop": 0.04,
+      "valid_fraction": 0.478,
+      "loss_pixels": 37
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "area_ha": 1.18,
+      "ndvi_before": 0.621,
+      "ndvi_after": 0.578,
+      "mean_drop": 0.042,
+      "valid_fraction": 0.578,
+      "loss_pixels": 118
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "area_ha": 0.03,
+      "ndvi_before": 0.674,
+      "ndvi_after": 0.665,
+      "mean_drop": 0.009,
+      "valid_fraction": 0.427,
+      "loss_pixels": 3
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "area_ha": 0.01,
+      "ndvi_before": 0.493,
+      "ndvi_after": 0.521,
+      "mean_drop": -0.029,
+      "valid_fraction": 0.45,
+      "loss_pixels": 1
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "area_ha": 0.47,
+      "ndvi_before": 0.614,
+      "ndvi_after": 0.654,
+      "mean_drop": -0.04,
+      "valid_fraction": 0.988,
+      "loss_pixels": 47
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "area_ha": 0.23,
+      "ndvi_before": 0.548,
+      "ndvi_after": 0.576,
+      "mean_drop": -0.029,
+      "valid_fraction": 0.963,
+      "loss_pixels": 23
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "area_ha": 0.31,
+      "ndvi_before": 0.486,
+      "ndvi_after": 0.496,
+      "mean_drop": -0.01,
+      "valid_fraction": 0.647,
+      "loss_pixels": 31
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "area_ha": 0.63,
+      "ndvi_before": 0.575,
+      "ndvi_after": 0.582,
+      "mean_drop": -0.007,
+      "valid_fraction": 0.958,
+      "loss_pixels": 63
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "area_ha": 0.53,
+      "ndvi_before": 0.645,
+      "ndvi_after": 0.634,
+      "mean_drop": 0.011,
+      "valid_fraction": 0.865,
+      "loss_pixels": 53
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "area_ha": 4.39,
+      "ndvi_before": 0.646,
+      "ndvi_after": 0.552,
+      "mean_drop": 0.094,
+      "valid_fraction": 0.993,
+      "loss_pixels": 439
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "area_ha": 2.69,
+      "ndvi_before": 0.67,
+      "ndvi_after": 0.576,
+      "mean_drop": 0.094,
+      "valid_fraction": 0.664,
+      "loss_pixels": 269
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "area_ha": 1.15,
+      "ndvi_before": 0.75,
+      "ndvi_after": 0.737,
+      "mean_drop": 0.013,
+      "valid_fraction": 0.768,
+      "loss_pixels": 115
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "area_ha": 0.02,
+      "ndvi_before": 0.756,
+      "ndvi_after": 0.782,
+      "mean_drop": -0.026,
+      "valid_fraction": 0.989,
+      "loss_pixels": 2
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "area_ha": 0.5,
+      "ndvi_before": 0.583,
+      "ndvi_after": 0.555,
+      "mean_drop": 0.028,
+      "valid_fraction": 0.738,
+      "loss_pixels": 50
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "area_ha": 2.1,
+      "ndvi_before": 0.497,
+      "ndvi_after": 0.44,
+      "mean_drop": 0.057,
+      "valid_fraction": 0.67,
+      "loss_pixels": 210
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "area_ha": 1.23,
+      "ndvi_before": 0.471,
+      "ndvi_after": 0.458,
+      "mean_drop": 0.014,
+      "valid_fraction": 0.894,
+      "loss_pixels": 123
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "area_ha": 1.08,
+      "ndvi_before": 0.583,
+      "ndvi_after": 0.533,
+      "mean_drop": 0.05,
+      "valid_fraction": 0.837,
+      "loss_pixels": 108
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "area_ha": 0.44,
+      "ndvi_before": 0.687,
+      "ndvi_after": 0.641,
+      "mean_drop": 0.046,
+      "valid_fraction": 0.998,
+      "loss_pixels": 44
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "area_ha": 0.91,
+      "ndvi_before": 0.758,
+      "ndvi_after": 0.692,
+      "mean_drop": 0.066,
+      "valid_fraction": 1.0,
+      "loss_pixels": 91
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "area_ha": 0.3,
+      "ndvi_before": 0.728,
+      "ndvi_after": 0.694,
+      "mean_drop": 0.034,
+      "valid_fraction": 0.907,
+      "loss_pixels": 30
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "area_ha": 0.0,
+      "ndvi_before": 0.713,
+      "ndvi_after": 0.761,
+      "mean_drop": -0.048,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "area_ha": 1.48,
+      "ndvi_before": 0.653,
+      "ndvi_after": 0.589,
+      "mean_drop": 0.063,
+      "valid_fraction": 0.885,
+      "loss_pixels": 148
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "area_ha": 1.08,
+      "ndvi_before": 0.411,
+      "ndvi_after": 0.361,
+      "mean_drop": 0.05,
+      "valid_fraction": 0.671,
+      "loss_pixels": 108
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "area_ha": 0.63,
+      "ndvi_before": 0.401,
+      "ndvi_after": 0.361,
+      "mean_drop": 0.04,
+      "valid_fraction": 0.725,
+      "loss_pixels": 63
+    },
+    {
+      "row": 7,
+      "col": 7,
+      "area_ha": 0.12,
+      "ndvi_before": 0.654,
+      "ndvi_after": 0.65,
+      "mean_drop": 0.004,
+      "valid_fraction": 0.897,
+      "loss_pixels": 12
+    }
+  ]
+}

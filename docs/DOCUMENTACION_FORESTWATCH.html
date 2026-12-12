@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ForestWatch Panamá — Documento de funcionamiento</title>
+<style>
+  :root {
+    --ink: #1f2a1f;
+    --muted: #5a6b5a;
+    --forest: #2d5a3d;
+    --line: #d9d3c2;
+    --bg: #f4f1e8;
+    --panel: #ffffff;
+    --amber: #e7b551;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    background: #1f2a1f; color: #eaf0e6;
+    padding: 12px 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    font-family: 'Inter Tight', system-ui, sans-serif;
+  }
+  .bar strong { font-size: 15px; letter-spacing: .02em; }
+  .bar button {
+    background: #e7b551; color: #1f2a1f; border: 0; border-radius: 8px;
+    padding: 9px 14px; font-weight: 700; cursor: pointer;
+  }
+  .page {
+    max-width: 980px; margin: 28px auto 60px; padding: 44px 54px;
+    background: var(--panel); box-shadow: 0 10px 40px rgba(31,42,31,.10);
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    color: var(--forest); line-height: 1.25;
+  }
+  h1 { font-size: 34px; margin: 0 0 8px; }
+  h2 { font-size: 24px; margin-top: 38px; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+  h3 { font-size: 19px; margin-top: 26px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--forest); }
+  blockquote {
+    margin: 16px 0; padding: 12px 16px;
+    background: #f7f3e8; border-left: 4px solid var(--amber);
+    color: #3d4a3d;
+  }
+  table {
+    width: 100%; border-collapse: collapse; margin: 16px 0 22px;
+    font-family: 'Inter Tight', system-ui, sans-serif; font-size: 13.5px;
+  }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef0e6; color: #2d5a3d; }
+  tr:nth-child(even) td { background: #fbfaf5; }
+  code { background: #f1eee4; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+  pre { background: #1f2a1f; color: #eaf0e6; padding: 14px 16px; border-radius: 8px; overflow: auto; }
+  pre code { background: transparent; padding: 0; color: inherit; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+  .toc {
+    background: #f7f3e8; border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 18px; margin: 22px 0 8px;
+    font-family: 'Inter Tight', system-ui, sans-serif; font-size: 14px;
+  }
+  .toc strong { display: block; margin-bottom: 6px; color: var(--forest); }
+  .toc ul { margin: 0; padding-left: 18px; }
+  .toc li { margin: 3px 0; }
+  .meta { color: var(--muted); font-family: 'Inter Tight', system-ui, sans-serif; font-size: 13px; }
+  @media (max-width: 700px) {
+    .page { padding: 26px 18px; margin: 12px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 21px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px; }
+  }
+  @media print {
+    @page { size: A4; margin: 16mm 14mm; }
+    body { background: #fff; font-size: 11.5pt; }
+    .bar { display: none; }
+    .page { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+    h1 { font-size: 24pt; }
+    h2 { font-size: 16pt; page-break-after: avoid; }
+    h3 { font-size: 13pt; page-break-after: avoid; }
+    table, pre, blockquote { page-break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar no-print">
+    <strong>ForestWatch Panamá · Documento de funcionamiento</strong>
+    <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+  <main class="page">
+    <div class="toc"><strong>Contenido</strong><div class="toc">
+<ul>
+<li><a href="#forestwatch-panama-documento-de-funcionamiento">ForestWatch Panamá — Documento de funcionamiento</a><ul>
+<li><a href="#1-resumen">1. Resumen</a></li>
+<li><a href="#2-alcance-y-estado-real">2. Alcance y estado real</a></li>
+<li><a href="#3-arquitectura">3. Arquitectura</a></li>
+<li><a href="#4-fuente-de-datos">4. Fuente de datos</a></li>
+<li><a href="#5-flujo-del-analisis">5. Flujo del análisis</a></li>
+<li><a href="#6-ndvi-celdas-y-superficie">6. NDVI, celdas y superficie</a></li>
+<li><a href="#7-confianza-y-niveles">7. Confianza y niveles</a></li>
+<li><a href="#8-base-de-datos">8. Base de datos</a></li>
+<li><a href="#9-api">9. API</a></li>
+<li><a href="#10-funcionalidades-de-la-app">10. Funcionalidades de la app</a></li>
+<li><a href="#11-roles-y-seguridad">11. Roles y seguridad</a></li>
+<li><a href="#12-reportes-ciudadanos-y-verificacion">12. Reportes ciudadanos y verificación</a></li>
+<li><a href="#13-puntos-y-recompensas">13. Puntos y recompensas</a></li>
+<li><a href="#14-como-ejecutar">14. Cómo ejecutar</a></li>
+<li><a href="#15-archivos-importantes">15. Archivos importantes</a></li>
+<li><a href="#16-limitaciones">16. Limitaciones</a></li>
+<li><a href="#17-proximos-pasos">17. Próximos pasos</a></li>
+<li><a href="#18-verificacion-realizada">18. Verificación realizada</a></li>
+<li><a href="#19-glosario">19. Glosario</a></li>
+<li><a href="#administracion-cola-unica-de-trabajo">Administración (cola única de trabajo)</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+    <h1 id="forestwatch-panama-documento-de-funcionamiento">ForestWatch Panamá — Documento de funcionamiento</h1>
+<p><strong>Versión:</strong> 12 de diciembre de 2026<br />
+<strong>Ámbito del proyecto:</strong> Panamá Oeste<br />
+<strong>Cobertura real actual:</strong> 5 zonas de Panamá Oeste: Valle Hermoso (Arraiján), La Chorrera, Capira, Chame y San Carlos<br />
+<strong>URL local:</strong> http://localhost/forestwatch/<br />
+<strong>Estado:</strong> piloto funcional con datos reales de Sentinel-2</p>
+<hr />
+<h2 id="1-resumen">1. Resumen</h2>
+<p>ForestWatch Panamá es una aplicación web para vigilar la cobertura vegetal en Panamá Oeste con imágenes del satélite Sentinel-2. La app permite ver un panel de control, un mapa de alertas, una comparación temporal, un informe técnico, reportes ciudadanos, puntos y un panel de administración.</p>
+<p>La app no usa alertas de ejemplo ni cifras inventadas. El análisis real disponible hoy cubre <strong>5 zonas de Panamá Oeste</strong>:</p>
+<ul>
+<li>Área analizada: <strong>4.458,06 ha</strong> (5 ventanas de 3 km × 3 km).</li>
+<li>Periodos comparados: temporadas secas de <strong>2023</strong> y <strong>2025</strong>.</li>
+<li>Escenas: <strong>5 antes / 5 después por zona</strong>.</li>
+<li>Alertas: <strong>27 celdas de 400 m</strong>.</li>
+<li>Pérdida detectada: <strong>52,69 ha</strong> (1,18 % del área total).</li>
+<li>NDVI medio: subió en las 5 zonas; el detalle está en la tabla.</li>
+<li>Última escena usada: <strong>2025-04-18</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Distrito</th>
+<th style="text-align: right;">Área (ha)</th>
+<th style="text-align: right;">Pérdida (ha)</th>
+<th style="text-align: right;">Alertas</th>
+<th>NDVI antes → después</th>
+<th>Última escena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valle Hermoso</td>
+<td>Arraiján</td>
+<td style="text-align: right;">891,00</td>
+<td style="text-align: right;">26,29</td>
+<td style="text-align: right;">13</td>
+<td>0,416 → 0,419</td>
+<td>2025-03-31</td>
+</tr>
+<tr>
+<td>La Chorrera</td>
+<td>La Chorrera</td>
+<td style="text-align: right;">894,00</td>
+<td style="text-align: right;">1,02</td>
+<td style="text-align: right;">1</td>
+<td>0,321 → 0,363</td>
+<td>2025-04-18</td>
+</tr>
+<tr>
+<td>Capira</td>
+<td>Capira</td>
+<td style="text-align: right;">891,02</td>
+<td style="text-align: right;">15,45</td>
+<td style="text-align: right;">8</td>
+<td>0,690 → 0,696</td>
+<td>2025-04-18</td>
+</tr>
+<tr>
+<td>Chame</td>
+<td>Chame</td>
+<td style="text-align: right;">891,02</td>
+<td style="text-align: right;">0,00</td>
+<td style="text-align: right;">0</td>
+<td>0,751 → 0,795</td>
+<td>2025-03-19</td>
+</tr>
+<tr>
+<td>San Carlos</td>
+<td>San Carlos</td>
+<td style="text-align: right;">891,02</td>
+<td style="text-align: right;">9,93</td>
+<td style="text-align: right;">5</td>
+<td>0,676 → 0,687</td>
+<td>2025-03-31</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>—</td>
+<td style="text-align: right;"><strong>4.458,06</strong></td>
+<td style="text-align: right;"><strong>52,69</strong></td>
+<td style="text-align: right;"><strong>27</strong></td>
+<td>—</td>
+<td><strong>2025-04-18</strong></td>
+</tr>
+</tbody>
+</table>
+<p>La app suma las 5 zonas. Otras zonas de Panamá Oeste aún no tienen análisis Sentinel-2 y no se muestran con cifras. La confianza promedio de las 27 alertas es <strong>59 %</strong>. El resto de este documento usa Valle Hermoso como ejemplo detallado, porque fue el primer análisis y concentra 13 de las 27 alertas.</p>
+<hr />
+<h2 id="2-alcance-y-estado-real">2. Alcance y estado real</h2>
+<table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Estado actual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Región objetivo</td>
+<td>Panamá Oeste</td>
+</tr>
+<tr>
+<td>Zonas con análisis real</td>
+<td>Valle Hermoso (Arraiján), La Chorrera, Capira, Chame y San Carlos</td>
+</tr>
+<tr>
+<td>Área total analizada</td>
+<td>4.458,06 ha</td>
+</tr>
+<tr>
+<td>Pérdida total detectada</td>
+<td>52,69 ha</td>
+</tr>
+<tr>
+<td>Alertas reales</td>
+<td>27</td>
+</tr>
+<tr>
+<td>Distritos sin análisis</td>
+<td>Resto de Arraiján y otros distritos de Panamá Oeste</td>
+</tr>
+<tr>
+<td>Datos de ejemplo</td>
+<td>Eliminados</td>
+</tr>
+<tr>
+<td>Alertas simuladas</td>
+<td>Eliminadas</td>
+</tr>
+<tr>
+<td>Verificación ciudadana simulada</td>
+<td>Eliminada</td>
+</tr>
+<tr>
+<td>Modelo de Machine Learning</td>
+<td>No entrenado todavía</td>
+</tr>
+</tbody>
+</table>
+<p>La app muestra una nota de cobertura:</p>
+<blockquote>
+<p>Cobertura real actual: 5 zonas de Panamá Oeste (Valle Hermoso, La Chorrera, Capira, Chame y San Carlos). Otras zonas aún no tienen análisis Sentinel-2.</p>
+</blockquote>
+<p>Esto evita que el usuario confunda el alcance del proyecto con la cobertura real disponible.</p>
+<hr />
+<h2 id="3-arquitectura">3. Arquitectura</h2>
+<table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Tecnología</th>
+<th>Ubicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interfaz</td>
+<td>HTML, CSS y JavaScript</td>
+<td><code>forestwatch/index.html</code></td>
+</tr>
+<tr>
+<td>Mapa</td>
+<td>Leaflet + imágenes de Esri/OpenStreetMap</td>
+<td>Navegador</td>
+</tr>
+<tr>
+<td>Backend principal</td>
+<td>PHP 8.2 + SQLite</td>
+<td><code>xampp/forestwatch/api/</code></td>
+</tr>
+<tr>
+<td>Servidor local</td>
+<td>XAMPP / Apache</td>
+<td><code>http://localhost/forestwatch/</code></td>
+</tr>
+<tr>
+<td>Backend alternativo</td>
+<td>Node.js 24 + SQLite</td>
+<td><code>server/</code></td>
+</tr>
+<tr>
+<td>Análisis satelital</td>
+<td>Python 3 + numpy + rasterio + requests</td>
+<td><code>analysis/analyze_valle_hermoso.py</code></td>
+</tr>
+<tr>
+<td>Base de datos</td>
+<td>SQLite</td>
+<td><code>C:\xampp\htdocs\forestwatch\api\data\forestwatch.db</code></td>
+</tr>
+<tr>
+<td>Imágenes NDVI</td>
+<td>PNG generados por Python</td>
+<td><code>forestwatch/analysis/</code></td>
+</tr>
+</tbody>
+</table>
+<p>La versión principal es la de XAMPP/PHP. La versión Node existe como alternativa, pero no es la que se está usando en <code>http://localhost/forestwatch/</code>.</p>
+<p>El frontend sigue el estilo de una plantilla de panel oscuro de TemplateMonster, <strong>Descubrir – Bootstrap 5 Dark Admin (#395063)</strong>: barra lateral oscura, tarjetas KPI, gráficos de barras y tablas. Es una plantilla de pago (23 €), por lo que no se descargó. El diseño se recreó con CSS propio, sin copiar su código. La app se mantiene en un solo archivo (<code>forestwatch/index.html</code>) y conserva todos los IDs y datos reales.</p>
+<hr />
+<h2 id="4-fuente-de-datos">4. Fuente de datos</h2>
+<h3 id="41-satelite">4.1 Satélite</h3>
+<ul>
+<li><strong>Sentinel-2 L2A</strong>.</li>
+<li>Bandas usadas: <strong>B04 (rojo)</strong> y <strong>B08 (infrarrojo cercano)</strong>, a 10 m.</li>
+<li>Máscara de nubes: <strong>SCL</strong> (Scene Classification Layer), a 20 m. Se remuestrea a 10 m.</li>
+<li>Proveedor: <strong>Earth Search de Element 84</strong>, sobre <strong>AWS Open Data</strong>.</li>
+<li>No requiere credenciales ni pago.</li>
+</ul>
+<h3 id="42-periodos">4.2 Periodos</h3>
+<table>
+<thead>
+<tr>
+<th>Periodo</th>
+<th>Fechas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antes</td>
+<td>2023-01-01 a 2023-04-30</td>
+</tr>
+<tr>
+<td>Después</td>
+<td>2025-01-01 a 2025-04-30</td>
+</tr>
+</tbody>
+</table>
+<p>Se usan temporadas secas para reducir nubes y comparar condiciones parecidas.</p>
+<h3 id="43-seleccion-de-escenas">4.3 Selección de escenas</h3>
+<p>El script busca escenas Sentinel-2 L2A sobre el área. Luego:</p>
+<ol>
+<li>Filtra la cuadrícula <strong>17PPK</strong> para que todos los píxeles estén alineados.</li>
+<li>Lee la capa SCL de cada escena.</li>
+<li>Calcula qué porcentaje del área está despejado.</li>
+<li>Descarta escenas con menos de <strong>50 % de área despejada</strong>.</li>
+<li>Ordena por área despejada y usa las <strong>5 mejores</strong> de cada periodo.</li>
+</ol>
+<p>No se usa el porcentaje de nubes de toda la escena como único criterio. Una escena puede tener 5 % de nubes en total y estar completamente nublada sobre Valle Hermoso. Por eso se evalúa el área de estudio.</p>
+<hr />
+<h2 id="5-flujo-del-analisis">5. Flujo del análisis</h2>
+<ol>
+<li>El script consulta el catálogo STAC de Earth Search.</li>
+<li>Descarga solo la ventana del área de estudio de los COG (Cloud Optimized GeoTIFF). No descarga la escena completa.</li>
+<li>Lee rojo, infrarrojo cercano y SCL.</li>
+<li>Remuestrea SCL a 10 m con vecino más cercano.</li>
+<li>Enmascara nubes, sombras, agua y píxeles sin dato.</li>
+<li>Calcula el NDVI de cada escena:</li>
+</ol>
+<p>[
+   NDVI = \frac{NIR - RED}{NIR + RED}
+   ]</p>
+<ol>
+<li>Combina las 5 escenas de cada periodo con la <strong>mediana</strong> por píxel. La mediana reduce el efecto de una escena con nubes o sombras.</li>
+<li>Divide el área en celdas de <strong>400 m × 400 m</strong>.</li>
+<li>En cada celda busca píxeles con pérdida:</li>
+<li>NDVI antes ≥ 0,35 (vegetación).</li>
+<li>Caída de NDVI ≥ 0,15.</li>
+<li>Píxel válido (sin nube, sombra, agua o sin dato).</li>
+<li>
+<p>Calcula la superficie de pérdida:</p>
+<p>[
+\text{hectáreas} = \text{píxeles con pérdida} \times 0,01
+]</p>
+<p>Cada píxel de 10 m × 10 m mide 100 m² = 0,01 ha.
+11. Calcula la confianza y el nivel de cada celda.
+12. Guarda un JSON, un CSV, tres imágenes PNG y actualiza SQLite.
+13. La interfaz lee todo desde <code>GET /api/bootstrap</code>.</p>
+</li>
+</ol>
+<hr />
+<h2 id="6-ndvi-celdas-y-superficie">6. NDVI, celdas y superficie</h2>
+<h3 id="61-ndvi">6.1 NDVI</h3>
+<p>El NDVI mide la salud de la vegetación. Sus valores van de -1 a 1.</p>
+<table>
+<thead>
+<tr>
+<th>Valor</th>
+<th>Interpretación general</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alto (0,6 a 0,9)</td>
+<td>Vegetación densa y sana</td>
+</tr>
+<tr>
+<td>Medio (0,3 a 0,6)</td>
+<td>Vegetación moderada o cultivo</td>
+</tr>
+<tr>
+<td>Bajo (0 a 0,3)</td>
+<td>Suelo desnudo, construcción o vegetación seca</td>
+</tr>
+<tr>
+<td>Negativo</td>
+<td>Agua, sombra o superficies sin vegetación</td>
+</tr>
+</tbody>
+</table>
+<p>Una caída de NDVI indica menos vegetación o vegetación más seca. <strong>No prueba por sí sola deforestación.</strong> También puede ser cosecha, incendio, sequía, construcción o estacionalidad.</p>
+<h3 id="62-celdas-de-400-m">6.2 Celdas de 400 m</h3>
+<p>El mapa no muestra píxeles sueltos. Muestra celdas de 400 m × 400 m:</p>
+<ul>
+<li>40 × 40 píxeles de 10 m.</li>
+<li>1.600 píxeles por celda.</li>
+<li>16 ha por celda completa.</li>
+</ul>
+<p>La superficie de la alerta <strong>no es el área total del cuadro</strong>. Es solo la suma de los píxeles con pérdida dentro de la celda.</p>
+<p>Ejemplo:</p>
+<ul>
+<li>Una celda tiene 337 píxeles con pérdida.</li>
+<li>337 × 0,01 ha = <strong>3,37 ha</strong>.</li>
+<li>El cuadro del mapa mide 16 ha, pero la alerta indica 3,37 ha de pérdida dentro del cuadro.</li>
+</ul>
+<h3 id="63-area-analizada-ejemplo-valle-hermoso">6.3 Área analizada (ejemplo: Valle Hermoso)</h3>
+<p>El detalle de esta sección usa Valle Hermoso como ejemplo. Las otras cuatro zonas tienen su propio JSON y su propia fila en la tabla del resumen.</p>
+<ul>
+<li>Área: 3 km × 3 km = 9 km² = <strong>900 ha</strong>.</li>
+<li>Área efectiva calculada con la ventana de píxeles: <strong>891 ha</strong>.</li>
+<li>Pérdida detectada: <strong>26,29 ha</strong>.</li>
+<li>Porcentaje: 26,29 / 891 = <strong>2,95 %</strong>.</li>
+</ul>
+<h3 id="64-resultado-general">6.4 Resultado general</h3>
+<p>En Valle Hermoso, el NDVI medio del área completa pasó de <strong>0,416</strong> a <strong>0,419</strong>. Es una subida pequeña. Esto significa que <strong>no hubo una pérdida generalizada</strong> en los 891 ha. Las 13 alertas son pérdidas localizadas en celdas concretas. En las otras zonas también subió el NDVI medio; las alertas son pérdidas locales dentro de cada celda.</p>
+<hr />
+<h2 id="7-confianza-y-niveles">7. Confianza y niveles</h2>
+<p>Esta es la parte que más se confunde. La app muestra dos cosas diferentes:</p>
+<ol>
+<li><strong>Confianza:</strong> un porcentaje (por ejemplo, 61 %).</li>
+<li><strong>Nivel:</strong> alta, media o baja.</li>
+</ol>
+<p>No son lo mismo.</p>
+<h3 id="71-que-mide-la-confianza">7.1 Qué mide la confianza</h3>
+<p>La confianza mide <strong>la fuerza de la caída de NDVI dentro de una celda</strong>. No mide la probabilidad de que haya deforestación. No es una probabilidad de un modelo entrenado.</p>
+<p>Fórmula:</p>
+<p>[
+\text{confianza} = 0{,}5 + 1{,}5 \times \text{caída media de NDVI}
+]</p>
+<p>El resultado se limita entre <strong>0,55</strong> y <strong>0,95</strong>.</p>
+<p>La <strong>caída media de NDVI</strong> es:</p>
+<p>[
+\text{caída media} = \text{promedio de } (NDVI_{antes} - NDVI_{después})
+]</p>
+<p>Se calcula con <strong>todos los píxeles válidos de la celda</strong>, no solo con los píxeles que superan el umbral de pérdida. Se excluyen nubes, sombras, agua y píxeles sin dato. Por eso una pérdida pequeña dentro de una celda grande puede dar confianza baja.</p>
+<h3 id="72-ejemplo-paso-a-paso">7.2 Ejemplo paso a paso</h3>
+<p>Supongamos una celda de 400 m:</p>
+<ul>
+<li>NDVI antes: <strong>0,60</strong>.</li>
+<li>NDVI después: <strong>0,45</strong>.</li>
+<li>Caída: 0,60 - 0,45 = <strong>0,15</strong>.</li>
+</ul>
+<p>Aplicamos la fórmula:</p>
+<p>[
+0{,}5 + 1{,}5 \times 0{,}15 = 0{,}725
+]</p>
+<p>La confianza es <strong>72,5 %</strong>.</p>
+<p>Si la caída fuera 0,05:</p>
+<p>[
+0{,}5 + 1{,}5 \times 0{,}05 = 0{,}575
+]</p>
+<p>La confianza sería <strong>57,5 %</strong>.</p>
+<p>Si la caída fuera 0,20:</p>
+<p>[
+0{,}5 + 1{,}5 \times 0{,}20 = 0{,}80
+]</p>
+<p>La confianza sería <strong>80 %</strong>.</p>
+<p>Caso real de pérdida localizada, <strong>FW-VH008</strong>:</p>
+<ul>
+<li>La celda tiene <strong>1,15 ha</strong> de pérdida detectada, dentro de un cuadro de 16 ha.</li>
+<li>El NDVI medio de <strong>toda la celda</strong> pasó de <strong>0,75</strong> a <strong>0,74</strong>.</li>
+<li>La caída media de la celda es <strong>0,013</strong>.</li>
+<li>Confianza: 0,5 + 1,5 × 0,013 = <strong>0,52</strong>, limitada a <strong>55 %</strong>.</li>
+<li>Nivel: <strong>Baja</strong>, porque el área es menor a 2 ha.</li>
+</ul>
+<p>La pérdida está en una parte pequeña de la celda. El resto de la celda tuvo poco cambio o subió. Por eso el promedio de la celda cae poco y la confianza es baja. Si se calculara solo con los píxeles de pérdida, la caída sería ≥ 0,15; pero la app usa <strong>toda la celda</strong> para la confianza. Esto explica por qué una alerta pequeña puede tener 55 % y no 70 %.</p>
+<h3 id="73-que-mide-el-nivel">7.3 Qué mide el nivel</h3>
+<p>El nivel indica <strong>prioridad de revisión</strong>. Combina el área de pérdida y la caída media.</p>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alta</td>
+<td>Área ≥ 5 ha <strong>o</strong> caída media ≥ 0,25</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Área ≥ 2 ha <strong>o</strong> caída media ≥ 0,15</td>
+</tr>
+<tr>
+<td>Baja</td>
+<td>No cumple las reglas anteriores</td>
+</tr>
+</tbody>
+</table>
+<p>La confianza solo usa la caída. El nivel usa área y caída. Por eso dos celdas pueden tener una confianza parecida y un nivel distinto.</p>
+<p>Ejemplo real:</p>
+<table>
+<thead>
+<tr>
+<th>Alerta</th>
+<th style="text-align: right;">Área</th>
+<th style="text-align: right;">Caída</th>
+<th style="text-align: right;">Confianza</th>
+<th>Nivel</th>
+<th>Explicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FW-VH001</td>
+<td style="text-align: right;">1,86 ha</td>
+<td style="text-align: right;">0,075</td>
+<td style="text-align: right;">61 %</td>
+<td>Baja</td>
+<td>Área menor a 2 ha</td>
+</tr>
+<tr>
+<td>FW-VH002</td>
+<td style="text-align: right;">3,37 ha</td>
+<td style="text-align: right;">0,077</td>
+<td style="text-align: right;">62 %</td>
+<td>Media</td>
+<td>Área mayor o igual a 2 ha</td>
+</tr>
+</tbody>
+</table>
+<p>La confianza es casi igual. La diferencia de nivel viene del área.</p>
+<h3 id="74-por-que-no-es-una-probabilidad">7.4 Por qué no es una probabilidad</h3>
+<p>Un 60 % de confianza <strong>no significa</strong> “60 % de probabilidad de deforestación”. Significa que la caída de NDVI es moderada.</p>
+<p>Para obtener una probabilidad real haría falta:</p>
+<ul>
+<li>Un modelo entrenado.</li>
+<li>Datos etiquetados y verificados.</li>
+<li>Una calibración con casos reales.</li>
+<li>Validación en campo.</li>
+</ul>
+<p>Eso todavía no existe. La app lo dice claramente: <strong>no se ha entrenado un modelo de Machine Learning</strong>.</p>
+<h3 id="75-valores-actuales-de-las-13-alertas-valle-hermoso">7.5 Valores actuales de las 13 alertas (Valle Hermoso)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">Área (ha)</th>
+<th style="text-align: right;">NDVI antes</th>
+<th style="text-align: right;">NDVI después</th>
+<th style="text-align: right;">Caída media</th>
+<th style="text-align: right;">Confianza</th>
+<th>Nivel</th>
+<th style="text-align: right;">Píxeles válidos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FW-VH001</td>
+<td style="text-align: right;">1,86</td>
+<td style="text-align: right;">0,57</td>
+<td style="text-align: right;">0,50</td>
+<td style="text-align: right;">0,075</td>
+<td style="text-align: right;">61 %</td>
+<td>Baja</td>
+<td style="text-align: right;">51 %</td>
+</tr>
+<tr>
+<td>FW-VH002</td>
+<td style="text-align: right;">3,37</td>
+<td style="text-align: right;">0,65</td>
+<td style="text-align: right;">0,57</td>
+<td style="text-align: right;">0,077</td>
+<td style="text-align: right;">62 %</td>
+<td>Media</td>
+<td style="text-align: right;">84 %</td>
+</tr>
+<tr>
+<td>FW-VH003</td>
+<td style="text-align: right;">2,64</td>
+<td style="text-align: right;">0,53</td>
+<td style="text-align: right;">0,45</td>
+<td style="text-align: right;">0,077</td>
+<td style="text-align: right;">62 %</td>
+<td>Media</td>
+<td style="text-align: right;">61 %</td>
+</tr>
+<tr>
+<td>FW-VH004</td>
+<td style="text-align: right;">2,04</td>
+<td style="text-align: right;">0,48</td>
+<td style="text-align: right;">0,41</td>
+<td style="text-align: right;">0,074</td>
+<td style="text-align: right;">61 %</td>
+<td>Media</td>
+<td style="text-align: right;">59 %</td>
+</tr>
+<tr>
+<td>FW-VH005</td>
+<td style="text-align: right;">1,18</td>
+<td style="text-align: right;">0,62</td>
+<td style="text-align: right;">0,58</td>
+<td style="text-align: right;">0,042</td>
+<td style="text-align: right;">56 %</td>
+<td>Baja</td>
+<td style="text-align: right;">58 %</td>
+</tr>
+<tr>
+<td>FW-VH006</td>
+<td style="text-align: right;">4,39</td>
+<td style="text-align: right;">0,65</td>
+<td style="text-align: right;">0,55</td>
+<td style="text-align: right;">0,094</td>
+<td style="text-align: right;">64 %</td>
+<td>Media</td>
+<td style="text-align: right;">99 %</td>
+</tr>
+<tr>
+<td>FW-VH007</td>
+<td style="text-align: right;">2,69</td>
+<td style="text-align: right;">0,67</td>
+<td style="text-align: right;">0,58</td>
+<td style="text-align: right;">0,094</td>
+<td style="text-align: right;">64 %</td>
+<td>Media</td>
+<td style="text-align: right;">66 %</td>
+</tr>
+<tr>
+<td>FW-VH008</td>
+<td style="text-align: right;">1,15</td>
+<td style="text-align: right;">0,75</td>
+<td style="text-align: right;">0,74</td>
+<td style="text-align: right;">0,013</td>
+<td style="text-align: right;">55 %</td>
+<td>Baja</td>
+<td style="text-align: right;">77 %</td>
+</tr>
+<tr>
+<td>FW-VH009</td>
+<td style="text-align: right;">2,10</td>
+<td style="text-align: right;">0,50</td>
+<td style="text-align: right;">0,44</td>
+<td style="text-align: right;">0,057</td>
+<td style="text-align: right;">59 %</td>
+<td>Media</td>
+<td style="text-align: right;">67 %</td>
+</tr>
+<tr>
+<td>FW-VH010</td>
+<td style="text-align: right;">1,23</td>
+<td style="text-align: right;">0,47</td>
+<td style="text-align: right;">0,46</td>
+<td style="text-align: right;">0,014</td>
+<td style="text-align: right;">55 %</td>
+<td>Baja</td>
+<td style="text-align: right;">89 %</td>
+</tr>
+<tr>
+<td>FW-VH011</td>
+<td style="text-align: right;">1,08</td>
+<td style="text-align: right;">0,58</td>
+<td style="text-align: right;">0,53</td>
+<td style="text-align: right;">0,050</td>
+<td style="text-align: right;">57 %</td>
+<td>Baja</td>
+<td style="text-align: right;">84 %</td>
+</tr>
+<tr>
+<td>FW-VH012</td>
+<td style="text-align: right;">1,48</td>
+<td style="text-align: right;">0,65</td>
+<td style="text-align: right;">0,59</td>
+<td style="text-align: right;">0,063</td>
+<td style="text-align: right;">59 %</td>
+<td>Baja</td>
+<td style="text-align: right;">89 %</td>
+</tr>
+<tr>
+<td>FW-VH013</td>
+<td style="text-align: right;">1,08</td>
+<td style="text-align: right;">0,41</td>
+<td style="text-align: right;">0,36</td>
+<td style="text-align: right;">0,050</td>
+<td style="text-align: right;">57 %</td>
+<td>Baja</td>
+<td style="text-align: right;">67 %</td>
+</tr>
+</tbody>
+</table>
+<p>El promedio de confianza de estas 13 alertas es <strong>59 %</strong>. Es el promedio de las alertas, no del área completa. El área completa tuvo un cambio medio de <strong>+0,006</strong>, es decir, una subida pequeña.</p>
+<h3 id="76-reglas-de-validez">7.6 Reglas de validez</h3>
+<p>Una celda solo se convierte en alerta si cumple:</p>
+<ul>
+<li>Área de pérdida ≥ <strong>1 ha</strong>.</li>
+<li>Píxeles válidos ≥ <strong>20 %</strong> de la celda.</li>
+<li>NDVI antes ≥ <strong>0,35</strong> en los píxeles de pérdida.</li>
+<li>Caída ≥ <strong>0,15</strong> en los píxeles de pérdida.</li>
+</ul>
+<p>Si una celda tiene muchas nubes, no se usa. Si tiene poca vegetación antes, no se marca como pérdida de bosque.</p>
+<hr />
+<h2 id="8-base-de-datos">8. Base de datos</h2>
+<p>La base SQLite contiene estas tablas:</p>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td>Usuarios, rol, puntos y contraseña cifrada</td>
+</tr>
+<tr>
+<td><code>alerts</code></td>
+<td>Alertas reales y alertas creadas por reportes ciudadanos</td>
+</tr>
+<tr>
+<td><code>analysis_runs</code></td>
+<td>Metadatos de cada análisis satelital</td>
+</tr>
+<tr>
+<td><code>reports</code></td>
+<td>Reportes ciudadanos con evidencia</td>
+</tr>
+<tr>
+<td><code>report_confirmations</code></td>
+<td>Confirmaciones de la comunidad</td>
+</tr>
+<tr>
+<td><code>notifications</code></td>
+<td>Notificaciones internas</td>
+</tr>
+<tr>
+<td><code>audit</code></td>
+<td>Registro de acciones</td>
+</tr>
+</tbody>
+</table>
+<h3 id="81-analysis_runs">8.1 <code>analysis_runs</code></h3>
+<p>Guarda:</p>
+<ul>
+<li>Lugar y distrito.</li>
+<li>BBox del área.</li>
+<li>Área analizada y pérdida total.</li>
+<li>Periodos antes y después.</li>
+<li>Número de escenas.</li>
+<li>NDVI medio antes y después.</li>
+<li>Cambio medio.</li>
+<li>Método y fuente.</li>
+<li>Fecha y fecha de creación.</li>
+</ul>
+<h3 id="82-alerts">8.2 <code>alerts</code></h3>
+<p>Guarda:</p>
+<ul>
+<li>ID, distrito, lugar.</li>
+<li>Área de pérdida.</li>
+<li>Confianza y nivel.</li>
+<li>Estado.</li>
+<li>Fecha.</li>
+<li>Latitud, longitud y coordenadas del polígono.</li>
+<li><code>report_id</code> si viene de un reporte ciudadano.</li>
+<li>Fuente, método, periodo, NDVI antes/después y escenas.</li>
+</ul>
+<h3 id="83-actualizacion">8.3 Actualización</h3>
+<p>El script de análisis:</p>
+<ol>
+<li>Borra las alertas de análisis anteriores <strong>de la misma zona</strong> (<code>report_id IS NULL AND place = ? AND district = ?</code>).</li>
+<li>Conserva las alertas de reportes ciudadanos y las de otras zonas.</li>
+<li>Inserta las alertas nuevas de la zona.</li>
+<li>Inserta un registro en <code>analysis_runs</code> con su <code>slug</code>.</li>
+<li>Borra notificaciones y auditoría con “datos de ejemplo”.</li>
+<li>Inserta una notificación y una auditoría del análisis real.</li>
+</ol>
+<p>No borra usuarios, reportes ciudadanos ni confirmaciones.</p>
+<hr />
+<h2 id="9-api">9. API</h2>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/health</code></td>
+<td>Comprobar que el servidor responde</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/login</code></td>
+<td>Iniciar sesión</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/register</code></td>
+<td>Crear cuenta</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/bootstrap</code></td>
+<td>Cargar usuario, alertas, análisis, reportes, notificaciones y auditoría</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/reports</code></td>
+<td>Crear reporte ciudadano</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/reports/{id}/confirm</code></td>
+<td>Confirmar reporte de otro usuario</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/api/reports/{id}</code></td>
+<td>Verificar o rechazar reporte (admin)</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/api/alerts/{id}</code></td>
+<td>Cambiar estado de alerta (admin)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/rewards/redeem</code></td>
+<td>Canjear puntos</td>
+</tr>
+</tbody>
+</table>
+<p>La API usa sesión con cookie. Las rutas de administración exigen rol <code>admin</code>.</p>
+<hr />
+<h2 id="10-funcionalidades-de-la-app">10. Funcionalidades de la app</h2>
+<h3 id="101-inicio-de-sesion-y-registro">10.1 Inicio de sesión y registro</h3>
+<ul>
+<li>Usuario y contraseña.</li>
+<li>Registro con usuario, correo y contraseña de mínimo 8 caracteres.</li>
+<li>Usuarios de prueba:</li>
+<li><code>admin / admin</code> (administrador)</li>
+<li><code>usuario / usuario</code> (usuario normal)</li>
+<li>En producción se deben cambiar estas contraseñas.</li>
+</ul>
+<h3 id="102-dashboard">10.2 Dashboard</h3>
+<p>Muestra:</p>
+<ul>
+<li><strong>Área analizada:</strong> 4.458,06 ha.</li>
+<li><strong>Alertas activas:</strong> 27.</li>
+<li><strong>Pérdida detectada:</strong> 52,7 ha.</li>
+<li><strong>Índice de confianza promedio:</strong> 59 %, promedio de las alertas, no del área completa.</li>
+<li>Nota de cobertura real: 5 zonas de Panamá Oeste; otras zonas no tienen análisis.</li>
+<li>Distribución por distrito: Arraiján, La Chorrera, Capira, Chame y San Carlos.</li>
+<li>Niveles de confianza: 0 altas, 11 medias, 16 bajas.</li>
+<li>Alertas recientes.</li>
+<li>Notificaciones.</li>
+</ul>
+<h3 id="103-mapa">10.3 Mapa</h3>
+<ul>
+<li>Mapa satelital y mapa de calles.</li>
+<li>Buscador de lugares con Nominatim.</li>
+<li>Polígonos de alertas, coloreados por nivel.</li>
+<li>Rectángulos discontinuos de las 5 áreas analizadas.</li>
+<li>Leyenda: alta, media, baja y área analizada.</li>
+<li>Al hacer clic en un polígono se muestra:</li>
+<li>Distrito, lugar y sector.</li>
+<li>Superficie de pérdida.</li>
+<li>Confianza.</li>
+<li>Fecha.</li>
+<li>Fuente, método y periodo.</li>
+<li>NDVI antes y después.</li>
+<li>Escenas usadas.</li>
+<li>Centroide.</li>
+<li>Nota: cada cuadro es una celda de 400 m; el área de la alerta es la pérdida dentro de la celda.</li>
+</ul>
+<h3 id="104-alertas">10.4 Alertas</h3>
+<ul>
+<li>Tabla con ID, distrito, lugar, sector, superficie, confianza, nivel y fecha.</li>
+<li><strong>Buscador</strong> por ID, distrito, lugar, sector o barriada. No distingue mayúsculas ni tildes.</li>
+<li><strong>Filtros</strong> por nivel y distrito, con botón <strong>Limpiar</strong>.</li>
+<li>Contador <strong>X de Y alertas</strong> para saber cuántas coinciden.</li>
+<li>Sugerencias de lugares y sectores mientras se escribe.</li>
+<li>El <strong>sector</strong> es el corregimiento que contiene el centroide de la alerta, según el polígono ADM3 de geoBoundaries (CC BY 4.0).</li>
+<li>Detalle seleccionado.</li>
+<li>Notas metodológicas:</li>
+<li>Una caída de NDVI no prueba deforestación.</li>
+<li>Se necesita verificación adicional.</li>
+<li>Resolución de 10 m.</li>
+<li>Celdas de 400 m.</li>
+<li>Fórmula de confianza y reglas de nivel.</li>
+<li>Los administradores pueden cambiar el estado:</li>
+<li>Pendiente.</li>
+<li>En revisión.</li>
+<li>Resuelta.</li>
+<li>Falsa alarma.</li>
+</ul>
+<h3 id="105-comparacion-temporal">10.5 Comparación temporal</h3>
+<ul>
+<li>Selector de zona para comparar las 5 zonas.</li>
+<li>Imagen NDVI real de 2023.</li>
+<li>Imagen NDVI real de 2025.</li>
+<li>Periodo, número de escenas, NDVI medio y fuente.</li>
+<li>Barra de cambio: porcentaje del área analizada con pérdida.</li>
+<li>Diferencia media de NDVI del área completa.</li>
+</ul>
+<p>Las imágenes se generan con los datos reales, no son degradados decorativos.</p>
+<h3 id="106-reporte">10.6 Reporte</h3>
+<ul>
+<li>Área de estudio dinámica.</li>
+<li>Fuente: Sentinel-2 L2A, Earth Search / AWS Open Data.</li>
+<li>Método: mediana NDVI, máscara SCL, umbral 0,15, celdas de 400 m.</li>
+<li>Aclaración: no se ha entrenado un modelo de Machine Learning.</li>
+<li>Fórmula de confianza.</li>
+<li>Resultados: 891 ha, 13 alertas, 26,3 ha, NDVI 0,416 → 0,419.</li>
+<li>Limitaciones.</li>
+<li>Exportar CSV real con las alertas.</li>
+<li>Exportar PDF con la impresión del navegador.</li>
+</ul>
+<h3 id="107-reportes-ciudadanos">10.7 Reportes ciudadanos</h3>
+<ul>
+<li>Formulario con distrito, lugar, latitud, longitud, descripción y foto opcional.</li>
+<li>Mapa para elegir la ubicación.</li>
+<li>Búsqueda de lugares.</li>
+<li>Verificación automática:</li>
+<li>Con credenciales de Sentinel Hub: consulta NDVI de dos ventanas de 90 días.</li>
+<li>Sin credenciales: el reporte queda <strong>pendiente</strong>. No se inventan NDVI, no se crea alerta y no se dan puntos.</li>
+<li>Confirmación comunitaria: dos usuarios pueden confirmar un reporte y pasa a verificado.</li>
+<li>Administración: verificar o rechazar manualmente.</li>
+</ul>
+<h3 id="108-cuenta-y-puntos">10.8 Cuenta y puntos</h3>
+<ul>
+<li>Puntos actuales.</li>
+<li>Niveles:</li>
+<li>Novato: 0 puntos.</li>
+<li>Guardián: 50 puntos.</li>
+<li>Protector: 150 puntos.</li>
+<li>Reportes verificados y área reportada.</li>
+<li>Botón para activar notificaciones del navegador.</li>
+<li>Canje de recompensas:</li>
+<li>Certificado digital: 20 puntos.</li>
+<li>Plantación de un árbol: 50 puntos.</li>
+<li>Cupón de vivero: 30 puntos.</li>
+</ul>
+<p>Los puntos se descuentan al canjear. La entrega física de árboles o cupones no está integrada; es un paso externo.</p>
+<h3 id="109-administracion">10.9 Administración</h3>
+<ul>
+<li>Lista de reportes ciudadanos.</li>
+<li>Verificar o rechazar reportes.</li>
+<li>Cambiar estado de alertas.</li>
+<li>Resumen de reportes y usuarios.</li>
+<li>Resumen por distrito con reportes y área verificada.</li>
+<li>Auditoría de acciones.</li>
+<li>La app no envía datos a sistemas externos: todo queda en la base local.</li>
+</ul>
+<hr />
+<h2 id="11-roles-y-seguridad">11. Roles y seguridad</h2>
+<h3 id="111-roles">11.1 Roles</h3>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Permisos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user</code></td>
+<td>Ver dashboard, mapa, alertas, comparación, reporte, crear reportes, confirmar reportes, cuenta y puntos</td>
+</tr>
+<tr>
+<td><code>admin</code></td>
+<td>Todo lo anterior + administración de reportes, alertas y auditoría</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112-seguridad">11.2 Seguridad</h3>
+<ul>
+<li>Contraseñas cifradas con <code>password_hash</code> en PHP y <code>scrypt</code> en Node.</li>
+<li>Sesiones con cookie <code>HttpOnly</code> y <code>SameSite=Strict</code>.</li>
+<li>Validación de origen para escrituras.</li>
+<li>Límite de intentos de login: 12 por minuto.</li>
+<li>Límite de registro: 5 por hora.</li>
+<li>Límite de reportes: 20 por hora por usuario.</li>
+<li>Validación de distrito, coordenadas, texto y tamaño de foto.</li>
+<li>La foto debe ser PNG, JPG o WebP y pesar menos de 2 MB.</li>
+</ul>
+<p>Para producción:</p>
+<ul>
+<li>Cambiar usuarios y contraseñas de prueba.</li>
+<li>Usar HTTPS.</li>
+<li>Revisar los límites.</li>
+<li>No subir secretos a Git.</li>
+</ul>
+<hr />
+<h2 id="12-reportes-ciudadanos-y-verificacion">12. Reportes ciudadanos y verificación</h2>
+<h3 id="121-con-credenciales-de-sentinel-hub">12.1 Con credenciales de Sentinel Hub</h3>
+<p>Si existen <code>SENTINEL_HUB_CLIENT_ID</code> y <code>SENTINEL_HUB_CLIENT_SECRET</code>:</p>
+<ol>
+<li>El servidor pide NDVI de dos ventanas de 90 días.</li>
+<li>Compara el trimestre actual con el mismo trimestre del año anterior.</li>
+<li>Si la caída es ≥ 0,08, el reporte se verifica.</li>
+<li>Se crea una alerta y se dan puntos.</li>
+</ol>
+<h3 id="122-sin-credenciales">12.2 Sin credenciales</h3>
+<p>Si no hay credenciales:</p>
+<ul>
+<li>El reporte queda en estado <strong>pendiente</strong>.</li>
+<li>No se inventan NDVI.</li>
+<li>No se crea alerta.</li>
+<li>No se dan puntos.</li>
+<li>El usuario ve un mensaje claro.</li>
+</ul>
+<p>La app no usa un modo simulado.</p>
+<h3 id="123-confirmacion-comunitaria">12.3 Confirmación comunitaria</h3>
+<ul>
+<li>Un usuario no puede confirmar su propio reporte.</li>
+<li>Dos confirmaciones cambian el estado a <strong>verificado</strong>.</li>
+<li>La confirmación comunitaria no suma puntos en el código actual.</li>
+<li>Un administrador puede verificar o rechazar manualmente.</li>
+</ul>
+<h3 id="124-diferencia-con-el-analisis-de-valle-hermoso">12.4 Diferencia con el análisis de Valle Hermoso</h3>
+<p>El análisis de Valle Hermoso usa <strong>Earth Search</strong>, no Sentinel Hub. La verificación de reportes ciudadanos usa Sentinel Hub solo si hay credenciales. Son dos caminos distintos. Una mejora futura es usar Earth Search también para los reportes ciudadanos.</p>
+<hr />
+<h2 id="13-puntos-y-recompensas">13. Puntos y recompensas</h2>
+<h3 id="131-como-se-ganan-puntos">13.1 Cómo se ganan puntos</h3>
+<p>Solo un reporte ciudadano <strong>verificado</strong> da puntos:</p>
+<p>[
+\text{puntos} = \min(150, \max(10, \text{redondear}(\text{área} \times 10)))
+]</p>
+<p>Ejemplos:</p>
+<ul>
+<li>1,0 ha → 10 puntos.</li>
+<li>3,0 ha → 30 puntos.</li>
+<li>15,0 ha → 150 puntos.</li>
+<li>20,0 ha → 150 puntos (límite).</li>
+</ul>
+<p>Un reporte pendiente o rechazado no da puntos.</p>
+<h3 id="132-niveles">13.2 Niveles</h3>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th style="text-align: right;">Puntos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Novato</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Guardián</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>Protector</td>
+<td style="text-align: right;">150</td>
+</tr>
+</tbody>
+</table>
+<h3 id="133-recompensas">13.3 Recompensas</h3>
+<table>
+<thead>
+<tr>
+<th>Recompensa</th>
+<th style="text-align: right;">Costo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Certificado digital</td>
+<td style="text-align: right;">20 puntos</td>
+</tr>
+<tr>
+<td>Plantación de un árbol</td>
+<td style="text-align: right;">50 puntos</td>
+</tr>
+<tr>
+<td>Cupón de vivero</td>
+<td style="text-align: right;">30 puntos</td>
+</tr>
+</tbody>
+</table>
+<p>El canje descuenta los puntos. La entrega no está automatizada.</p>
+<hr />
+<h2 id="14-como-ejecutar">14. Cómo ejecutar</h2>
+<h3 id="141-xampp">14.1 XAMPP</h3>
+<ol>
+<li>Abrir el Panel de Control de XAMPP.</li>
+<li>Iniciar <strong>Apache</strong>.</li>
+<li>Abrir <code>http://localhost/forestwatch/</code>.</li>
+<li>Iniciar sesión con <code>admin / admin</code> o <code>usuario / usuario</code>.</li>
+</ol>
+<p>La base de datos está en:</p>
+<pre><code>C:\xampp\htdocs\forestwatch\api\data\forestwatch.db
+</code></pre>
+<h3 id="142-analisis-real">14.2 Análisis real</h3>
+<p>Desde la raíz del proyecto:</p>
+<pre><code class="language-bash">python analysis/analyze_valle_hermoso.py
+</code></pre>
+<p>El script:</p>
+<ul>
+<li>Busca escenas Sentinel-2.</li>
+<li>Calcula NDVI.</li>
+<li>Genera las imágenes.</li>
+<li>Actualiza la base SQLite.</li>
+<li>Inserta las alertas y el registro de análisis.</li>
+</ul>
+<p>No requiere credenciales.</p>
+<h3 id="143-servidor-node-alternativo">14.3 Servidor Node alternativo</h3>
+<pre><code class="language-bash">npm start
+</code></pre>
+<p>Abre <code>http://localhost:8000</code>. No es la versión principal.</p>
+<h3 id="144-variables-opcionales-de-sentinel-hub">14.4 Variables opcionales de Sentinel Hub</h3>
+<p>Copiar <code>.env.example</code> como <code>.env</code> y completar:</p>
+<pre><code>SENTINEL_HUB_CLIENT_ID=
+SENTINEL_HUB_CLIENT_SECRET=
+SENTINEL_HUB_BASE=https://services.sentinel-hub.com
+</code></pre>
+<p>Sin estas variables, la verificación de reportes ciudadanos queda pendiente. No se simula.</p>
+<hr />
+<h2 id="15-archivos-importantes">15. Archivos importantes</h2>
+<table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forestwatch/index.html</code></td>
+<td>Interfaz principal</td>
+</tr>
+<tr>
+<td><code>forestwatch/analysis/*.png</code></td>
+<td>Imágenes NDVI reales</td>
+</tr>
+<tr>
+<td><code>xampp/forestwatch/api/index.php</code></td>
+<td>API PHP</td>
+</tr>
+<tr>
+<td><code>xampp/forestwatch/api/db.php</code></td>
+<td>Esquema SQLite y usuarios</td>
+</tr>
+<tr>
+<td><code>analysis/analyze_valle_hermoso.py</code></td>
+<td>Análisis Sentinel-2</td>
+</tr>
+<tr>
+<td><code>analysis/valle_hermoso_result.json</code></td>
+<td>Resultado completo del análisis</td>
+</tr>
+<tr>
+<td><code>analysis/valle_hermoso_cells.csv</code></td>
+<td>Estadísticas por celda</td>
+</tr>
+<tr>
+<td><code>server/index.js</code></td>
+<td>API Node alternativa</td>
+</tr>
+<tr>
+<td><code>server/verify.js</code></td>
+<td>Verificación Sentinel Hub o pendiente</td>
+</tr>
+<tr>
+<td><code>DOCUMENTACION_FORESTWATCH.md</code></td>
+<td>Este documento</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="16-limitaciones">16. Limitaciones</h2>
+<ul>
+<li><strong>Nubes:</strong> Panamá tiene mucha nubosidad. Se usan 5 escenas y una mediana, pero algunas celdas pueden tener poca cobertura válida.</li>
+<li><strong>Resolución:</strong> 10 m por píxel. Cambios menores a una celda pueden no detectarse.</li>
+<li><strong>Celdas de 400 m:</strong> el mapa muestra cuadros grandes; el área de la alerta es la pérdida dentro del cuadro.</li>
+<li><strong>Estacionalidad:</strong> una caída de NDVI puede ser sequía, cosecha o cambio de cultivo.</li>
+<li><strong>NDVI no es deforestación:</strong> es una señal. Se necesita verificación.</li>
+<li><strong>Sin Machine Learning:</strong> no hay modelo entrenado. La confianza es un índice heurístico.</li>
+<li><strong>Cinco zonas reales:</strong> Valle Hermoso, La Chorrera, Capira, Chame y San Carlos. El resto de Panamá Oeste aún no tiene análisis.</li>
+<li><strong>Sin envío externo:</strong> la app no integra servicios de envío a terceros.</li>
+<li><strong>Reportes ciudadanos:</strong> sin Sentinel Hub, quedan pendientes.</li>
+<li><strong>Recompensas:</strong> el canje es interno; la entrega es externa.</li>
+</ul>
+<hr />
+<h2 id="17-proximos-pasos">17. Próximos pasos</h2>
+<ol>
+<li>Agregar más zonas de Panamá Oeste (ya hay cinco analizadas; faltan otras áreas de Arraiján y del resto de la región).</li>
+<li>Mantener los totales por distrito y por zona al agregar análisis.</li>
+<li>Conservar las alertas de todas las zonas en el mapa.</li>
+<li>Entrenar un modelo de Machine Learning con datos etiquetados y verificados.</li>
+<li>Validar alertas en campo con inspecciones georreferenciadas.</li>
+<li>Validar alertas en campo.</li>
+<li>Usar Earth Search para verificar reportes ciudadanos sin depender de Sentinel Hub.</li>
+<li>Agregar series de tiempo y más periodos.</li>
+</ol>
+<hr />
+<h2 id="18-verificacion-realizada">18. Verificación realizada</h2>
+<ul>
+<li>La API responde con <strong>891 ha</strong>, <strong>13 alertas</strong> y el análisis real.</li>
+<li>El dashboard muestra <strong>891 ha</strong>, <strong>13 alertas</strong>, <strong>26,3 ha</strong> y <strong>59 %</strong>.</li>
+<li>El mapa muestra <strong>13 cuadros reales</strong> en Valle Hermoso.</li>
+<li>La comparación muestra las <strong>imágenes NDVI reales</strong> de 2023 y 2025.</li>
+<li>El reporte muestra el área, el periodo y los resultados reales.</li>
+<li>El detalle de alerta muestra fuente, método, periodo, NDVI y escenas.</li>
+<li>No hay notificaciones ni auditoría con “datos de ejemplo”.</li>
+<li>PHP pasa la revisión de sintaxis.</li>
+<li>JavaScript pasa la revisión de sintaxis.</li>
+<li>La app está en <code>http://localhost/forestwatch/</code>.</li>
+</ul>
+<hr />
+<h2 id="19-glosario">19. Glosario</h2>
+<table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NDVI</strong></td>
+<td>Índice de vegetación que compara rojo e infrarrojo cercano</td>
+</tr>
+<tr>
+<td><strong>Sentinel-2 L2A</strong></td>
+<td>Imagen satelital corregida de superficie</td>
+</tr>
+<tr>
+<td><strong>SCL</strong></td>
+<td>Capa de clasificación de escena; marca nubes, sombras y agua</td>
+</tr>
+<tr>
+<td><strong>COG</strong></td>
+<td>GeoTIFF optimizado para leer solo una parte del archivo</td>
+</tr>
+<tr>
+<td><strong>STAC</strong></td>
+<td>Catálogo para buscar imágenes satelitales</td>
+</tr>
+<tr>
+<td><strong>BBox</strong></td>
+<td>Rectángulo de coordenadas que define el área de estudio</td>
+</tr>
+<tr>
+<td><strong>Celda</strong></td>
+<td>Cuadro de 400 m × 400 m usado para agrupar píxeles</td>
+</tr>
+<tr>
+<td><strong>Alerta</strong></td>
+<td>Celda con pérdida de NDVI suficiente para revisión</td>
+</tr>
+<tr>
+<td><strong>Confianza</strong></td>
+<td>Índice de fuerza de la caída de NDVI (55–95 %)</td>
+</tr>
+<tr>
+<td><strong>Nivel</strong></td>
+<td>Prioridad de revisión: alta, media o baja</td>
+</tr>
+<tr>
+<td><strong>Análisis</strong></td>
+<td>Ejecución completa del script sobre una zona</td>
+</tr>
+<tr>
+<td><strong>Píxel válido</strong></td>
+<td>Píxel sin nube, sombra, agua o dato faltante</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Fin del documento.</strong></p>
+<h2 id="administracion-cola-unica-de-trabajo">Administración (cola única de trabajo)</h2>
+<p>La vista de administración reúne <strong>reportes ciudadanos y alertas</strong> en una sola cola de trabajo,
+ordenada por antigüedad por defecto (el caso más antiguo primero). Incluye:</p>
+<ul>
+<li>Contadores: casos abiertos, vencidos, sin responsable, canjes pendientes y recuperaciones pendientes,
+  con avisos cuando hay vencidos, canjes o recuperaciones sin atender.</li>
+<li>Filtros por tipo, estado, distrito, responsable (incluye «sin responsable» y «asignados a mí»),
+  plazo (vencidos, vencen hoy, vencen en ≤3 días, sin plazo) y búsqueda por ID, lugar, usuario o sector.
+  Órdenes: más antigua, más reciente, por plazo más cercano y por prioridad.</li>
+<li><strong>Ficha completa</strong> al abrir un caso: evidencia NDVI/Sentinel-2 o de verificación del reporte, foto si
+  existe, botones «Ver en mapa» y «Abrir en Alertas», estado, responsable, plazo, notas internas e historial
+  (auditoría filtrada por el caso).</li>
+<li><strong>Duplicados</strong> (solo reportes): se marca un reporte como duplicado de otro y la ficha sugiere posibles
+  duplicados por mismo lugar y distrito.</li>
+<li><strong>Canjes</strong>: cada canje crea un registro <code>pendiente</code>; el administrador lo marca <code>entregado</code> o lo cancela
+  (cancelar devuelve los puntos). El usuario ve sus canjes y su estado en «Cuenta y puntos».</li>
+<li><strong>Usuarios</strong>: lista con correo, rol, puntos, reportes y canjes; el administrador puede suspender o
+  reactivar cuentas (no la propia ni cuentas de administrador). Una cuenta suspendida no puede iniciar sesión.</li>
+<li><strong>Recuperación de contraseña</strong>: la solicitud queda registrada (tabla <code>password_requests</code>); el administrador
+  fija una contraseña temporal desde la bandeja. No hay envío automático de correos.</li>
+<li><strong>Exportaciones</strong>: CSV de la cola filtrada, CSV de auditoría y copia de seguridad JSON
+  (<code>/api/admin/backup</code>, sin contraseñas ni fotos). Auditoría con buscador, hasta 100 registros.</li>
+</ul>
+<p>Datos nuevos: columnas <code>assignee</code>/<code>due_date</code> en <code>reports</code> y <code>alerts</code>, <code>duplicate_of</code> en <code>reports</code>,
+<code>suspended</code> en <code>users</code>, y tablas <code>case_notes</code>, <code>redemptions</code> y <code>password_requests</code> (mismos cambios en PHP y Node).</p>
+  </main>
+</body>
+</html>
