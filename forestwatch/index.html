@@ -779,6 +779,7 @@ const districtRefs = [
   { district: 'Arraiján', place: 'Vacamonte', lat: 8.9200, lng: -79.6200 },
   { district: 'Arraiján', place: 'Nuevo Arraiján', lat: 8.9200, lng: -79.7200 },
   { district: 'Arraiján', place: 'Valle Hermoso (barriada)', lat: 8.9275, lng: -79.7263 },
+  { district: 'Arraiján', place: 'Hato Montaña', lat: 8.9194, lng: -79.7391 },
   { district: 'Arraiján', place: 'Howard', lat: 8.8800, lng: -79.6000 },
   // Capira
   { district: 'Capira', place: 'Capira', lat: 8.7500, lng: -79.9000 },
@@ -1398,7 +1399,7 @@ function nearestLocation(lat, lng) {
     const d = Math.hypot(lat - ref.lat, lng - ref.lng);
     if (d < bestD) { bestD = d; best = { district: ref.district, place: ref.place }; }
   });
-  if (!best || bestD > 0.5) return null;
+  if (!best || bestD > 0.09) return null;
   return best;
 }
 function nearestDistrict(lat, lng) {
@@ -1426,10 +1427,17 @@ function setReportLocation(lat, lng, district) {
   } else {
     const loc = nearestLocation(lat, lng);
     if (loc) { dist = loc.district; place = loc.place; }
+    else {
+      let bd = Infinity;
+      Object.entries(districtCenters).forEach(([d, c]) => {
+        const dd = Math.hypot(lat - c[0], lng - c[1]);
+        if (dd < bd) { bd = dd; dist = d; }
+      });
+    }
   }
   if (dist) $('#repDistrict').value = dist;
   const placeEl = $('#repPlace');
-  if (placeEl) placeEl.textContent = place ? locLabel(dist, place) : '—';
+  if (placeEl) placeEl.textContent = dist ? locLabel(dist, place) : '—';
   if (!reportMap) return;
   const ll = L.latLng(lat, lng);
   if (reportMarker) reportMap.removeLayer(reportMarker);
