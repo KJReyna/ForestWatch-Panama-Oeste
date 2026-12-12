@@ -38,8 +38,8 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);backg
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 28px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.82);backdrop-filter:blur(14px)}
 .topbar h1{margin:0;font-family:'Fraunces',serif;font-weight:700;font-size:27px;letter-spacing:-.01em;color:var(--ink)}
 .topbar__actions{display:flex;align-items:center;gap:12px}
-.topbar__menu{display:none}
-.mobile-only{display:none}
+.topbar__menu{display:none !important}
+.mobile-only{display:none !important}
 .select{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
 .select select,.select input,select,input[type="text"],input[type="search"],input[type="password"],input[type="email"],input[type="number"],textarea{font:500 14px 'Plus Jakarta Sans',sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
 .select select:focus,input:focus,textarea:focus,select:focus{outline:none;border-color:#7fb069;box-shadow:0 0 0 4px rgba(127,176,105,.18)}
@@ -131,7 +131,7 @@ tr.row-click:hover{background:#f2f6ec}
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
-  .mobile-only{display:inline-flex;align-items:center;justify-content:center}
+  .mobile-only{display:inline-flex !important;align-items:center;justify-content:center}
   .topbar{flex-wrap:wrap;gap:10px;padding:16px}
   .topbar__actions{flex-wrap:wrap}
   .view{padding:16px}
@@ -172,3 +172,4 @@ tr.row-click:hover{background:#f2f6ec}
 }
 .leaflet-pane{z-index:400 !important}
 .leaflet-top{z-index:1000 !important}
+.nav-backdrop[hidden]{display:none !important}
