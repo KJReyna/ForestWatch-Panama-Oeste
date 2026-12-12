@@ -1029,11 +1029,11 @@ function initMap() {
   const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Tiles © Esri', maxZoom: 18
   }).addTo(map);
-  const streetLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '© OpenStreetMap · © CARTO', maxZoom: 19
+  const streetLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap', maxZoom: 19
   });
   const provLayer = L.layerGroup();
-  L.control.layers({ 'Satélite': satLayer, 'Calles (CARTO)': streetLayer }, { 'Provincias de Panamá': provLayer }, { position: 'topright' }).addTo(map);
+  L.control.layers({ 'Satélite': satLayer, 'Calles': streetLayer }, { 'Provincias de Panamá': provLayer }, { position: 'topright' }).addTo(map);
   loadProvincesLayer(provLayer, 'map');
 
   layerGroup = L.layerGroup().addTo(map);
