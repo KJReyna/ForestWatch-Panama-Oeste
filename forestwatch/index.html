@@ -768,7 +768,7 @@ const districtCenters = {
 // Puntos de referencia (corregimientos/barrios) mapeados a su distrito oficial
 const districtRefs = [
   // Arraiján
-  { district: 'Arraiján', place: 'Arraiján (cabecera)', lat: 8.9398, lng: -79.6404 },
+  { district: 'Arraiján', place: 'Arraiján', lat: 8.9398, lng: -79.6404 },
   { district: 'Arraiján', place: 'Burunga', lat: 8.9703, lng: -79.6725 },
   { district: 'Arraiján', place: 'Cerro Silvestre', lat: 8.9500, lng: -79.6300 },
   { district: 'Arraiján', place: 'Juan D. Arosemena', lat: 8.9400, lng: -79.7000 },
@@ -778,21 +778,42 @@ const districtRefs = [
   { district: 'Arraiján', place: 'Vista Alegre', lat: 8.9400, lng: -79.6800 },
   { district: 'Arraiján', place: 'Vacamonte', lat: 8.9200, lng: -79.6200 },
   { district: 'Arraiján', place: 'Nuevo Arraiján', lat: 8.9200, lng: -79.7200 },
-  { district: 'Arraiján', place: 'Valle Hermoso', lat: 8.9275, lng: -79.7263 },
+  { district: 'Arraiján', place: 'Valle Hermoso (barriada)', lat: 8.9275, lng: -79.7263 },
   { district: 'Arraiján', place: 'Howard', lat: 8.8800, lng: -79.6000 },
   // Capira
-  { district: 'Capira', place: 'Capira (cabecera)', lat: 8.7500, lng: -79.9000 },
+  { district: 'Capira', place: 'Capira', lat: 8.7500, lng: -79.9000 },
   { district: 'Capira', place: 'La Trinidad', lat: 8.7800, lng: -79.8800 },
   // La Chorrera
-  { district: 'La Chorrera', place: 'La Chorrera (cabecera)', lat: 8.8800, lng: -79.7830 },
+  { district: 'La Chorrera', place: 'La Chorrera', lat: 8.8800, lng: -79.7830 },
   { district: 'La Chorrera', place: 'El Coco', lat: 8.8600, lng: -79.7600 },
   // Chame
-  { district: 'Chame', place: 'Chame (cabecera)', lat: 8.6900, lng: -79.8900 },
+  { district: 'Chame', place: 'Chame', lat: 8.6900, lng: -79.8900 },
   { district: 'Chame', place: 'Bejuco', lat: 8.6500, lng: -79.8500 },
   // San Carlos
-  { district: 'San Carlos', place: 'San Carlos (cabecera)', lat: 8.5900, lng: -79.9600 },
-  { district: 'San Carlos', place: 'Coronado', lat: 8.5800, lng: -79.8800 }
+  { district: 'San Carlos', place: 'San Carlos', lat: 8.5900, lng: -79.9600 },
+  { district: 'Chame', place: 'Coronado', lat: 8.5800, lng: -79.8800 }
 ];
+
+// Etiquetas visibles: Valle Hermoso es barriada (no distrito) y nunca se repite
+// lugar = distrito (ej. "Chame · Chame"). El lugar guardado en BD no cambia.
+function displayPlace(place, district) {
+  if (!place) return district || '—';
+  if (place === 'Valle Hermoso' || place === 'Valle Hermoso (barriada)') return 'Valle Hermoso (barriada)';
+  return place;
+}
+function dbPlace(place) {
+  return place === 'Valle Hermoso (barriada)' ? 'Valle Hermoso' : place;
+}
+function sameName(a, b) {
+  return String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+}
+function locLabel(district, place, sector) {
+  const parts = [];
+  if (district) parts.push(district);
+  if (place && !sameName(place, district)) parts.push(displayPlace(place, district));
+  if (sector && !sameName(sector, place) && !sameName(sector, district)) parts.push(sector);
+  return parts.join(' · ');
+}
 
 const levelColor = { alta: '#c4436b', media: '#e7b551', baja: '#8a9a5b' };
 const levelLabel = { alta: 'Alta', media: 'Media', baja: 'Baja' };
@@ -839,14 +860,14 @@ function refreshMapLayers() {
     const [w, s, e, n] = a.bbox;
     L.rectangle([[s, w], [n, e]], { color: '#1f2a1f', weight: 1.5, dashArray: '6 6', fill: false })
       .addTo(layerGroup)
-      .bindTooltip(`Área analizada · ${fmt(a.areaHa, 1)} ha · ${a.place}`, { sticky: true });
+      .bindTooltip(`Área analizada · ${fmt(a.areaHa, 1)} ha · ${esc(displayPlace(a.place, a.district))}`, { sticky: true });
   });
   data.alerts.forEach(a => {
     const poly = L.polygon(a.coords.map(c => [c[0], c[1]]), {
       color: levelColor[a.level], weight: 2, fillColor: levelColor[a.level], fillOpacity: 0.35
     }).addTo(layerGroup);
     poly.on('click', () => selectAlert(a.id, true));
-    poly.bindTooltip(`${a.id} · ${a.district}${a.place ? ' · ' + a.place : ''}${a.sector ? ' · ' + a.sector : ''} · ${fmt(a.areaHa, 1)} ha`, { sticky: true });
+    poly.bindTooltip(`${a.id} · ${esc(locLabel(a.district, a.place, a.sector))} · ${fmt(a.areaHa, 1)} ha`, { sticky: true });
   });
   syncReportMarkers();
 }
@@ -967,7 +988,7 @@ function renderDashboard() {
   if ($('#kpiAreaSub')) $('#kpiAreaSub').textContent = runs.length ? `hectáreas · Panamá Oeste · ${runs.length} zona${runs.length === 1 ? '' : 's'}` : 'sin análisis registrado';
   if ($('#kpiLossSub')) $('#kpiLossSub').textContent = runs.length ? 'hectáreas · periodo analizado' : 'sin análisis registrado';
   if ($('#coverageNote')) $('#coverageNote').textContent = runs.length
-    ? `Zonas con análisis real: ${runs.map(a => { const n = data.alerts.filter(x => x.place === a.place && x.district === a.district).length; return `${a.place} (${n} alerta${n === 1 ? '' : 's'}${n === 0 ? ' — analizada, sin pérdida sobre el umbral' : ''})`; }).join(' · ')}. Otras zonas de Panamá Oeste aún no tienen análisis.`
+    ? `Zonas con análisis real: ${runs.map(a => { const n = data.alerts.filter(x => x.place === a.place && x.district === a.district).length; return `${displayPlace(a.place, a.district)} (${n} alerta${n === 1 ? '' : 's'}${n === 0 ? ' — analizada, sin pérdida sobre el umbral' : ''})`; }).join(' · ')}. Otras zonas de Panamá Oeste aún no tienen análisis.`
     : 'Sin análisis registrado.';
   if (currentView === 'dashboard' && $('#viewSubtitle')) {
     $('#viewSubtitle').textContent = runs.length ? `Panamá Oeste · ${runs.length} zona${runs.length === 1 ? '' : 's'} con análisis` : 'Panamá Oeste · sin análisis';
@@ -1008,7 +1029,7 @@ function tableHTML(list, detailed = false) {
     <thead><tr><th scope="col">ID</th><th scope="col">Distrito</th>${placeHead}<th scope="col">Superficie (ha)</th><th scope="col">Confianza</th><th scope="col">Nivel</th><th scope="col">Estado</th><th scope="col">Fecha</th></tr></thead>
     <tbody>${list.map(a => `
       <tr data-id="${a.id}" class="row-click" tabindex="0" aria-label="Alerta ${a.id}, ${esc(a.district)}, ${esc(a.place || '')}, ${fmt(a.areaHa, 1)} hectáreas">
-        <td>${a.id}</td><td>${esc(a.district)}</td><td>${esc(a.place || '—')}</td>${detailed ? `<td>${esc(a.sector || '—')}</td>` : ''}<td>${fmt(a.areaHa, 1)}</td>
+        <td>${a.id}</td><td>${esc(a.district)}</td><td>${a.place && !sameName(a.place, a.district) ? esc(displayPlace(a.place, a.district)) : '—'}</td>${detailed ? `<td>${esc(a.sector || '—')}</td>` : ''}<td>${fmt(a.areaHa, 1)}</td>
         <td>${(a.confidence * 100).toFixed(0)}%</td>
         <td><span class="pill" style="background:${levelColor[a.level]};color:${a.level === 'alta' ? '#fff' : '#1f2a1f'}">${levelLabel[a.level]}</span></td>
         <td><span class="status-pill">${alertStatusLabel[a.status] || 'Pendiente'}</span></td>
@@ -1060,7 +1081,7 @@ function renderMapZones() {
   if (!runs.length) { box.innerHTML = '<h2>Zonas analizadas</h2><p class="muted">Sin análisis.</p>'; return; }
   box.innerHTML = '<h2 style="margin:0 0 8px;font-size:17px;font-family:Fraunces,serif;color:var(--ink2)">Zonas analizadas</h2>' + runs.map((a, i) => {
     const n = data.alerts.filter(x => x.place === a.place && x.district === a.district).length;
-    return `<button class="zone-chip" type="button" data-zone="${i}"><span>${esc(a.place)}<br><small>${esc(a.district)} · ${fmtInt(a.areaHa)} ha</small></span><small>${n} alerta${n === 1 ? '' : 's'}${n === 0 ? ' · sin pérdida' : ''}</small></button>`;
+    return `<button class="zone-chip" type="button" data-zone="${i}"><span>${esc(displayPlace(a.place, a.district))}<br><small>${a.place && sameName(a.place, a.district) ? '' : esc(a.district) + ' · '}${fmtInt(a.areaHa)} ha</small></span><small>${n} alerta${n === 1 ? '' : 's'}${n === 0 ? ' · sin pérdida' : ''}</small></button>`;
   }).join('') + '<p class="muted" style="font-size:12px">Haz clic en una zona para enfocar su área analizada.</p>';
   box.querySelectorAll('[data-zone]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1081,7 +1102,7 @@ function selectAlert(id, pan) {
     </div>
     <dl class="meta">
       <div><dt>Distrito</dt><dd>${a.district}</dd></div>
-      <div><dt>Lugar</dt><dd>${a.place || '—'}</dd></div>
+      <div><dt>Lugar</dt><dd>${a.place && !sameName(a.place, a.district) ? esc(displayPlace(a.place, a.district)) : '—'}</dd></div>
       ${a.sector ? `<div><dt>Sector</dt><dd>${esc(a.sector)}</dd></div>` : ''}
       <div><dt>Superficie estimada</dt><dd>${fmt(a.areaHa, 1)} ha</dd></div>
       <div><dt>Confianza</dt><dd>${(a.confidence * 100).toFixed(0)}%</dd></div>
@@ -1096,7 +1117,7 @@ function selectAlert(id, pan) {
       ${(a.meanDrop != null || (a.ndviBefore != null && a.ndviAfter != null)) ? `<div><dt>Caída media NDVI (celda)</dt><dd>${fmt(a.meanDrop != null ? a.meanDrop : (a.ndviBefore - a.ndviAfter), 3)}</dd></div>` : ''}
       ${a.validFraction != null ? `<div><dt>Píxeles válidos</dt><dd>${Math.round(a.validFraction * 100)} % de la celda</dd></div>` : ''}
     </dl>
-    <p class="muted">Ubicación de referencia: ${esc(a.place || a.district)}${a.sector ? ', sector ' + esc(a.sector) : ''}, ${esc(a.district)}. Doble clic en una fila o botón para verla en el mapa.</p>
+    <p class="muted">Ubicación de referencia: ${esc(locLabel(a.district, a.place, a.sector))}. Doble clic en una fila o botón para verla en el mapa.</p>
     <div class="detail__actions">
       <button class="btn btn--sm" type="button" data-focus-alert="${a.id}">Ver en el mapa</button>
       <button class="btn btn--sm" type="button" data-copy-alert="${a.id}">Copiar ubicación</button>
@@ -1186,13 +1207,13 @@ function renderReport() {
   const alerts = data.alerts.length;
   if (runs.length) {
     const totalArea = runs.reduce((s, a) => s + (a.areaHa || 0), 0);
-    const zones = runs.map(a => `${a.place} (${a.district})`).join(', ');
+    const zones = runs.map(a => locLabel(a.district, a.place)).join(', ');
     const first = runs[0];
     $('#reportArea').textContent = `Panamá Oeste. Zonas analizadas: ${zones}. Área total: ${fmtInt(totalArea)} ha. Periodo: ${first.periodBefore} → ${first.periodAfter}.`;
-    const sinAlertas = runs.filter(a => !data.alerts.some(x => x.place === a.place && x.district === a.district)).map(a => a.place);
+    const sinAlertas = runs.filter(a => !data.alerts.some(x => x.place === a.place && x.district === a.district)).map(a => displayPlace(a.place, a.district));
     $('#reportSummary').textContent = `Se analizaron ${fmtInt(totalArea)} ha en ${runs.length} zona${runs.length === 1 ? '' : 's'} con Sentinel-2 L2A. Se detectaron ${alerts} alertas que suman ${fmt(loss, 1)} ha con caída de NDVI ≥ 0,15.` + (sinAlertas.length ? ` Zonas analizadas sin alertas sobre el umbral: ${sinAlertas.join(', ')}.` : '');
     if ($('#reportZones')) {
-      $('#reportZones').innerHTML = `<table><thead><tr><th scope="col">Zona</th><th scope="col">Distrito</th><th scope="col">Área (ha)</th><th scope="col">Pérdida (ha)</th><th scope="col">Escenas</th><th scope="col">Fecha</th></tr></thead><tbody>${runs.map(a => `<tr><td>${esc(a.place)}</td><td>${esc(a.district)}</td><td>${fmtInt(a.areaHa)}</td><td>${fmt(a.lossHa, 1)}</td><td>${a.scenesBefore}/${a.scenesAfter}</td><td>${esc(a.date || '—')}</td></tr>`).join('')}</tbody></table>`;
+      $('#reportZones').innerHTML = `<table><thead><tr><th scope="col">Zona</th><th scope="col">Distrito</th><th scope="col">Área (ha)</th><th scope="col">Pérdida (ha)</th><th scope="col">Escenas</th><th scope="col">Fecha</th></tr></thead><tbody>${runs.map(a => `<tr><td>${esc(displayPlace(a.place, a.district))}</td><td>${esc(a.district)}</td><td>${fmtInt(a.areaHa)}</td><td>${fmt(a.lossHa, 1)}</td><td>${a.scenesBefore}/${a.scenesAfter}</td><td>${esc(a.date || '—')}</td></tr>`).join('')}</tbody></table>`;
     }
   } else {
     $('#reportArea').textContent = 'Sin análisis registrado.';
@@ -1211,7 +1232,7 @@ function renderCompare() {
       const current = selected ? (selected.slug || selected.place) : (runs[0].slug || runs[0].place);
       sel.innerHTML = runs.map(a => {
         const key = a.slug || a.place;
-        return `<option value="${esc(key)}" ${key === current ? 'selected' : ''}>${esc(a.place)} · ${esc(a.district)}</option>`;
+        return `<option value="${esc(key)}" ${key === current ? 'selected' : ''}>${esc(locLabel(a.district, a.place))}</option>`;
       }).join('');
       sel.onchange = () => {
         compareAnalysis = runs.find(a => (a.slug || a.place) === sel.value) || runs[0] || null;
@@ -1239,13 +1260,13 @@ function renderCompare() {
     : `Esta zona fue analizada y no registró pérdida sobre el umbral (0 ha). No significa que no se haya analizado.`;
   const beforeLabel = $('#thumbBeforeLabel');
   const afterLabel = $('#thumbAfterLabel');
-  if (beforeLabel) beforeLabel.textContent = `NDVI · ${a.periodBefore}`;
-  if (afterLabel) afterLabel.textContent = `NDVI · ${a.periodAfter}`;
+  if (beforeLabel) beforeLabel.textContent = `NDVI · ${displayPlace(a.place, a.district)} · ${a.periodBefore}`;
+  if (afterLabel) afterLabel.textContent = `NDVI · ${displayPlace(a.place, a.district)} · ${a.periodAfter}`;
   const slug = a.slug || 'valle_hermoso';
   const imgA = $('#thumbBefore');
   const imgB = $('#thumbAfter');
-  if (imgA) { imgA.src = `analysis/${slug}_ndvi_2023.png`; imgA.alt = `Composición NDVI de la fecha anterior en ${a.place}`; }
-  if (imgB) { imgB.src = `analysis/${slug}_ndvi_2025.png`; imgB.alt = `Composición NDVI de la fecha posterior en ${a.place}`; }
+  if (imgA) { imgA.src = `analysis/${slug}_ndvi_2023.png`; imgA.alt = `Composición NDVI de la fecha anterior en ${displayPlace(a.place, a.district)}`; }
+  if (imgB) { imgB.src = `analysis/${slug}_ndvi_2025.png`; imgB.alt = `Composición NDVI de la fecha posterior en ${displayPlace(a.place, a.district)}`; }
   $('#cmpDateA').textContent = a.periodBefore;
   $('#cmpDateB').textContent = a.periodAfter;
   $('#cmpScenesA').textContent = a.scenesBefore;
@@ -1318,7 +1339,7 @@ document.addEventListener('click', (e) => {
   const copyBtn = e.target.closest('[data-copy-alert]');
   if (copyBtn) {
     const a = data.alerts.find(x => x.id === copyBtn.dataset.copyAlert);
-    if (a) copyText(`${a.place || a.district}${a.sector ? ', sector ' + a.sector : ''}, ${a.district} — https://www.google.com/maps?q=${a.lat},${a.lng}`);
+    if (a) copyText(`${locLabel(a.district, a.place, a.sector)} — https://www.google.com/maps?q=${a.lat},${a.lng}`);
     return;
   }
   const linkBtn = e.target.closest('[data-link-alert]');
@@ -1408,7 +1429,7 @@ function setReportLocation(lat, lng, district) {
   }
   if (dist) $('#repDistrict').value = dist;
   const placeEl = $('#repPlace');
-  if (placeEl) placeEl.textContent = place || '—';
+  if (placeEl) placeEl.textContent = place ? locLabel(dist, place) : '—';
   if (!reportMap) return;
   const ll = L.latLng(lat, lng);
   if (reportMarker) reportMap.removeLayer(reportMarker);
@@ -1424,7 +1445,7 @@ function syncReportMarkers() {
     const m = L.circleMarker([parseFloat(r.lat), parseFloat(r.lng)], {
       radius: 7, color, fillColor: color, fillOpacity: 0.85
     }).addTo(reportLayerGroup);
-    m.bindPopup(`${r.id} · ${r.district}${r.place ? ' · ' + r.place : ''} · ${r.status}`);
+    m.bindPopup(`${r.id} · ${esc(locLabel(r.district, r.place))} · ${r.status}`);
   });
 }
 
@@ -1432,7 +1453,7 @@ function localPlaceMatches(q) {
   const needle = normText(q);
   if (!needle) return [];
   const found = new Map();
-  const add = (name, lat, lng, extra) => { if (lat != null && lng != null) found.set(name + '|' + (extra || ''), { name: extra ? `${name} — ${extra}` : name, lat: Number(lat), lng: Number(lng) }); };
+  const add = (name, lat, lng, extra) => { if (lat != null && lng != null) { const label = displayPlace(name, extra); found.set(label + '|' + (extra || ''), { name: extra && !sameName(label, extra) ? `${label} — ${extra}` : label, lat: Number(lat), lng: Number(lng) }); } };
   districtRefs.forEach(r => { if (normText(r.place).includes(needle) || normText(r.district).includes(needle)) add(r.place, r.lat, r.lng, r.district); });
   Object.entries(districtCenters).forEach(([d, c]) => { if (normText(d).includes(needle)) add(d, c[0], c[1], 'distrito'); });
   analyses.forEach(a => { if (Array.isArray(a.bbox) && (normText(a.place).includes(needle) || normText(a.district).includes(needle))) add(a.place, (a.bbox[1] + a.bbox[3]) / 2, (a.bbox[0] + a.bbox[2]) / 2, a.district + ' · zona analizada'); });
@@ -2262,7 +2283,7 @@ function renderReports() {
     <thead><tr><th scope="col">ID</th><th scope="col">Distrito</th><th scope="col">Estado</th><th scope="col">Confirmaciones</th><th scope="col">Evidencia</th><th scope="col">Fecha</th></tr></thead>
     <tbody>${visibleReports.map(r => `
       <tr>
-        <td>${esc(r.id)}</td><td>${esc(r.district)}${r.place ? '<br><small class="muted">' + esc(r.place) + '</small>' : ''}${r.mine ? '<br><span class="status-pill">Tu reporte</span>' : ''}</td>
+        <td>${esc(r.id)}</td><td>${esc(r.district)}${r.place && !sameName(r.place, r.district) ? '<br><small class="muted">' + esc(displayPlace(r.place, r.district)) + '</small>' : ''}${r.mine ? '<br><span class="status-pill">Tu reporte</span>' : ''}</td>
         <td><span class="pill" title="${esc(r.reason||'')}" style="background:${r.status==='verificado'?'#2d5a3d':r.status==='rechazado'?'#8a9a5b':'#e7b551'};color:${r.status==='verificado'?'#fff':'#1f2a1f'}">${esc(r.status)}</span>${r.reason?`<br><small class="muted" title="${esc(r.reason)}">${esc(r.reason)}</small>`:''}</td>
         <td>${(r.confirmations||[]).length}/2 ${session && session.username !== r.owner && r.status !== 'verificado' ? `<button class="btn" data-confirm="${r.id}" type="button" aria-label="Confirmar reporte ${r.id}">Confirmar</button>` : ''}</td>
         <td><button class="btn" data-evidence="${r.id}" type="button" aria-label="Ver evidencia del reporte ${r.id}">Ver</button></td>
@@ -2288,7 +2309,7 @@ $('#repSubmit').addEventListener('click', async () => {
   }
   const loc = nearestLocation(parseFloat(lat), parseFloat(lng));
   const district = (loc && loc.district) ? loc.district : $('#repDistrict').value;
-  const place = (loc && loc.place) ? loc.place : district;
+  const place = (loc && loc.place) ? dbPlace(loc.place) : district;
   const desc = $('#repDesc').value.trim() || 'Sin descripción';
   const photoFile = $('#repPhoto').files && $('#repPhoto').files[0];
   let photoData = '';

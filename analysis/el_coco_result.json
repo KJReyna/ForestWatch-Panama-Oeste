@@ -1,0 +1,1359 @@
+{
+  "place": "El Coco",
+  "slug": "el_coco",
+  "district": "La Chorrera",
+  "bbox": [
+    -79.7735,
+    8.8465,
+    -79.7465,
+    8.8735
+  ],
+  "area_ha": 894.0,
+  "loss_ha": 55.49,
+  "period_before": "2023-01-01 a 2023-04-30",
+  "period_after": "2025-01-01 a 2025-04-30",
+  "period": "2023-01-01 a 2023-04-30 → 2025-01-01 a 2025-04-30",
+  "scenes_before": 5,
+  "scenes_after": 5,
+  "scenes": "5 antes / 5 después",
+  "ndvi_before": 0.478,
+  "ndvi_after": 0.466,
+  "mean_drop": 0.03,
+  "date": "2025-04-18",
+  "source": "Sentinel-2 L2A (Earth Search / AWS Open Data)",
+  "method": "Mediana NDVI estacional, máscara SCL y umbral de cambio",
+  "alerts": [
+    {
+      "area_ha": 1.0,
+      "ndvi_before": 0.43,
+      "ndvi_after": 0.42,
+      "mean_drop": 0.01,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.871775,
+      "lng": -79.771687,
+      "coords": [
+        [
+          8.873589656708175,
+          -79.77349970227603
+        ],
+        [
+          8.873577692867771,
+          -79.76986258854956
+        ],
+        [
+          8.869960470895657,
+          -79.76987463341969
+        ],
+        [
+          8.869972429783392,
+          -79.7735117115552
+        ]
+      ],
+      "valid_fraction": 0.774,
+      "sector": "Barrio Balboa"
+    },
+    {
+      "area_ha": 1.96,
+      "ndvi_before": 0.57,
+      "ndvi_after": 0.53,
+      "mean_drop": 0.044,
+      "confidence": 0.57,
+      "level": "baja",
+      "lat": 8.86811,
+      "lng": -79.757151,
+      "coords": [
+        [
+          8.869924381896775,
+          -79.75896342971774
+        ],
+        [
+          8.869912281452722,
+          -79.75532637210226
+        ],
+        [
+          8.86629507872244,
+          -79.75533855416599
+        ],
+        [
+          8.866307174155295,
+          -79.7589755762066
+        ]
+      ],
+      "valid_fraction": 0.886,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 1.79,
+      "ndvi_before": 0.51,
+      "ndvi_after": 0.46,
+      "mean_drop": 0.049,
+      "confidence": 0.57,
+      "level": "baja",
+      "lat": 8.864529,
+      "lng": -79.768074,
+      "coords": [
+        [
+          8.866343248208507,
+          -79.76988667318243
+        ],
+        [
+          8.866331258898567,
+          -79.7662496357299
+        ],
+        [
+          8.8627140404638,
+          -79.76626170594605
+        ],
+        [
+          8.862726024806598,
+          -79.76989870783805
+        ]
+      ],
+      "valid_fraction": 0.609,
+      "sector": "Playa Leona"
+    },
+    {
+      "area_ha": 1.01,
+      "ndvi_before": 0.48,
+      "ndvi_after": 0.45,
+      "mean_drop": 0.033,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.864468,
+      "lng": -79.749889,
+      "coords": [
+        [
+          8.86628294791576,
+          -79.75170153729287
+        ],
+        [
+          8.866270781735507,
+          -79.74806452560233
+        ],
+        [
+          8.862653588356277,
+          -79.7480767736174
+        ],
+        [
+          8.862665749496113,
+          -79.75171374974865
+        ]
+      ],
+      "valid_fraction": 0.816,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 3.07,
+      "ndvi_before": 0.51,
+      "ndvi_after": 0.41,
+      "mean_drop": 0.1,
+      "confidence": 0.65,
+      "level": "media",
+      "lat": 8.860911,
+      "lng": -79.768086,
+      "coords": [
+        [
+          8.862726024806598,
+          -79.76989870783805
+        ],
+        [
+          8.8627140404638,
+          -79.76626170594605
+        ],
+        [
+          8.859096821314465,
+          -79.76627377104022
+        ],
+        [
+          8.859108800690214,
+          -79.7699107373868
+        ]
+      ],
+      "valid_fraction": 0.687,
+      "sector": "Playa Leona"
+    },
+    {
+      "area_ha": 1.12,
+      "ndvi_before": 0.45,
+      "ndvi_after": 0.4,
+      "mean_drop": 0.047,
+      "confidence": 0.57,
+      "level": "baja",
+      "lat": 8.860899,
+      "lng": -79.764449,
+      "coords": [
+        [
+          8.8627140404638,
+          -79.76626170594605
+        ],
+        [
+          8.862702020761114,
+          -79.76262470917602
+        ],
+        [
+          8.859084806593481,
+          -79.76263680981538
+        ],
+        [
+          8.859096821314465,
+          -79.76627377104022
+        ]
+      ],
+      "valid_fraction": 0.609,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 1.02,
+      "ndvi_before": 0.48,
+      "ndvi_after": 0.42,
+      "mean_drop": 0.057,
+      "confidence": 0.59,
+      "level": "baja",
+      "lat": 8.860887,
+      "lng": -79.760812,
+      "coords": [
+        [
+          8.862702020761114,
+          -79.76262470917602
+        ],
+        [
+          8.862689965698777,
+          -79.75898771754304
+        ],
+        [
+          8.859072756527505,
+          -79.75899985372733
+        ],
+        [
+          8.859084806593481,
+          -79.76263680981538
+        ]
+      ],
+      "valid_fraction": 0.467,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 1.25,
+      "ndvi_before": 0.48,
+      "ndvi_after": 0.47,
+      "mean_drop": 0.004,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.857234,
+      "lng": -79.749914,
+      "coords": [
+        [
+          8.859048550361523,
+          -79.75172595702209
+        ],
+        [
+          8.859036394262004,
+          -79.74808901643505
+        ],
+        [
+          8.855419199452982,
+          -79.74810125405551
+        ],
+        [
+          8.85543135051227,
+          -79.75173815911344
+        ]
+      ],
+      "valid_fraction": 0.541,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 2.93,
+      "ndvi_before": 0.66,
+      "ndvi_after": 0.52,
+      "mean_drop": 0.138,
+      "confidence": 0.71,
+      "level": "media",
+      "lat": 8.857225,
+      "lng": -79.747277,
+      "coords": [
+        [
+          8.859036394262004,
+          -79.74808901643505
+        ],
+        [
+          8.859030912486219,
+          -79.74645239486556
+        ],
+        [
+          8.855413719950077,
+          -79.74646464847405
+        ],
+        [
+          8.855419199452982,
+          -79.74810125405551
+        ]
+      ],
+      "valid_fraction": 0.974,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 2.13,
+      "ndvi_before": 0.68,
+      "ndvi_after": 0.6,
+      "mean_drop": 0.076,
+      "confidence": 0.61,
+      "level": "media",
+      "lat": 8.853689,
+      "lng": -79.771747,
+      "coords": [
+        [
+          8.855503514937611,
+          -79.77355969775152
+        ],
+        [
+          8.855491575859638,
+          -79.7699227618289
+        ],
+        [
+          8.851874350315153,
+          -79.7699347811646
+        ],
+        [
+          8.85188628444092,
+          -79.77357168157172
+        ]
+      ],
+      "valid_fraction": 0.981,
+      "sector": "Playa Leona"
+    },
+    {
+      "area_ha": 3.41,
+      "ndvi_before": 0.53,
+      "ndvi_after": 0.37,
+      "mean_drop": 0.164,
+      "confidence": 0.75,
+      "level": "media",
+      "lat": 8.853617,
+      "lng": -79.749926,
+      "coords": [
+        [
+          8.85543135051227,
+          -79.75173815911344
+        ],
+        [
+          8.855419199452982,
+          -79.74810125405551
+        ],
+        [
+          8.851802003929485,
+          -79.74811348647907
+        ],
+        [
+          8.851814149948643,
+          -79.75175035602297
+        ]
+      ],
+      "valid_fraction": 0.455,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 2.33,
+      "ndvi_before": 0.64,
+      "ndvi_after": 0.55,
+      "mean_drop": 0.091,
+      "confidence": 0.64,
+      "level": "media",
+      "lat": 8.853608,
+      "lng": -79.747289,
+      "coords": [
+        [
+          8.855419199452982,
+          -79.74810125405551
+        ],
+        [
+          8.855413719950077,
+          -79.74646464847405
+        ],
+        [
+          8.851796526699422,
+          -79.74647689687882
+        ],
+        [
+          8.851802003929485,
+          -79.74811348647907
+        ]
+      ],
+      "valid_fraction": 0.949,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 1.01,
+      "ndvi_before": 0.63,
+      "ndvi_after": 0.6,
+      "mean_drop": 0.03,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.850072,
+      "lng": -79.771759,
+      "coords": [
+        [
+          8.85188628444092,
+          -79.77357168157172
+        ],
+        [
+          8.851874350315153,
+          -79.7699347811646
+        ],
+        [
+          8.848257124057037,
+          -79.76994679539413
+        ],
+        [
+          8.84826905323069,
+          -79.77358366030086
+        ]
+      ],
+      "valid_fraction": 0.953,
+      "sector": "Playa Leona"
+    },
+    {
+      "area_ha": 1.1,
+      "ndvi_before": 0.71,
+      "ndvi_after": 0.69,
+      "mean_drop": 0.015,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.850036,
+      "lng": -79.760849,
+      "coords": [
+        [
+          8.851850376115365,
+          -79.76266099568387
+        ],
+        [
+          8.851838336041823,
+          -79.75902411064047
+        ],
+        [
+          8.84822112472798,
+          -79.75903623136978
+        ],
+        [
+          8.848233159805448,
+          -79.76267308091352
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 5.42,
+      "ndvi_before": 0.75,
+      "ndvi_after": 0.62,
+      "mean_drop": 0.13,
+      "confidence": 0.7,
+      "level": "alta",
+      "lat": 8.850024,
+      "lng": -79.757212,
+      "coords": [
+        [
+          8.851838336041823,
+          -79.75902411064047
+        ],
+        [
+          8.851826260652835,
+          -79.75538723074847
+        ],
+        [
+          8.848209054349725,
+          -79.75539938697722
+        ],
+        [
+          8.84822112472798,
+          -79.75903623136978
+        ]
+      ],
+      "valid_fraction": 0.968,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 1.53,
+      "ndvi_before": 0.6,
+      "ndvi_after": 0.55,
+      "mean_drop": 0.043,
+      "confidence": 0.56,
+      "level": "baja",
+      "lat": 8.850012,
+      "lng": -79.753575,
+      "coords": [
+        [
+          8.851826260652835,
+          -79.75538723074847
+        ],
+        [
+          8.851814149948643,
+          -79.75175035602297
+        ],
+        [
+          8.848196948670916,
+          -79.75176254775091
+        ],
+        [
+          8.848209054349725,
+          -79.75539938697722
+        ]
+      ],
+      "valid_fraction": 0.816,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 5.62,
+      "ndvi_before": 0.59,
+      "ndvi_after": 0.45,
+      "mean_drop": 0.141,
+      "confidence": 0.71,
+      "level": "alta",
+      "lat": 8.849999,
+      "lng": -79.749938,
+      "coords": [
+        [
+          8.851814149948643,
+          -79.75175035602297
+        ],
+        [
+          8.851802003929485,
+          -79.74811348647907
+        ],
+        [
+          8.8481848076918,
+          -79.74812571370596
+        ],
+        [
+          8.848196948670916,
+          -79.75176254775091
+        ]
+      ],
+      "valid_fraction": 0.827,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 2.56,
+      "ndvi_before": 0.73,
+      "ndvi_after": 0.6,
+      "mean_drop": 0.132,
+      "confidence": 0.7,
+      "level": "media",
+      "lat": 8.849991,
+      "lng": -79.747301,
+      "coords": [
+        [
+          8.851802003929485,
+          -79.74811348647907
+        ],
+        [
+          8.851796526699422,
+          -79.74647689687882
+        ],
+        [
+          8.848179332734537,
+          -79.74648914008016
+        ],
+        [
+          8.8481848076918,
+          -79.74812571370596
+        ]
+      ],
+      "valid_fraction": 0.986,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 1.2,
+      "ndvi_before": 0.7,
+      "ndvi_after": 0.65,
+      "mean_drop": 0.043,
+      "confidence": 0.56,
+      "level": "baja",
+      "lat": 8.847359,
+      "lng": -79.771768,
+      "coords": [
+        [
+          8.84826905323069,
+          -79.77358366030086
+        ],
+        [
+          8.848257124057037,
+          -79.76994679539413
+        ],
+        [
+          8.846448510660464,
+          -79.76995280059417
+        ],
+        [
+          8.84646043735809,
+          -79.77358964775635
+        ]
+      ],
+      "valid_fraction": 0.919,
+      "sector": "Playa Leona"
+    },
+    {
+      "area_ha": 2.92,
+      "ndvi_before": 0.81,
+      "ndvi_after": 0.68,
+      "mean_drop": 0.124,
+      "confidence": 0.69,
+      "level": "media",
+      "lat": 8.847323,
+      "lng": -79.760858,
+      "coords": [
+        [
+          8.848233159805448,
+          -79.76267308091352
+        ],
+        [
+          8.84822112472798,
+          -79.75903623136978
+        ],
+        [
+          8.846412518803435,
+          -79.75904228980274
+        ],
+        [
+          8.846424551382896,
+          -79.76267912160229
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Playa Leona"
+    },
+    {
+      "area_ha": 5.4,
+      "ndvi_before": 0.72,
+      "ndvi_after": 0.45,
+      "mean_drop": 0.276,
+      "confidence": 0.91,
+      "level": "alta",
+      "lat": 8.847311,
+      "lng": -79.757221,
+      "coords": [
+        [
+          8.84822112472798,
+          -79.75903623136978
+        ],
+        [
+          8.848209054349725,
+          -79.75539938697722
+        ],
+        [
+          8.846400450930508,
+          -79.75540546315423
+        ],
+        [
+          8.846412518803435,
+          -79.75904228980274
+        ]
+      ],
+      "valid_fraction": 0.874,
+      "sector": "Playa Leona"
+    },
+    {
+      "area_ha": 4.08,
+      "ndvi_before": 0.76,
+      "ndvi_after": 0.59,
+      "mean_drop": 0.163,
+      "confidence": 0.74,
+      "level": "media",
+      "lat": 8.847299,
+      "lng": -79.753584,
+      "coords": [
+        [
+          8.848209054349725,
+          -79.75539938697722
+        ],
+        [
+          8.848196948670916,
+          -79.75176254775091
+        ],
+        [
+          8.846388347764359,
+          -79.75176864167186
+        ],
+        [
+          8.846400450930508,
+          -79.75540546315423
+        ]
+      ],
+      "valid_fraction": 0.98,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 1.63,
+      "ndvi_before": 0.71,
+      "ndvi_after": 0.54,
+      "mean_drop": 0.173,
+      "confidence": 0.76,
+      "level": "media",
+      "lat": 8.847278,
+      "lng": -79.74731,
+      "coords": [
+        [
+          8.8481848076918,
+          -79.74812571370596
+        ],
+        [
+          8.848179332734537,
+          -79.74648914008016
+        ],
+        [
+          8.846370735484344,
+          -79.74649525972958
+        ],
+        [
+          8.846376209305225,
+          -79.7481318253707
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Puerto Caimito"
+    }
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "area_ha": 1.0,
+      "ndvi_before": 0.428,
+      "ndvi_after": 0.419,
+      "mean_drop": 0.01,
+      "valid_fraction": 0.774,
+      "loss_pixels": 100
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "area_ha": 0.23,
+      "ndvi_before": 0.42,
+      "ndvi_after": 0.462,
+      "mean_drop": -0.042,
+      "valid_fraction": 0.502,
+      "loss_pixels": 23
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "area_ha": 0.55,
+      "ndvi_before": 0.481,
+      "ndvi_after": 0.495,
+      "mean_drop": -0.014,
+      "valid_fraction": 0.575,
+      "loss_pixels": 55
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "area_ha": 0.65,
+      "ndvi_before": 0.641,
+      "ndvi_after": 0.627,
+      "mean_drop": 0.014,
+      "valid_fraction": 0.892,
+      "loss_pixels": 65
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "area_ha": 0.26,
+      "ndvi_before": 0.684,
+      "ndvi_after": 0.692,
+      "mean_drop": -0.008,
+      "valid_fraction": 0.95,
+      "loss_pixels": 26
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "area_ha": 0.76,
+      "ndvi_before": 0.543,
+      "ndvi_after": 0.537,
+      "mean_drop": 0.006,
+      "valid_fraction": 0.599,
+      "loss_pixels": 76
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "area_ha": 0.4,
+      "ndvi_before": 0.653,
+      "ndvi_after": 0.662,
+      "mean_drop": -0.009,
+      "valid_fraction": 0.713,
+      "loss_pixels": 40
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.793,
+      "ndvi_after": 0.779,
+      "mean_drop": 0.014,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "area_ha": 0.46,
+      "ndvi_before": 0.448,
+      "ndvi_after": 0.451,
+      "mean_drop": -0.002,
+      "valid_fraction": 0.781,
+      "loss_pixels": 46
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "area_ha": 0.54,
+      "ndvi_before": 0.473,
+      "ndvi_after": 0.467,
+      "mean_drop": 0.005,
+      "valid_fraction": 0.591,
+      "loss_pixels": 54
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "area_ha": 0.04,
+      "ndvi_before": 0.322,
+      "ndvi_after": 0.331,
+      "mean_drop": -0.009,
+      "valid_fraction": 0.38,
+      "loss_pixels": 4
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "area_ha": 0.5,
+      "ndvi_before": 0.463,
+      "ndvi_after": 0.472,
+      "mean_drop": -0.009,
+      "valid_fraction": 0.843,
+      "loss_pixels": 50
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "area_ha": 1.96,
+      "ndvi_before": 0.575,
+      "ndvi_after": 0.531,
+      "mean_drop": 0.044,
+      "valid_fraction": 0.886,
+      "loss_pixels": 196
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "area_ha": 0.83,
+      "ndvi_before": 0.717,
+      "ndvi_after": 0.752,
+      "mean_drop": -0.035,
+      "valid_fraction": 0.744,
+      "loss_pixels": 83
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "area_ha": 0.04,
+      "ndvi_before": 0.793,
+      "ndvi_after": 0.84,
+      "mean_drop": -0.048,
+      "valid_fraction": 0.771,
+      "loss_pixels": 4
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.848,
+      "ndvi_after": 0.841,
+      "mean_drop": 0.007,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "area_ha": 0.13,
+      "ndvi_before": 0.675,
+      "ndvi_after": 0.738,
+      "mean_drop": -0.064,
+      "valid_fraction": 0.502,
+      "loss_pixels": 13
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "area_ha": 1.79,
+      "ndvi_before": 0.508,
+      "ndvi_after": 0.459,
+      "mean_drop": 0.049,
+      "valid_fraction": 0.609,
+      "loss_pixels": 179
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "area_ha": 0.66,
+      "ndvi_before": 0.499,
+      "ndvi_after": 0.481,
+      "mean_drop": 0.018,
+      "valid_fraction": 0.715,
+      "loss_pixels": 66
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "area_ha": 0.19,
+      "ndvi_before": 0.416,
+      "ndvi_after": 0.424,
+      "mean_drop": -0.009,
+      "valid_fraction": 0.637,
+      "loss_pixels": 19
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "area_ha": 0.24,
+      "ndvi_before": 0.367,
+      "ndvi_after": 0.397,
+      "mean_drop": -0.03,
+      "valid_fraction": 0.602,
+      "loss_pixels": 24
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "area_ha": 0.59,
+      "ndvi_before": 0.462,
+      "ndvi_after": 0.435,
+      "mean_drop": 0.026,
+      "valid_fraction": 0.882,
+      "loss_pixels": 59
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "area_ha": 1.01,
+      "ndvi_before": 0.485,
+      "ndvi_after": 0.451,
+      "mean_drop": 0.033,
+      "valid_fraction": 0.816,
+      "loss_pixels": 101
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "area_ha": 0.38,
+      "ndvi_before": 0.504,
+      "ndvi_after": 0.457,
+      "mean_drop": 0.048,
+      "valid_fraction": 0.919,
+      "loss_pixels": 38
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "area_ha": 0.2,
+      "ndvi_before": 0.704,
+      "ndvi_after": 0.729,
+      "mean_drop": -0.025,
+      "valid_fraction": 0.97,
+      "loss_pixels": 20
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "area_ha": 3.07,
+      "ndvi_before": 0.507,
+      "ndvi_after": 0.407,
+      "mean_drop": 0.1,
+      "valid_fraction": 0.687,
+      "loss_pixels": 307
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "area_ha": 1.12,
+      "ndvi_before": 0.446,
+      "ndvi_after": 0.399,
+      "mean_drop": 0.047,
+      "valid_fraction": 0.609,
+      "loss_pixels": 112
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "area_ha": 1.02,
+      "ndvi_before": 0.479,
+      "ndvi_after": 0.422,
+      "mean_drop": 0.057,
+      "valid_fraction": 0.467,
+      "loss_pixels": 102
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "area_ha": 0.29,
+      "ndvi_before": 0.42,
+      "ndvi_after": 0.383,
+      "mean_drop": 0.037,
+      "valid_fraction": 0.269,
+      "loss_pixels": 29
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "area_ha": 0.34,
+      "ndvi_before": 0.385,
+      "ndvi_after": 0.349,
+      "mean_drop": 0.037,
+      "valid_fraction": 0.406,
+      "loss_pixels": 34
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "area_ha": 0.66,
+      "ndvi_before": 0.435,
+      "ndvi_after": 0.408,
+      "mean_drop": 0.027,
+      "valid_fraction": 0.796,
+      "loss_pixels": 66
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "area_ha": 0.2,
+      "ndvi_before": 0.522,
+      "ndvi_after": 0.494,
+      "mean_drop": 0.028,
+      "valid_fraction": 0.963,
+      "loss_pixels": 20
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "area_ha": 0.23,
+      "ndvi_before": 0.572,
+      "ndvi_after": 0.614,
+      "mean_drop": -0.043,
+      "valid_fraction": 0.816,
+      "loss_pixels": 23
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "area_ha": 0.64,
+      "ndvi_before": 0.551,
+      "ndvi_after": 0.554,
+      "mean_drop": -0.003,
+      "valid_fraction": 0.841,
+      "loss_pixels": 64
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "area_ha": 0.19,
+      "ndvi_before": 0.756,
+      "ndvi_after": 0.742,
+      "mean_drop": 0.013,
+      "valid_fraction": 0.777,
+      "loss_pixels": 19
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "area_ha": 0.24,
+      "ndvi_before": 0.532,
+      "ndvi_after": 0.507,
+      "mean_drop": 0.024,
+      "valid_fraction": 0.629,
+      "loss_pixels": 24
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "area_ha": 0.26,
+      "ndvi_before": 0.417,
+      "ndvi_after": 0.382,
+      "mean_drop": 0.035,
+      "valid_fraction": 0.268,
+      "loss_pixels": 26
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "area_ha": 0.44,
+      "ndvi_before": 0.373,
+      "ndvi_after": 0.315,
+      "mean_drop": 0.059,
+      "valid_fraction": 0.266,
+      "loss_pixels": 44
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "area_ha": 1.25,
+      "ndvi_before": 0.476,
+      "ndvi_after": 0.472,
+      "mean_drop": 0.004,
+      "valid_fraction": 0.541,
+      "loss_pixels": 125
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "area_ha": 2.93,
+      "ndvi_before": 0.662,
+      "ndvi_after": 0.524,
+      "mean_drop": 0.138,
+      "valid_fraction": 0.974,
+      "loss_pixels": 293
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "area_ha": 2.13,
+      "ndvi_before": 0.679,
+      "ndvi_after": 0.603,
+      "mean_drop": 0.076,
+      "valid_fraction": 0.981,
+      "loss_pixels": 213
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "area_ha": 0.25,
+      "ndvi_before": 0.748,
+      "ndvi_after": 0.738,
+      "mean_drop": 0.01,
+      "valid_fraction": 1.0,
+      "loss_pixels": 25
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "area_ha": 0.1,
+      "ndvi_before": 0.692,
+      "ndvi_after": 0.688,
+      "mean_drop": 0.004,
+      "valid_fraction": 1.0,
+      "loss_pixels": 10
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "area_ha": 0.63,
+      "ndvi_before": 0.592,
+      "ndvi_after": 0.572,
+      "mean_drop": 0.02,
+      "valid_fraction": 1.0,
+      "loss_pixels": 63
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "area_ha": 0.87,
+      "ndvi_before": 0.756,
+      "ndvi_after": 0.732,
+      "mean_drop": 0.024,
+      "valid_fraction": 0.871,
+      "loss_pixels": 87
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "area_ha": 0.68,
+      "ndvi_before": 0.528,
+      "ndvi_after": 0.496,
+      "mean_drop": 0.032,
+      "valid_fraction": 0.494,
+      "loss_pixels": 68
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "area_ha": 3.41,
+      "ndvi_before": 0.53,
+      "ndvi_after": 0.366,
+      "mean_drop": 0.164,
+      "valid_fraction": 0.455,
+      "loss_pixels": 341
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "area_ha": 2.33,
+      "ndvi_before": 0.64,
+      "ndvi_after": 0.549,
+      "mean_drop": 0.091,
+      "valid_fraction": 0.949,
+      "loss_pixels": 233
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "area_ha": 1.01,
+      "ndvi_before": 0.629,
+      "ndvi_after": 0.599,
+      "mean_drop": 0.03,
+      "valid_fraction": 0.953,
+      "loss_pixels": 101
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "area_ha": 0.1,
+      "ndvi_before": 0.74,
+      "ndvi_after": 0.732,
+      "mean_drop": 0.007,
+      "valid_fraction": 0.996,
+      "loss_pixels": 10
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "area_ha": 0.04,
+      "ndvi_before": 0.768,
+      "ndvi_after": 0.748,
+      "mean_drop": 0.021,
+      "valid_fraction": 1.0,
+      "loss_pixels": 4
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "area_ha": 1.1,
+      "ndvi_before": 0.708,
+      "ndvi_after": 0.693,
+      "mean_drop": 0.015,
+      "valid_fraction": 1.0,
+      "loss_pixels": 110
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "area_ha": 5.42,
+      "ndvi_before": 0.749,
+      "ndvi_after": 0.619,
+      "mean_drop": 0.13,
+      "valid_fraction": 0.968,
+      "loss_pixels": 542
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "area_ha": 1.53,
+      "ndvi_before": 0.598,
+      "ndvi_after": 0.554,
+      "mean_drop": 0.043,
+      "valid_fraction": 0.816,
+      "loss_pixels": 153
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "area_ha": 5.62,
+      "ndvi_before": 0.59,
+      "ndvi_after": 0.449,
+      "mean_drop": 0.141,
+      "valid_fraction": 0.827,
+      "loss_pixels": 562
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "area_ha": 2.56,
+      "ndvi_before": 0.73,
+      "ndvi_after": 0.598,
+      "mean_drop": 0.132,
+      "valid_fraction": 0.986,
+      "loss_pixels": 256
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "area_ha": 1.2,
+      "ndvi_before": 0.695,
+      "ndvi_after": 0.652,
+      "mean_drop": 0.043,
+      "valid_fraction": 0.919,
+      "loss_pixels": 120
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "area_ha": 0.22,
+      "ndvi_before": 0.544,
+      "ndvi_after": 0.559,
+      "mean_drop": -0.014,
+      "valid_fraction": 0.894,
+      "loss_pixels": 22
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "area_ha": 0.07,
+      "ndvi_before": 0.79,
+      "ndvi_after": 0.748,
+      "mean_drop": 0.041,
+      "valid_fraction": 1.0,
+      "loss_pixels": 7
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "area_ha": 2.92,
+      "ndvi_before": 0.806,
+      "ndvi_after": 0.682,
+      "mean_drop": 0.124,
+      "valid_fraction": 1.0,
+      "loss_pixels": 292
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "area_ha": 5.4,
+      "ndvi_before": 0.722,
+      "ndvi_after": 0.446,
+      "mean_drop": 0.276,
+      "valid_fraction": 0.874,
+      "loss_pixels": 540
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "area_ha": 4.08,
+      "ndvi_before": 0.755,
+      "ndvi_after": 0.593,
+      "mean_drop": 0.163,
+      "valid_fraction": 0.98,
+      "loss_pixels": 408
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "area_ha": 0.42,
+      "ndvi_before": 0.55,
+      "ndvi_after": 0.525,
+      "mean_drop": 0.025,
+      "valid_fraction": 0.998,
+      "loss_pixels": 42
+    },
+    {
+      "row": 7,
+      "col": 7,
+      "area_ha": 1.63,
+      "ndvi_before": 0.713,
+      "ndvi_after": 0.541,
+      "mean_drop": 0.173,
+      "valid_fraction": 1.0,
+      "loss_pixels": 163
+    }
+  ]
+}

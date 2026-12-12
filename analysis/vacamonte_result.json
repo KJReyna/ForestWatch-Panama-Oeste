@@ -1,0 +1,1029 @@
+{
+  "place": "Vacamonte",
+  "slug": "vacamonte",
+  "district": "Arraiján",
+  "bbox": [
+    -79.6335,
+    8.9065,
+    -79.6065,
+    8.9335
+  ],
+  "area_ha": 894.0,
+  "loss_ha": 20.16,
+  "period_before": "2023-01-01 a 2023-04-30",
+  "period_after": "2025-01-01 a 2025-04-30",
+  "period": "2023-01-01 a 2023-04-30 → 2025-01-01 a 2025-04-30",
+  "scenes_before": 5,
+  "scenes_after": 5,
+  "scenes": "5 antes / 5 después",
+  "ndvi_before": 0.719,
+  "ndvi_after": 0.709,
+  "mean_drop": 0.012,
+  "date": "2025-03-04",
+  "source": "Sentinel-2 L2A (Earth Search / AWS Open Data)",
+  "method": "Mediana NDVI estacional, máscara SCL y umbral de cambio",
+  "alerts": [
+    {
+      "area_ha": 1.09,
+      "ndvi_before": 0.47,
+      "ndvi_after": 0.46,
+      "mean_drop": 0.015,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.924551,
+      "lng": -79.631715,
+      "coords": [
+        [
+          8.926366406663458,
+          -79.63352656380022
+        ],
+        [
+          8.926353001138356,
+          -79.62988913152881
+        ],
+        [
+          8.92273599122589,
+          -79.62990262779492
+        ],
+        [
+          8.922749391233621,
+          -79.63354002426303
+        ]
+      ],
+      "valid_fraction": 0.946,
+      "sector": "Veracruz"
+    },
+    {
+      "area_ha": 1.35,
+      "ndvi_before": 0.55,
+      "ndvi_after": 0.52,
+      "mean_drop": 0.033,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.924538,
+      "lng": -79.628077,
+      "coords": [
+        [
+          8.926353001138356,
+          -79.62988913152881
+        ],
+        [
+          8.926339560003091,
+          -79.62625170494896
+        ],
+        [
+          8.922722555622654,
+          -79.62626523701806
+        ],
+        [
+          8.92273599122589,
+          -79.62990262779492
+        ]
+      ],
+      "valid_fraction": 0.965,
+      "sector": "Veracruz"
+    },
+    {
+      "area_ha": 1.21,
+      "ndvi_before": 0.5,
+      "ndvi_after": 0.43,
+      "mean_drop": 0.069,
+      "confidence": 0.6,
+      "level": "baja",
+      "lat": 8.92446,
+      "lng": -79.607253,
+      "coords": [
+        [
+          8.926271820183752,
+          -79.60806465795119
+        ],
+        [
+          8.926265679934533,
+          -79.60642783078364
+        ],
+        [
+          8.922648705961238,
+          -79.60644155797434
+        ],
+        [
+          8.922654843683286,
+          -79.60807836903123
+        ]
+      ],
+      "valid_fraction": 0.886,
+      "sector": "Veracruz"
+    },
+    {
+      "area_ha": 1.2,
+      "ndvi_before": 0.54,
+      "ndvi_after": 0.53,
+      "mean_drop": 0.014,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.920934,
+      "lng": -79.631728,
+      "coords": [
+        [
+          8.922749391233621,
+          -79.63354002426303
+        ],
+        [
+          8.92273599122589,
+          -79.62990262779492
+        ],
+        [
+          8.91911898059042,
+          -79.62991611836975
+        ],
+        [
+          8.919132375080883,
+          -79.63355347904968
+        ]
+      ],
+      "valid_fraction": 0.991,
+      "sector": "Veracruz"
+    },
+    {
+      "area_ha": 1.29,
+      "ndvi_before": 0.81,
+      "ndvi_after": 0.77,
+      "mean_drop": 0.037,
+      "confidence": 0.56,
+      "level": "baja",
+      "lat": 8.917317,
+      "lng": -79.631742,
+      "coords": [
+        [
+          8.919132375080883,
+          -79.63355347904968
+        ],
+        [
+          8.91911898059042,
+          -79.62991611836975
+        ],
+        [
+          8.915501969232233,
+          -79.62992960325359
+        ],
+        [
+          8.915515358205534,
+          -79.63356692816042
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Veracruz"
+    },
+    {
+      "area_ha": 1.32,
+      "ndvi_before": 0.74,
+      "ndvi_after": 0.72,
+      "mean_drop": 0.014,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.91729,
+      "lng": -79.624467,
+      "coords": [
+        [
+          8.919105550519108,
+          -79.62627876338082
+        ],
+        [
+          8.919092084867213,
+          -79.62264141409797
+        ],
+        [
+          8.915475084587317,
+          -79.62265497052718
+        ],
+        [
+          8.91548854469274,
+          -79.62629228403746
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Veracruz"
+    },
+    {
+      "area_ha": 1.22,
+      "ndvi_before": 0.73,
+      "ndvi_after": 0.69,
+      "mean_drop": 0.032,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.913687,
+      "lng": -79.628118,
+      "coords": [
+        [
+          8.915501969232233,
+          -79.62992960325359
+        ],
+        [
+          8.91548854469274,
+          -79.62629228403746
+        ],
+        [
+          8.91187153814383,
+          -79.6263057989883
+        ],
+        [
+          8.91188495715161,
+          -79.6299430824467
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Veracruz"
+    },
+    {
+      "area_ha": 1.82,
+      "ndvi_before": 0.67,
+      "ndvi_after": 0.65,
+      "mean_drop": 0.025,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.913673,
+      "lng": -79.62448,
+      "coords": [
+        [
+          8.91548854469274,
+          -79.62629228403746
+        ],
+        [
+          8.915475084587317,
+          -79.62265497052718
+        ],
+        [
+          8.911858083584779,
+          -79.62266852123545
+        ],
+        [
+          8.91187153814383,
+          -79.6263057989883
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Veracruz"
+    },
+    {
+      "area_ha": 2.29,
+      "ndvi_before": 0.76,
+      "ndvi_after": 0.69,
+      "mean_drop": 0.062,
+      "confidence": 0.59,
+      "level": "media",
+      "lat": 8.910083,
+      "lng": -79.631768,
+      "coords": [
+        [
+          8.911898340607847,
+          -79.63358037159554
+        ],
+        [
+          8.91188495715161,
+          -79.6299430824467
+        ],
+        [
+          8.908267944348832,
+          -79.62995655594936
+        ],
+        [
+          8.908281322288115,
+          -79.6335938093553
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Veracruz"
+    },
+    {
+      "area_ha": 2.1,
+      "ndvi_before": 0.73,
+      "ndvi_after": 0.68,
+      "mean_drop": 0.048,
+      "confidence": 0.57,
+      "level": "media",
+      "lat": 8.910056,
+      "lng": -79.624494,
+      "coords": [
+        [
+          8.91187153814383,
+          -79.6263057989883
+        ],
+        [
+          8.911858083584779,
+          -79.62266852123545
+        ],
+        [
+          8.908241081859876,
+          -79.6226820662231
+        ],
+        [
+          8.908254530872664,
+          -79.6263193082336
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Veracruz"
+    },
+    {
+      "area_ha": 4.23,
+      "ndvi_before": 0.82,
+      "ndvi_after": 0.63,
+      "mean_drop": 0.192,
+      "confidence": 0.79,
+      "level": "media",
+      "lat": 8.90737,
+      "lng": -79.631779,
+      "coords": [
+        [
+          8.908281322288115,
+          -79.6335938093553
+        ],
+        [
+          8.908267944348832,
+          -79.62995655594936
+        ],
+        [
+          8.906459437676729,
+          -79.62996329056688
+        ],
+        [
+          8.906472812857572,
+          -79.63360052610702
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Veracruz"
+    },
+    {
+      "area_ha": 1.04,
+      "ndvi_before": 0.7,
+      "ndvi_after": 0.68,
+      "mean_drop": 0.024,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.907344,
+      "lng": -79.624504,
+      "coords": [
+        [
+          8.908254530872664,
+          -79.6263193082336
+        ],
+        [
+          8.908241081859876,
+          -79.6226820662231
+        ],
+        [
+          8.90643258072663,
+          -79.62268883657178
+        ],
+        [
+          8.906446026966323,
+          -79.62632606071676
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Veracruz"
+    }
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "area_ha": 0.4,
+      "ndvi_before": 0.53,
+      "ndvi_after": 0.537,
+      "mean_drop": -0.007,
+      "valid_fraction": 0.982,
+      "loss_pixels": 40
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "area_ha": 0.52,
+      "ndvi_before": 0.666,
+      "ndvi_after": 0.647,
+      "mean_drop": 0.019,
+      "valid_fraction": 0.962,
+      "loss_pixels": 52
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "area_ha": 0.0,
+      "ndvi_before": 0.84,
+      "ndvi_after": 0.843,
+      "mean_drop": -0.003,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "area_ha": 0.02,
+      "ndvi_before": 0.843,
+      "ndvi_after": 0.847,
+      "mean_drop": -0.004,
+      "valid_fraction": 1.0,
+      "loss_pixels": 2
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "area_ha": 0.03,
+      "ndvi_before": 0.842,
+      "ndvi_after": 0.821,
+      "mean_drop": 0.021,
+      "valid_fraction": 1.0,
+      "loss_pixels": 3
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "area_ha": 0.0,
+      "ndvi_before": 0.864,
+      "ndvi_after": 0.851,
+      "mean_drop": 0.013,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.864,
+      "ndvi_after": 0.857,
+      "mean_drop": 0.007,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.866,
+      "ndvi_after": 0.856,
+      "mean_drop": 0.01,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "area_ha": 0.16,
+      "ndvi_before": 0.467,
+      "ndvi_after": 0.487,
+      "mean_drop": -0.02,
+      "valid_fraction": 0.914,
+      "loss_pixels": 16
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "area_ha": 0.86,
+      "ndvi_before": 0.618,
+      "ndvi_after": 0.58,
+      "mean_drop": 0.039,
+      "valid_fraction": 0.987,
+      "loss_pixels": 86
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "area_ha": 0.09,
+      "ndvi_before": 0.789,
+      "ndvi_after": 0.781,
+      "mean_drop": 0.008,
+      "valid_fraction": 0.989,
+      "loss_pixels": 9
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "area_ha": 0.05,
+      "ndvi_before": 0.851,
+      "ndvi_after": 0.854,
+      "mean_drop": -0.003,
+      "valid_fraction": 1.0,
+      "loss_pixels": 5
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "area_ha": 0.02,
+      "ndvi_before": 0.851,
+      "ndvi_after": 0.846,
+      "mean_drop": 0.004,
+      "valid_fraction": 1.0,
+      "loss_pixels": 2
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "area_ha": 0.03,
+      "ndvi_before": 0.861,
+      "ndvi_after": 0.854,
+      "mean_drop": 0.007,
+      "valid_fraction": 1.0,
+      "loss_pixels": 3
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.834,
+      "ndvi_after": 0.828,
+      "mean_drop": 0.007,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "area_ha": 0.01,
+      "ndvi_before": 0.559,
+      "ndvi_after": 0.603,
+      "mean_drop": -0.044,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "area_ha": 1.09,
+      "ndvi_before": 0.47,
+      "ndvi_after": 0.455,
+      "mean_drop": 0.015,
+      "valid_fraction": 0.946,
+      "loss_pixels": 109
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "area_ha": 1.35,
+      "ndvi_before": 0.548,
+      "ndvi_after": 0.515,
+      "mean_drop": 0.033,
+      "valid_fraction": 0.965,
+      "loss_pixels": 135
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "area_ha": 0.04,
+      "ndvi_before": 0.806,
+      "ndvi_after": 0.797,
+      "mean_drop": 0.01,
+      "valid_fraction": 1.0,
+      "loss_pixels": 4
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "area_ha": 0.01,
+      "ndvi_before": 0.864,
+      "ndvi_after": 0.853,
+      "mean_drop": 0.012,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "area_ha": 0.0,
+      "ndvi_before": 0.856,
+      "ndvi_after": 0.849,
+      "mean_drop": 0.007,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "area_ha": 0.0,
+      "ndvi_before": 0.866,
+      "ndvi_after": 0.857,
+      "mean_drop": 0.009,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.829,
+      "ndvi_after": 0.812,
+      "mean_drop": 0.017,
+      "valid_fraction": 0.991,
+      "loss_pixels": 0
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "area_ha": 1.21,
+      "ndvi_before": 0.501,
+      "ndvi_after": 0.433,
+      "mean_drop": 0.069,
+      "valid_fraction": 0.886,
+      "loss_pixels": 121
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "area_ha": 1.2,
+      "ndvi_before": 0.54,
+      "ndvi_after": 0.526,
+      "mean_drop": 0.014,
+      "valid_fraction": 0.991,
+      "loss_pixels": 120
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "area_ha": 0.91,
+      "ndvi_before": 0.6,
+      "ndvi_after": 0.567,
+      "mean_drop": 0.032,
+      "valid_fraction": 0.971,
+      "loss_pixels": 91
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "area_ha": 0.05,
+      "ndvi_before": 0.787,
+      "ndvi_after": 0.775,
+      "mean_drop": 0.012,
+      "valid_fraction": 1.0,
+      "loss_pixels": 5
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "area_ha": 0.02,
+      "ndvi_before": 0.852,
+      "ndvi_after": 0.824,
+      "mean_drop": 0.029,
+      "valid_fraction": 1.0,
+      "loss_pixels": 2
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "area_ha": 0.0,
+      "ndvi_before": 0.853,
+      "ndvi_after": 0.837,
+      "mean_drop": 0.015,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "area_ha": 0.0,
+      "ndvi_before": 0.862,
+      "ndvi_after": 0.853,
+      "mean_drop": 0.009,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "area_ha": 0.23,
+      "ndvi_before": 0.787,
+      "ndvi_after": 0.775,
+      "mean_drop": 0.012,
+      "valid_fraction": 0.847,
+      "loss_pixels": 23
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.41,
+      "ndvi_after": 0.444,
+      "mean_drop": -0.034,
+      "valid_fraction": 0.264,
+      "loss_pixels": 0
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "area_ha": 1.29,
+      "ndvi_before": 0.807,
+      "ndvi_after": 0.77,
+      "mean_drop": 0.037,
+      "valid_fraction": 1.0,
+      "loss_pixels": 129
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "area_ha": 0.31,
+      "ndvi_before": 0.699,
+      "ndvi_after": 0.679,
+      "mean_drop": 0.019,
+      "valid_fraction": 0.998,
+      "loss_pixels": 31
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "area_ha": 1.32,
+      "ndvi_before": 0.735,
+      "ndvi_after": 0.722,
+      "mean_drop": 0.014,
+      "valid_fraction": 1.0,
+      "loss_pixels": 132
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "area_ha": 0.01,
+      "ndvi_before": 0.716,
+      "ndvi_after": 0.741,
+      "mean_drop": -0.025,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "area_ha": 0.25,
+      "ndvi_before": 0.717,
+      "ndvi_after": 0.695,
+      "mean_drop": 0.022,
+      "valid_fraction": 0.974,
+      "loss_pixels": 25
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "area_ha": 0.0,
+      "ndvi_before": 0.829,
+      "ndvi_after": 0.817,
+      "mean_drop": 0.012,
+      "valid_fraction": 0.998,
+      "loss_pixels": 0
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.806,
+      "ndvi_after": 0.803,
+      "mean_drop": 0.003,
+      "valid_fraction": 0.732,
+      "loss_pixels": 0
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "area_ha": 0.01,
+      "ndvi_before": 0.316,
+      "ndvi_after": 0.342,
+      "mean_drop": -0.026,
+      "valid_fraction": 0.082,
+      "loss_pixels": 1
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "area_ha": 0.74,
+      "ndvi_before": 0.789,
+      "ndvi_after": 0.757,
+      "mean_drop": 0.032,
+      "valid_fraction": 1.0,
+      "loss_pixels": 74
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "area_ha": 1.22,
+      "ndvi_before": 0.727,
+      "ndvi_after": 0.694,
+      "mean_drop": 0.032,
+      "valid_fraction": 1.0,
+      "loss_pixels": 122
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "area_ha": 1.82,
+      "ndvi_before": 0.67,
+      "ndvi_after": 0.645,
+      "mean_drop": 0.025,
+      "valid_fraction": 1.0,
+      "loss_pixels": 182
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "area_ha": 0.67,
+      "ndvi_before": 0.652,
+      "ndvi_after": 0.705,
+      "mean_drop": -0.053,
+      "valid_fraction": 0.999,
+      "loss_pixels": 67
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "area_ha": 0.07,
+      "ndvi_before": 0.617,
+      "ndvi_after": 0.661,
+      "mean_drop": -0.045,
+      "valid_fraction": 0.832,
+      "loss_pixels": 7
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "area_ha": 0.01,
+      "ndvi_before": 0.856,
+      "ndvi_after": 0.845,
+      "mean_drop": 0.011,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.829,
+      "ndvi_after": 0.826,
+      "mean_drop": 0.003,
+      "valid_fraction": 0.791,
+      "loss_pixels": 0
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.632,
+      "ndvi_after": 0.648,
+      "mean_drop": -0.016,
+      "valid_fraction": 0.529,
+      "loss_pixels": 0
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "area_ha": 2.29,
+      "ndvi_before": 0.756,
+      "ndvi_after": 0.694,
+      "mean_drop": 0.062,
+      "valid_fraction": 1.0,
+      "loss_pixels": 229
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "area_ha": 0.1,
+      "ndvi_before": 0.741,
+      "ndvi_after": 0.737,
+      "mean_drop": 0.004,
+      "valid_fraction": 1.0,
+      "loss_pixels": 10
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "area_ha": 2.1,
+      "ndvi_before": 0.73,
+      "ndvi_after": 0.682,
+      "mean_drop": 0.048,
+      "valid_fraction": 1.0,
+      "loss_pixels": 210
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "area_ha": 0.11,
+      "ndvi_before": 0.719,
+      "ndvi_after": 0.729,
+      "mean_drop": -0.01,
+      "valid_fraction": 1.0,
+      "loss_pixels": 11
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "area_ha": 0.06,
+      "ndvi_before": 0.693,
+      "ndvi_after": 0.716,
+      "mean_drop": -0.023,
+      "valid_fraction": 0.959,
+      "loss_pixels": 6
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "area_ha": 0.02,
+      "ndvi_before": 0.745,
+      "ndvi_after": 0.746,
+      "mean_drop": -0.001,
+      "valid_fraction": 1.0,
+      "loss_pixels": 2
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "area_ha": 0.03,
+      "ndvi_before": 0.843,
+      "ndvi_after": 0.829,
+      "mean_drop": 0.014,
+      "valid_fraction": 0.891,
+      "loss_pixels": 3
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.808,
+      "ndvi_after": 0.794,
+      "mean_drop": 0.014,
+      "valid_fraction": 0.597,
+      "loss_pixels": 0
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "area_ha": 4.23,
+      "ndvi_before": 0.818,
+      "ndvi_after": 0.627,
+      "mean_drop": 0.192,
+      "valid_fraction": 1.0,
+      "loss_pixels": 423
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "area_ha": 0.04,
+      "ndvi_before": 0.753,
+      "ndvi_after": 0.717,
+      "mean_drop": 0.036,
+      "valid_fraction": 1.0,
+      "loss_pixels": 4
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "area_ha": 1.04,
+      "ndvi_before": 0.701,
+      "ndvi_after": 0.677,
+      "mean_drop": 0.024,
+      "valid_fraction": 1.0,
+      "loss_pixels": 104
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "area_ha": 0.09,
+      "ndvi_before": 0.746,
+      "ndvi_after": 0.759,
+      "mean_drop": -0.013,
+      "valid_fraction": 1.0,
+      "loss_pixels": 9
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "area_ha": 0.3,
+      "ndvi_before": 0.813,
+      "ndvi_after": 0.784,
+      "mean_drop": 0.028,
+      "valid_fraction": 1.0,
+      "loss_pixels": 30
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "area_ha": 0.1,
+      "ndvi_before": 0.689,
+      "ndvi_after": 0.679,
+      "mean_drop": 0.011,
+      "valid_fraction": 0.926,
+      "loss_pixels": 10
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "area_ha": 0.15,
+      "ndvi_before": 0.815,
+      "ndvi_after": 0.804,
+      "mean_drop": 0.011,
+      "valid_fraction": 1.0,
+      "loss_pixels": 15
+    },
+    {
+      "row": 7,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.804,
+      "ndvi_after": 0.805,
+      "mean_drop": -0.001,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    }
+  ]
+}

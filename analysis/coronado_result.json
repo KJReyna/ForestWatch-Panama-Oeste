@@ -1,0 +1,1509 @@
+{
+  "place": "Coronado",
+  "slug": "coronado",
+  "district": "Chame",
+  "bbox": [
+    -79.8935,
+    8.5665,
+    -79.8665,
+    8.5935
+  ],
+  "area_ha": 891.02,
+  "loss_ha": 64.5,
+  "period_before": "2023-01-01 a 2023-04-30",
+  "period_after": "2025-01-01 a 2025-04-30",
+  "period": "2023-01-01 a 2023-04-30 → 2025-01-01 a 2025-04-30",
+  "scenes_before": 5,
+  "scenes_after": 5,
+  "scenes": "5 antes / 5 después",
+  "ndvi_before": 0.546,
+  "ndvi_after": 0.535,
+  "mean_drop": 0.024,
+  "date": "2025-04-18",
+  "source": "Sentinel-2 L2A (Earth Search / AWS Open Data)",
+  "method": "Mediana NDVI estacional, máscara SCL y umbral de cambio",
+  "alerts": [
+    {
+      "area_ha": 1.57,
+      "ndvi_before": 0.55,
+      "ndvi_after": 0.49,
+      "mean_drop": 0.054,
+      "confidence": 0.58,
+      "level": "baja",
+      "lat": 8.591765,
+      "lng": -79.891688,
+      "coords": [
+        [
+          8.593578502005446,
+          -79.89349977236678
+        ],
+        [
+          8.5935680447217,
+          -79.88986521416051
+        ],
+        [
+          8.589950613739715,
+          -79.8898757358712
+        ],
+        [
+          8.589961066557441,
+          -79.89351025964676
+        ]
+      ],
+      "valid_fraction": 0.996,
+      "sector": "Bejuco"
+    },
+    {
+      "area_ha": 1.21,
+      "ndvi_before": 0.51,
+      "ndvi_after": 0.48,
+      "mean_drop": 0.028,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.591744,
+      "lng": -79.884419,
+      "coords": [
+        [
+          8.593557553161808,
+          -79.88623066055052
+        ],
+        [
+          8.593547027325986,
+          -79.88259611155186
+        ],
+        [
+          8.589929605319954,
+          -79.88260670212333
+        ],
+        [
+          8.589940126660483,
+          -79.88624121669172
+        ]
+      ],
+      "valid_fraction": 0.929,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 2.18,
+      "ndvi_before": 0.51,
+      "ndvi_after": 0.45,
+      "mean_drop": 0.053,
+      "confidence": 0.58,
+      "level": "media",
+      "lat": 8.591733,
+      "lng": -79.880784,
+      "coords": [
+        [
+          8.593547027325986,
+          -79.88259611155186
+        ],
+        [
+          8.593536467214435,
+          -79.87896156717957
+        ],
+        [
+          8.589919049718338,
+          -79.87897219218108
+        ],
+        [
+          8.589929605319954,
+          -79.88260670212333
+        ]
+      ],
+      "valid_fraction": 0.958,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 3.47,
+      "ndvi_before": 0.55,
+      "ndvi_after": 0.47,
+      "mean_drop": 0.08,
+      "confidence": 0.62,
+      "level": "media",
+      "lat": 8.591712,
+      "lng": -79.873515,
+      "coords": [
+        [
+          8.593525872827374,
+          -79.87532702744868
+        ],
+        [
+          8.593515244165006,
+          -79.87169249237422
+        ],
+        [
+          8.589897835732687,
+          -79.87170318623521
+        ],
+        [
+          8.589908459855844,
+          -79.87533768688003
+        ]
+      ],
+      "valid_fraction": 0.904,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 2.86,
+      "ndvi_before": 0.59,
+      "ndvi_after": 0.51,
+      "mean_drop": 0.078,
+      "confidence": 0.62,
+      "level": "media",
+      "lat": 8.591701,
+      "lng": -79.869881,
+      "coords": [
+        [
+          8.593515244165006,
+          -79.87169249237422
+        ],
+        [
+          8.59350458122755,
+          -79.86805796197125
+        ],
+        [
+          8.589887177349075,
+          -79.86806869026167
+        ],
+        [
+          8.589897835732687,
+          -79.87170318623521
+        ]
+      ],
+      "valid_fraction": 0.923,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 2.18,
+      "ndvi_before": 0.45,
+      "ndvi_after": 0.35,
+      "mean_drop": 0.09,
+      "confidence": 0.64,
+      "level": "media",
+      "lat": 8.588126,
+      "lng": -79.884429,
+      "coords": [
+        [
+          8.589940126660483,
+          -79.88624121669172
+        ],
+        [
+          8.589929605319954,
+          -79.88260670212333
+        ],
+        [
+          8.586312182623466,
+          -79.88261728806863
+        ],
+        [
+          8.586322699468782,
+          -79.8862517682218
+        ]
+      ],
+      "valid_fraction": 0.734,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 2.51,
+      "ndvi_before": 0.54,
+      "ndvi_after": 0.51,
+      "mean_drop": 0.028,
+      "confidence": 0.55,
+      "level": "media",
+      "lat": 8.588116,
+      "lng": -79.880795,
+      "coords": [
+        [
+          8.589929605319954,
+          -79.88260670212333
+        ],
+        [
+          8.589919049718338,
+          -79.87897219218108
+        ],
+        [
+          8.5863016315317,
+          -79.87898281254144
+        ],
+        [
+          8.586312182623466,
+          -79.88261728806863
+        ]
+      ],
+      "valid_fraction": 0.964,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 1.23,
+      "ndvi_before": 0.52,
+      "ndvi_after": 0.58,
+      "mean_drop": -0.066,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.588105,
+      "lng": -79.87716,
+      "coords": [
+        [
+          8.589919049718338,
+          -79.87897219218108
+        ],
+        [
+          8.589908459855844,
+          -79.87533768688003
+        ],
+        [
+          8.586291046193695,
+          -79.87534834165518
+        ],
+        [
+          8.5863016315317,
+          -79.87898281254144
+        ]
+      ],
+      "valid_fraction": 0.989,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 2.31,
+      "ndvi_before": 0.62,
+      "ndvi_after": 0.56,
+      "mean_drop": 0.063,
+      "confidence": 0.59,
+      "level": "media",
+      "lat": 8.588094,
+      "lng": -79.873526,
+      "coords": [
+        [
+          8.589908459855844,
+          -79.87533768688003
+        ],
+        [
+          8.589897835732687,
+          -79.87170318623521
+        ],
+        [
+          8.586280426609665,
+          -79.87171387542496
+        ],
+        [
+          8.586291046193695,
+          -79.87534834165518
+        ]
+      ],
+      "valid_fraction": 0.998,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 1.46,
+      "ndvi_before": 0.69,
+      "ndvi_after": 0.61,
+      "mean_drop": 0.077,
+      "confidence": 0.62,
+      "level": "baja",
+      "lat": 8.588084,
+      "lng": -79.869891,
+      "coords": [
+        [
+          8.589897835732687,
+          -79.87170318623521
+        ],
+        [
+          8.589887177349075,
+          -79.86806869026167
+        ],
+        [
+          8.586269772779817,
+          -79.86807941386577
+        ],
+        [
+          8.586280426609665,
+          -79.87171387542496
+        ]
+      ],
+      "valid_fraction": 0.998,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 1.24,
+      "ndvi_before": 0.52,
+      "ndvi_after": 0.49,
+      "mean_drop": 0.038,
+      "confidence": 0.56,
+      "level": "baja",
+      "lat": 8.584509,
+      "lng": -79.88444,
+      "coords": [
+        [
+          8.586322699468782,
+          -79.8862517682218
+        ],
+        [
+          8.586312182623466,
+          -79.88261728806863
+        ],
+        [
+          8.582694759236803,
+          -79.88262786938802
+        ],
+        [
+          8.58270527158699,
+          -79.88626231514097
+        ]
+      ],
+      "valid_fraction": 0.851,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 3.32,
+      "ndvi_before": 0.62,
+      "ndvi_after": 0.54,
+      "mean_drop": 0.078,
+      "confidence": 0.62,
+      "level": "media",
+      "lat": 8.584466,
+      "lng": -79.869902,
+      "coords": [
+        [
+          8.586280426609665,
+          -79.87171387542496
+        ],
+        [
+          8.586269772779817,
+          -79.86807941386577
+        ],
+        [
+          8.582652367520057,
+          -79.86809013278379
+        ],
+        [
+          8.582663016796223,
+          -79.87172455994364
+        ]
+      ],
+      "valid_fraction": 0.996,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 4.36,
+      "ndvi_before": 0.62,
+      "ndvi_after": 0.41,
+      "mean_drop": 0.203,
+      "confidence": 0.8,
+      "level": "media",
+      "lat": 8.584459,
+      "lng": -79.867267,
+      "coords": [
+        [
+          8.586269772779817,
+          -79.86807941386577
+        ],
+        [
+          8.586264967383745,
+          -79.86644390769207
+        ],
+        [
+          8.582647564177917,
+          -79.86645464208974
+        ],
+        [
+          8.582652367520057,
+          -79.86809013278379
+        ]
+      ],
+      "valid_fraction": 0.933,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 1.44,
+      "ndvi_before": 0.51,
+      "ndvi_after": 0.49,
+      "mean_drop": 0.017,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.580849,
+      "lng": -79.869913,
+      "coords": [
+        [
+          8.582663016796223,
+          -79.87172455994364
+        ],
+        [
+          8.582652367520057,
+          -79.86809013278379
+        ],
+        [
+          8.579034961570072,
+          -79.86810084701597
+        ],
+        [
+          8.57904560629264,
+          -79.87173523979149
+        ]
+      ],
+      "valid_fraction": 0.826,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 2.61,
+      "ndvi_before": 0.55,
+      "ndvi_after": 0.42,
+      "mean_drop": 0.131,
+      "confidence": 0.7,
+      "level": "media",
+      "lat": 8.580841,
+      "lng": -79.867278,
+      "coords": [
+        [
+          8.582652367520057,
+          -79.86809013278379
+        ],
+        [
+          8.582647564177917,
+          -79.86645464208974
+        ],
+        [
+          8.579030160281826,
+          -79.86646537179476
+        ],
+        [
+          8.579034961570072,
+          -79.86810084701597
+        ]
+      ],
+      "valid_fraction": 0.992,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 1.01,
+      "ndvi_before": 0.59,
+      "ndvi_after": 0.56,
+      "mean_drop": 0.028,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.577232,
+      "lng": -79.869923,
+      "coords": [
+        [
+          8.57904560629264,
+          -79.87173523979149
+        ],
+        [
+          8.579034961570072,
+          -79.86810084701597
+        ],
+        [
+          8.575417554930148,
+          -79.86811155656245
+        ],
+        [
+          8.575428195099198,
+          -79.87174591496874
+        ]
+      ],
+      "valid_fraction": 0.975,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 1.37,
+      "ndvi_before": 0.63,
+      "ndvi_after": 0.6,
+      "mean_drop": 0.029,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.573656,
+      "lng": -79.884471,
+      "coords": [
+        [
+          8.575470413754246,
+          -79.8862833951475
+        ],
+        [
+          8.575459910394082,
+          -79.88264901814983
+        ],
+        [
+          8.571842484938587,
+          -79.88265958559269
+        ],
+        [
+          8.571852983803865,
+          -79.88629392823528
+        ]
+      ],
+      "valid_fraction": 0.946,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 2.02,
+      "ndvi_before": 0.65,
+      "ndvi_after": 0.62,
+      "mean_drop": 0.031,
+      "confidence": 0.55,
+      "level": "media",
+      "lat": 8.573614,
+      "lng": -79.869934,
+      "coords": [
+        [
+          8.575428195099198,
+          -79.87174591496874
+        ],
+        [
+          8.575417554930148,
+          -79.86811155656245
+        ],
+        [
+          8.571800147600566,
+          -79.86812226142352
+        ],
+        [
+          8.571810783216186,
+          -79.87175658547558
+        ]
+      ],
+      "valid_fraction": 0.939,
+      "sector": "Nueva Gorgona"
+    },
+    {
+      "area_ha": 1.25,
+      "ndvi_before": 0.56,
+      "ndvi_after": 0.54,
+      "mean_drop": 0.024,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.573606,
+      "lng": -79.867299,
+      "coords": [
+        [
+          8.575417554930148,
+          -79.86811155656245
+        ],
+        [
+          8.575412755695758,
+          -79.86647609680736
+        ],
+        [
+          8.571795350419999,
+          -79.86648681712776
+        ],
+        [
+          8.571800147600566,
+          -79.86812226142352
+        ]
+      ],
+      "valid_fraction": 0.811,
+      "sector": "Nueva Gorgona"
+    },
+    {
+      "area_ha": 3.44,
+      "ndvi_before": 0.54,
+      "ndvi_after": 0.48,
+      "mean_drop": 0.056,
+      "confidence": 0.58,
+      "level": "media",
+      "lat": 8.57006,
+      "lng": -79.891751,
+      "coords": [
+        [
+          8.571873878969878,
+          -79.89356262733551
+        ],
+        [
+          8.57186344848103,
+          -79.88992827548789
+        ],
+        [
+          8.568246013361513,
+          -79.88993876962536
+        ],
+        [
+          8.568256439384829,
+          -79.89357308713251
+        ]
+      ],
+      "valid_fraction": 0.999,
+      "sector": "Nueva Gorgona"
+    },
+    {
+      "area_ha": 1.1,
+      "ndvi_before": 0.6,
+      "ndvi_after": 0.57,
+      "mean_drop": 0.03,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.570049,
+      "lng": -79.888116,
+      "coords": [
+        [
+          8.57186344848103,
+          -79.88992827548789
+        ],
+        [
+          8.571852983803865,
+          -79.88629392823528
+        ],
+        [
+          8.568235553164515,
+          -79.886304456713
+        ],
+        [
+          8.568246013361513,
+          -79.88993876962536
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Nueva Gorgona"
+    },
+    {
+      "area_ha": 2.56,
+      "ndvi_before": 0.81,
+      "ndvi_after": 0.76,
+      "mean_drop": 0.054,
+      "confidence": 0.58,
+      "level": "media",
+      "lat": 8.570029,
+      "lng": -79.880848,
+      "coords": [
+        [
+          8.571842484938587,
+          -79.88265958559269
+        ],
+        [
+          8.571831951885407,
+          -79.8790252475752
+        ],
+        [
+          8.568214530250303,
+          -79.87903584473283
+        ],
+        [
+          8.568225058794043,
+          -79.88267014841048
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Nueva Gorgona"
+    },
+    {
+      "area_ha": 2.08,
+      "ndvi_before": 0.78,
+      "ndvi_after": 0.74,
+      "mean_drop": 0.044,
+      "confidence": 0.57,
+      "level": "media",
+      "lat": 8.570018,
+      "lng": -79.877213,
+      "coords": [
+        [
+          8.571831951885407,
+          -79.8790252475752
+        ],
+        [
+          8.571821384644535,
+          -79.87539091419782
+        ],
+        [
+          8.568203967533515,
+          -79.87540154569506
+        ],
+        [
+          8.568214530250303,
+          -79.87903584473283
+        ]
+      ],
+      "valid_fraction": 0.945,
+      "sector": "Chame"
+    },
+    {
+      "area_ha": 1.34,
+      "ndvi_before": 0.55,
+      "ndvi_after": 0.47,
+      "mean_drop": 0.079,
+      "confidence": 0.62,
+      "level": "baja",
+      "lat": 8.567392,
+      "lng": -79.891758,
+      "coords": [
+        [
+          8.568256439384829,
+          -79.89357308713251
+        ],
+        [
+          8.568246013361513,
+          -79.88993876962536
+        ],
+        [
+          8.5665277314385,
+          -79.88994375273103
+        ],
+        [
+          8.566538155340714,
+          -79.89357805393172
+        ]
+      ],
+      "valid_fraction": 0.989,
+      "sector": "Nueva Gorgona"
+    },
+    {
+      "area_ha": 1.34,
+      "ndvi_before": 0.74,
+      "ndvi_after": 0.69,
+      "mean_drop": 0.047,
+      "confidence": 0.57,
+      "level": "baja",
+      "lat": 8.567371,
+      "lng": -79.88449,
+      "coords": [
+        [
+          8.568235553164515,
+          -79.886304456713
+        ],
+        [
+          8.568225058794043,
+          -79.88267014841048
+        ],
+        [
+          8.566506781134086,
+          -79.88267516412877
+        ],
+        [
+          8.566517273369554,
+          -79.88630945612505
+        ]
+      ],
+      "valid_fraction": 0.984,
+      "sector": "Nueva Gorgona"
+    },
+    {
+      "area_ha": 3.04,
+      "ndvi_before": 0.74,
+      "ndvi_after": 0.6,
+      "mean_drop": 0.144,
+      "confidence": 0.72,
+      "level": "media",
+      "lat": 8.567361,
+      "lng": -79.880856,
+      "coords": [
+        [
+          8.568225058794043,
+          -79.88267014841048
+        ],
+        [
+          8.568214530250303,
+          -79.87903584473283
+        ],
+        [
+          8.566496254732307,
+          -79.87904087675726
+        ],
+        [
+          8.566506781134086,
+          -79.88267516412877
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Nueva Gorgona"
+    },
+    {
+      "area_ha": 5.73,
+      "ndvi_before": 0.71,
+      "ndvi_after": 0.43,
+      "mean_drop": 0.278,
+      "confidence": 0.92,
+      "level": "alta",
+      "lat": 8.56735,
+      "lng": -79.877221,
+      "coords": [
+        [
+          8.568214530250303,
+          -79.87903584473283
+        ],
+        [
+          8.568203967533515,
+          -79.87540154569506
+        ],
+        [
+          8.566485694164422,
+          -79.87540659402555
+        ],
+        [
+          8.566496254732307,
+          -79.87904087675726
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Nueva Gorgona"
+    },
+    {
+      "area_ha": 4.27,
+      "ndvi_before": 0.78,
+      "ndvi_after": 0.51,
+      "mean_drop": 0.263,
+      "confidence": 0.89,
+      "level": "alta",
+      "lat": 8.56734,
+      "lng": -79.873587,
+      "coords": [
+        [
+          8.568203967533515,
+          -79.87540154569506
+        ],
+        [
+          8.568193370643879,
+          -79.87176725131224
+        ],
+        [
+          8.566475099430646,
+          -79.87177231594869
+        ],
+        [
+          8.566485694164422,
+          -79.87540659402555
+        ]
+      ],
+      "valid_fraction": 0.876,
+      "sector": "Nueva Gorgona"
+    }
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "area_ha": 1.57,
+      "ndvi_before": 0.546,
+      "ndvi_after": 0.492,
+      "mean_drop": 0.054,
+      "valid_fraction": 0.996,
+      "loss_pixels": 157
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "area_ha": 0.52,
+      "ndvi_before": 0.466,
+      "ndvi_after": 0.443,
+      "mean_drop": 0.023,
+      "valid_fraction": 0.857,
+      "loss_pixels": 52
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "area_ha": 1.21,
+      "ndvi_before": 0.51,
+      "ndvi_after": 0.483,
+      "mean_drop": 0.028,
+      "valid_fraction": 0.929,
+      "loss_pixels": 121
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "area_ha": 2.18,
+      "ndvi_before": 0.506,
+      "ndvi_after": 0.453,
+      "mean_drop": 0.053,
+      "valid_fraction": 0.958,
+      "loss_pixels": 218
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "area_ha": 0.73,
+      "ndvi_before": 0.395,
+      "ndvi_after": 0.381,
+      "mean_drop": 0.014,
+      "valid_fraction": 0.724,
+      "loss_pixels": 73
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "area_ha": 3.47,
+      "ndvi_before": 0.554,
+      "ndvi_after": 0.473,
+      "mean_drop": 0.08,
+      "valid_fraction": 0.904,
+      "loss_pixels": 347
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "area_ha": 2.86,
+      "ndvi_before": 0.587,
+      "ndvi_after": 0.509,
+      "mean_drop": 0.078,
+      "valid_fraction": 0.923,
+      "loss_pixels": 286
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "area_ha": 0.47,
+      "ndvi_before": 0.616,
+      "ndvi_after": 0.578,
+      "mean_drop": 0.038,
+      "valid_fraction": 0.996,
+      "loss_pixels": 47
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "area_ha": 0.76,
+      "ndvi_before": 0.465,
+      "ndvi_after": 0.476,
+      "mean_drop": -0.011,
+      "valid_fraction": 0.949,
+      "loss_pixels": 76
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "area_ha": 0.71,
+      "ndvi_before": 0.528,
+      "ndvi_after": 0.495,
+      "mean_drop": 0.034,
+      "valid_fraction": 0.94,
+      "loss_pixels": 71
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "area_ha": 2.18,
+      "ndvi_before": 0.445,
+      "ndvi_after": 0.355,
+      "mean_drop": 0.09,
+      "valid_fraction": 0.734,
+      "loss_pixels": 218
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "area_ha": 2.51,
+      "ndvi_before": 0.536,
+      "ndvi_after": 0.508,
+      "mean_drop": 0.028,
+      "valid_fraction": 0.964,
+      "loss_pixels": 251
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "area_ha": 1.23,
+      "ndvi_before": 0.518,
+      "ndvi_after": 0.584,
+      "mean_drop": -0.066,
+      "valid_fraction": 0.989,
+      "loss_pixels": 123
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "area_ha": 2.31,
+      "ndvi_before": 0.623,
+      "ndvi_after": 0.56,
+      "mean_drop": 0.063,
+      "valid_fraction": 0.998,
+      "loss_pixels": 231
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "area_ha": 1.46,
+      "ndvi_before": 0.689,
+      "ndvi_after": 0.612,
+      "mean_drop": 0.077,
+      "valid_fraction": 0.998,
+      "loss_pixels": 146
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "area_ha": 0.93,
+      "ndvi_before": 0.645,
+      "ndvi_after": 0.624,
+      "mean_drop": 0.021,
+      "valid_fraction": 1.0,
+      "loss_pixels": 93
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "area_ha": 0.4,
+      "ndvi_before": 0.52,
+      "ndvi_after": 0.552,
+      "mean_drop": -0.032,
+      "valid_fraction": 0.969,
+      "loss_pixels": 40
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "area_ha": 0.26,
+      "ndvi_before": 0.483,
+      "ndvi_after": 0.493,
+      "mean_drop": -0.01,
+      "valid_fraction": 0.98,
+      "loss_pixels": 26
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "area_ha": 1.24,
+      "ndvi_before": 0.524,
+      "ndvi_after": 0.485,
+      "mean_drop": 0.038,
+      "valid_fraction": 0.851,
+      "loss_pixels": 124
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "area_ha": 0.12,
+      "ndvi_before": 0.602,
+      "ndvi_after": 0.662,
+      "mean_drop": -0.06,
+      "valid_fraction": 0.955,
+      "loss_pixels": 12
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "area_ha": 0.16,
+      "ndvi_before": 0.575,
+      "ndvi_after": 0.73,
+      "mean_drop": -0.155,
+      "valid_fraction": 0.996,
+      "loss_pixels": 16
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "area_ha": 0.25,
+      "ndvi_before": 0.64,
+      "ndvi_after": 0.632,
+      "mean_drop": 0.008,
+      "valid_fraction": 0.999,
+      "loss_pixels": 25
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "area_ha": 3.32,
+      "ndvi_before": 0.621,
+      "ndvi_after": 0.543,
+      "mean_drop": 0.078,
+      "valid_fraction": 0.996,
+      "loss_pixels": 332
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "area_ha": 4.36,
+      "ndvi_before": 0.617,
+      "ndvi_after": 0.414,
+      "mean_drop": 0.203,
+      "valid_fraction": 0.933,
+      "loss_pixels": 436
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "area_ha": 0.38,
+      "ndvi_before": 0.498,
+      "ndvi_after": 0.52,
+      "mean_drop": -0.022,
+      "valid_fraction": 0.976,
+      "loss_pixels": 38
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "area_ha": 0.21,
+      "ndvi_before": 0.498,
+      "ndvi_after": 0.506,
+      "mean_drop": -0.008,
+      "valid_fraction": 0.964,
+      "loss_pixels": 21
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "area_ha": 0.67,
+      "ndvi_before": 0.508,
+      "ndvi_after": 0.484,
+      "mean_drop": 0.025,
+      "valid_fraction": 0.858,
+      "loss_pixels": 67
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "area_ha": 0.45,
+      "ndvi_before": 0.56,
+      "ndvi_after": 0.551,
+      "mean_drop": 0.009,
+      "valid_fraction": 0.948,
+      "loss_pixels": 45
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "area_ha": 0.07,
+      "ndvi_before": 0.605,
+      "ndvi_after": 0.692,
+      "mean_drop": -0.087,
+      "valid_fraction": 0.987,
+      "loss_pixels": 7
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "area_ha": 0.16,
+      "ndvi_before": 0.644,
+      "ndvi_after": 0.614,
+      "mean_drop": 0.029,
+      "valid_fraction": 0.991,
+      "loss_pixels": 16
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "area_ha": 1.44,
+      "ndvi_before": 0.508,
+      "ndvi_after": 0.491,
+      "mean_drop": 0.017,
+      "valid_fraction": 0.826,
+      "loss_pixels": 144
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "area_ha": 2.61,
+      "ndvi_before": 0.553,
+      "ndvi_after": 0.422,
+      "mean_drop": 0.131,
+      "valid_fraction": 0.992,
+      "loss_pixels": 261
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "area_ha": 0.42,
+      "ndvi_before": 0.544,
+      "ndvi_after": 0.559,
+      "mean_drop": -0.015,
+      "valid_fraction": 0.996,
+      "loss_pixels": 42
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "area_ha": 0.31,
+      "ndvi_before": 0.607,
+      "ndvi_after": 0.6,
+      "mean_drop": 0.008,
+      "valid_fraction": 0.994,
+      "loss_pixels": 31
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "area_ha": 0.39,
+      "ndvi_before": 0.5,
+      "ndvi_after": 0.503,
+      "mean_drop": -0.003,
+      "valid_fraction": 0.869,
+      "loss_pixels": 39
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "area_ha": 0.66,
+      "ndvi_before": 0.476,
+      "ndvi_after": 0.472,
+      "mean_drop": 0.004,
+      "valid_fraction": 0.773,
+      "loss_pixels": 66
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "area_ha": 0.72,
+      "ndvi_before": 0.634,
+      "ndvi_after": 0.613,
+      "mean_drop": 0.021,
+      "valid_fraction": 0.922,
+      "loss_pixels": 72
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "area_ha": 0.32,
+      "ndvi_before": 0.621,
+      "ndvi_after": 0.61,
+      "mean_drop": 0.012,
+      "valid_fraction": 0.843,
+      "loss_pixels": 32
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "area_ha": 1.01,
+      "ndvi_before": 0.587,
+      "ndvi_after": 0.559,
+      "mean_drop": 0.028,
+      "valid_fraction": 0.975,
+      "loss_pixels": 101
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "area_ha": 0.94,
+      "ndvi_before": 0.504,
+      "ndvi_after": 0.506,
+      "mean_drop": -0.002,
+      "valid_fraction": 0.992,
+      "loss_pixels": 94
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "area_ha": 0.3,
+      "ndvi_before": 0.601,
+      "ndvi_after": 0.612,
+      "mean_drop": -0.011,
+      "valid_fraction": 1.0,
+      "loss_pixels": 30
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "area_ha": 0.57,
+      "ndvi_before": 0.657,
+      "ndvi_after": 0.624,
+      "mean_drop": 0.033,
+      "valid_fraction": 0.993,
+      "loss_pixels": 57
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "area_ha": 1.37,
+      "ndvi_before": 0.633,
+      "ndvi_after": 0.604,
+      "mean_drop": 0.029,
+      "valid_fraction": 0.946,
+      "loss_pixels": 137
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "area_ha": 0.61,
+      "ndvi_before": 0.635,
+      "ndvi_after": 0.612,
+      "mean_drop": 0.023,
+      "valid_fraction": 0.965,
+      "loss_pixels": 61
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "area_ha": 0.22,
+      "ndvi_before": 0.736,
+      "ndvi_after": 0.735,
+      "mean_drop": 0.001,
+      "valid_fraction": 0.996,
+      "loss_pixels": 22
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "area_ha": 0.19,
+      "ndvi_before": 0.771,
+      "ndvi_after": 0.773,
+      "mean_drop": -0.002,
+      "valid_fraction": 0.999,
+      "loss_pixels": 19
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "area_ha": 2.02,
+      "ndvi_before": 0.647,
+      "ndvi_after": 0.616,
+      "mean_drop": 0.031,
+      "valid_fraction": 0.939,
+      "loss_pixels": 202
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "area_ha": 1.25,
+      "ndvi_before": 0.565,
+      "ndvi_after": 0.541,
+      "mean_drop": 0.024,
+      "valid_fraction": 0.811,
+      "loss_pixels": 125
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "area_ha": 3.44,
+      "ndvi_before": 0.539,
+      "ndvi_after": 0.483,
+      "mean_drop": 0.056,
+      "valid_fraction": 0.999,
+      "loss_pixels": 344
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "area_ha": 1.1,
+      "ndvi_before": 0.601,
+      "ndvi_after": 0.572,
+      "mean_drop": 0.03,
+      "valid_fraction": 1.0,
+      "loss_pixels": 110
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "area_ha": 0.27,
+      "ndvi_before": 0.692,
+      "ndvi_after": 0.697,
+      "mean_drop": -0.005,
+      "valid_fraction": 0.983,
+      "loss_pixels": 27
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "area_ha": 2.56,
+      "ndvi_before": 0.813,
+      "ndvi_after": 0.76,
+      "mean_drop": 0.054,
+      "valid_fraction": 1.0,
+      "loss_pixels": 256
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "area_ha": 2.08,
+      "ndvi_before": 0.783,
+      "ndvi_after": 0.738,
+      "mean_drop": 0.044,
+      "valid_fraction": 0.945,
+      "loss_pixels": 208
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "area_ha": 0.81,
+      "ndvi_before": 0.722,
+      "ndvi_after": 0.722,
+      "mean_drop": 0.0,
+      "valid_fraction": 0.743,
+      "loss_pixels": 81
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.43,
+      "ndvi_after": 0.457,
+      "mean_drop": -0.027,
+      "valid_fraction": 0.047,
+      "loss_pixels": 0
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.203,
+      "ndvi_after": 0.2,
+      "mean_drop": 0.003,
+      "valid_fraction": 0.003,
+      "loss_pixels": 0
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "area_ha": 1.34,
+      "ndvi_before": 0.55,
+      "ndvi_after": 0.472,
+      "mean_drop": 0.079,
+      "valid_fraction": 0.989,
+      "loss_pixels": 134
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "area_ha": 0.54,
+      "ndvi_before": 0.623,
+      "ndvi_after": 0.609,
+      "mean_drop": 0.014,
+      "valid_fraction": 0.984,
+      "loss_pixels": 54
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "area_ha": 1.34,
+      "ndvi_before": 0.735,
+      "ndvi_after": 0.688,
+      "mean_drop": 0.047,
+      "valid_fraction": 0.984,
+      "loss_pixels": 134
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "area_ha": 3.04,
+      "ndvi_before": 0.743,
+      "ndvi_after": 0.6,
+      "mean_drop": 0.144,
+      "valid_fraction": 1.0,
+      "loss_pixels": 304
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "area_ha": 5.73,
+      "ndvi_before": 0.709,
+      "ndvi_after": 0.431,
+      "mean_drop": 0.278,
+      "valid_fraction": 1.0,
+      "loss_pixels": 573
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "area_ha": 4.27,
+      "ndvi_before": 0.777,
+      "ndvi_after": 0.514,
+      "mean_drop": 0.263,
+      "valid_fraction": 0.876,
+      "loss_pixels": 427
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.217,
+      "ndvi_after": 0.162,
+      "mean_drop": 0.055,
+      "valid_fraction": 0.012,
+      "loss_pixels": 0
+    },
+    {
+      "row": 7,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.206,
+      "ndvi_after": 0.139,
+      "mean_drop": 0.067,
+      "valid_fraction": 0.003,
+      "loss_pixels": 0
+    }
+  ]
+}
