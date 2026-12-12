@@ -173,3 +173,5 @@ tr.row-click:hover{background:#f2f6ec}
 .leaflet-pane{z-index:400 !important}
 .leaflet-top{z-index:1000 !important}
 .nav-backdrop[hidden]{display:none !important}
+#mapZoneWarn[hidden],#repZoneWarn[hidden]{display:none !important}
+#mapZoneWarn:not([hidden]),#repZoneWarn:not([hidden]){display:block !important}

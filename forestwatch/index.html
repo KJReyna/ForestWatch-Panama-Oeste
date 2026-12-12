@@ -199,6 +199,10 @@ tr.row-click:hover{background:#f2f6ec}
 .leaflet-top{z-index:1000 !important}
 
 .nav-backdrop[hidden]{display:none !important}
+#mapZoneWarn[hidden],#repZoneWarn[hidden]{display:none !important}
+#mapZoneWarn:not([hidden]),#repZoneWarn:not([hidden]){display:block !important}
+.prov-label{background:transparent;border:0}
+.prov-label span{display:inline-block;background:rgba(13,26,18,.62);color:#fff;font:600 11px 'Plus Jakarta Sans',sans-serif;padding:2px 7px;border-radius:999px;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
@@ -360,6 +364,7 @@ tr.row-click:hover{background:#f2f6ec}
           <input id="mapSearch" type="text" placeholder="Buscar lugar en el mapa" style="flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:8px" />
           <button class="btn" id="mapSearchBtn" type="button">Buscar</button>
         </div>
+        <div id="mapZoneWarn" role="alert" hidden style="background:#fdf6e3;border:1px solid #e5c07b;border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:8px"></div>
         <div id="mapSearchResults" style="margin-bottom:8px;font-size:13px" role="listbox" aria-live="polite"></div>
         <div class="mapwrap">
           <div id="map" class="map" role="region" aria-label="Mapa de alertas de pérdida de cobertura"></div>
@@ -506,6 +511,7 @@ tr.row-click:hover{background:#f2f6ec}
                 <option>Arraiján</option><option>Capira</option><option>La Chorrera</option><option>Chame</option><option>San Carlos</option>
               </select>
             </label>
+            <div id="repZoneWarn" role="alert" hidden style="background:#fdf6e3;border:1px solid #e5c07b;border-radius:10px;padding:8px 10px;font-size:12.5px;margin:0 0 8px"></div>
             <p class="muted" style="font-size:12px;margin:4px 0 8px">Lugar detectado: <strong id="repPlace">—</strong></p>
             <label class="select" style="margin-bottom:8px">
               <span>Buscar lugar</span>
@@ -655,6 +661,98 @@ let session = null;
 let analysis = null;
 let analyses = [];
 let compareAnalysis = null;
+
+/* ---------- provincias de Panamá y límite Panamá Oeste ---------- */
+const PANAMA_OESTE_BBOX = [-80.05, 8.48, -79.55, 9.05];
+const PROVINCE_CENTERS = {
+  'Bocas del Toro': [9.35, -82.40], 'Coclé': [8.485, -80.47], 'Colón': [9.35, -79.90],
+  'Chiriquí': [8.43, -82.20], 'Darién': [8.25, -78.10], 'Herrera': [7.98, -80.60],
+  'Los Santos': [7.75, -80.35], 'Panamá': [9.10, -79.15], 'Panamá Oeste': [8.85, -79.80],
+  'Veraguas': [8.15, -80.95], 'Comarca Guna Yala': [9.35, -78.40],
+  'Comarca Emberá-Wounaan': [8.05, -77.85], 'Comarca Ngäbe-Buglé': [8.70, -81.85]
+};
+let panamaProvincesGeoJSON = null;
+let mapWarningTimer = null;
+function cleanProvinceName(n) {
+  return String(n || '').replace(/^Comarca\s+/i, 'Comarca ').replace(/^Provincia de\s+/i, '').replace(/\s+Province$/i, '').trim();
+}
+function isInPanamaOeste(lat, lng) {
+  return Number(lat) >= PANAMA_OESTE_BBOX[1] && Number(lat) <= PANAMA_OESTE_BBOX[3]
+    && Number(lng) >= PANAMA_OESTE_BBOX[0] && Number(lng) <= PANAMA_OESTE_BBOX[2];
+}
+function pointInRing(lat, lng, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+    if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function pointInPolygon(lat, lng, poly) {
+  if (!pointInRing(lat, lng, poly[0])) return false;
+  for (let k = 1; k < poly.length; k++) if (pointInRing(lat, lng, poly[k])) return false;
+  return true;
+}
+function pointInGeom(lat, lng, geom) {
+  if (!geom) return false;
+  if (geom.type === 'Polygon') return pointInPolygon(lat, lng, geom.coordinates);
+  if (geom.type === 'MultiPolygon') return geom.coordinates.some(p => pointInPolygon(lat, lng, p));
+  return false;
+}
+function showZoneWarning(msg) {
+  ['#mapZoneWarn', '#repZoneWarn'].forEach(sel => { const w = $(sel); if (w) { w.hidden = false; w.textContent = msg; } });
+  if (mapWarningTimer) clearTimeout(mapWarningTimer);
+  mapWarningTimer = setTimeout(() => { ['#mapZoneWarn', '#repZoneWarn'].forEach(sel => { const w = $(sel); if (w) w.hidden = true; }); }, 8000);
+}
+function provinceAt(lat, lng) {
+  if (!panamaProvincesGeoJSON) return null;
+  for (const f of panamaProvincesGeoJSON.features) {
+    if (pointInGeom(lat, lng, f.geometry)) return cleanProvinceName(f.properties && f.properties.shapeName);
+  }
+  return null;
+}
+async function loadProvincesLayer(layerGroup, which) {
+  const styleFor = (name) => {
+    const clean = cleanProvinceName(name);
+    if (clean === 'Panamá Oeste') return { color: '#1e7a46', weight: 2.2, dashArray: '6 4', fillColor: '#1e7a46', fillOpacity: 0.10 };
+    return { color: '#ffffff', weight: 1.2, fillColor: '#c2436b', fillOpacity: 0.04 };
+  };
+  const draw = (gj) => {
+    panamaProvincesGeoJSON = gj;
+    layerGroup.clearLayers();
+    L.geoJSON(gj, {
+      style: (f) => styleFor(f.properties && f.properties.shapeName),
+      onEachFeature: (f, lyr) => {
+        const clean = cleanProvinceName(f.properties && f.properties.shapeName);
+        const active = clean === 'Panamá Oeste';
+        lyr.bindTooltip(active ? clean + ' · zona activa' : clean + ' · próximamente fuera de Panamá Oeste', { sticky: true });
+        lyr.on('click', () => {
+          if (!active) {
+            const msg = `Esta función en ${clean} estará próximamente. Por ahora solo se aceptan reportes y alertas en Panamá Oeste.`;
+            showZoneWarning(msg);
+            const st = $('#repStatus'); if (st) st.textContent = msg;
+          }
+        });
+      }
+    }).addTo(layerGroup);
+    L.geoJSON(gj, {
+      filter: (f) => cleanProvinceName(f.properties && f.properties.shapeName) === 'Panamá Oeste',
+      style: () => ({ color: '#1e7a46', weight: 2.2, dashArray: '6 4', fill: false, interactive: false })
+    }).addTo(layerGroup);
+    if (which === 'map') {
+      Object.entries(PROVINCE_CENTERS).forEach(([name, c]) => {
+        L.marker(c, { interactive: false, icon: L.divIcon({ className: 'prov-label', html: '<span>' + name + '</span>', iconSize: null }) }).addTo(layerGroup);
+      });
+    }
+  };
+  if (panamaProvincesGeoJSON) { draw(panamaProvincesGeoJSON); return; }
+  try {
+    const res = await fetch('data/panama_provincias.geojson');
+    if (!res.ok) return;
+    draw(await res.json());
+  } catch (e) {}
+}
+
 const REWARDS = [
   { id: 'cert', name: 'Certificado digital de guardián forestal', cost: 20 },
   { id: 'tree', name: 'Plantación de un árbol', cost: 50 },
@@ -931,10 +1029,12 @@ function initMap() {
   const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Tiles © Esri', maxZoom: 18
   }).addTo(map);
-  const streetLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap', maxZoom: 19
+  const streetLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '© OpenStreetMap · © CARTO', maxZoom: 19
   });
-  L.control.layers({ 'Satélite': satLayer, 'Calles': streetLayer }, null, { position: 'topright' }).addTo(map);
+  const provLayer = L.layerGroup();
+  L.control.layers({ 'Satélite': satLayer, 'Calles (CARTO)': streetLayer }, { 'Provincias de Panamá': provLayer }, { position: 'topright' }).addTo(map);
+  loadProvincesLayer(provLayer, 'map');
 
   layerGroup = L.layerGroup().addTo(map);
   reportLayerGroup = L.layerGroup().addTo(map);
@@ -1265,6 +1365,8 @@ function initReportMap() {
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Tiles © Esri', maxZoom: 18
   }).addTo(reportMap);
+  const provLayerR = L.layerGroup().addTo(reportMap);
+  loadProvincesLayer(provLayerR, 'reportMap');
   reportMap.on('click', (e) => setReportLocation(e.latlng.lat, e.latlng.lng));
   setReportLocation(parseFloat($('#repLat').value), parseFloat($('#repLng').value));
 }
@@ -1284,6 +1386,15 @@ function nearestDistrict(lat, lng) {
 }
 
 function setReportLocation(lat, lng, district) {
+  const warnBox = $('#repZoneWarn');
+  if (!isInPanamaOeste(lat, lng)) {
+    const prov = provinceAt(lat, lng);
+    showZoneWarning(prov
+      ? `Esta función en ${prov} estará próximamente. Por ahora solo se aceptan reportes y alertas en Panamá Oeste.`
+      : 'Esta función fuera de Panamá Oeste estará próximamente. Por ahora solo se aceptan reportes y alertas en Panamá Oeste.');
+  } else if (warnBox) {
+    warnBox.hidden = true;
+  }
   $('#repLat').value = Number(lat).toFixed(4);
   $('#repLng').value = Number(lng).toFixed(4);
   let dist = null, place = null;
@@ -1496,6 +1607,7 @@ async function searchMapPlace() {
       mapSearchMarker = L.marker(ll).addTo(map);
       map.flyTo(ll, 13, { duration: 0.6 });
       box.innerHTML = '';
+      if (!isInPanamaOeste(lat, lng)) { const prov = provinceAt(lat, lng); const msg = prov ? `Esta función en ${prov} estará próximamente. Por ahora solo se aceptan reportes y alertas en Panamá Oeste.` : 'Esta función fuera de Panamá Oeste estará próximamente. Por ahora solo se aceptan reportes y alertas en Panamá Oeste.'; showZoneWarning(msg); const st = $('#repStatus'); if (st) st.textContent = msg; }
     });
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
@@ -2168,6 +2280,12 @@ function renderReports() {
 $('#repSubmit').addEventListener('click', async () => {
   const lat = $('#repLat').value;
   const lng = $('#repLng').value;
+  if (lat && lng && !isInPanamaOeste(parseFloat(lat), parseFloat(lng))) {
+    const prov = provinceAt(parseFloat(lat), parseFloat(lng));
+    showZoneWarning(prov ? `Esta función en ${prov} estará próximamente. Por ahora solo se aceptan reportes y alertas en Panamá Oeste.` : 'Esta función fuera de Panamá Oeste estará próximamente. Por ahora solo se aceptan reportes y alertas en Panamá Oeste.');
+    $('#repStatus').textContent = 'Reporte no enviado: fuera de Panamá Oeste.';
+    return;
+  }
   const loc = nearestLocation(parseFloat(lat), parseFloat(lng));
   const district = (loc && loc.district) ? loc.district : $('#repDistrict').value;
   const place = (loc && loc.place) ? loc.place : district;
