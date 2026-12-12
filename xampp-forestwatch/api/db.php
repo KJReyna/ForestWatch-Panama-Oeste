@@ -77,6 +77,7 @@ CREATE TABLE IF NOT EXISTS reports (
   owner TEXT NOT NULL,
   district TEXT NOT NULL,
   place TEXT,
+  sector TEXT,
   lat REAL NOT NULL,
   lng REAL NOT NULL,
   description TEXT NOT NULL,
@@ -164,6 +165,8 @@ SQL);
 $alertCols = $db->query("PRAGMA table_info(alerts)")->fetchAll(PDO::FETCH_COLUMN, 1);
 if (!in_array('mean_drop', $alertCols, true)) { $db->exec('ALTER TABLE alerts ADD COLUMN mean_drop REAL'); }
 if (!in_array('valid_fraction', $alertCols, true)) { $db->exec('ALTER TABLE alerts ADD COLUMN valid_fraction REAL'); }
+$reportCols = array_column($db->query("PRAGMA table_info(reports)")->fetchAll(PDO::FETCH_ASSOC), 'name');
+if (!in_array('sector', $reportCols, true)) { $db->exec('ALTER TABLE reports ADD COLUMN sector TEXT'); }
 
 // Migración admin: responsable, plazo, duplicados, suspensión.
 foreach (['users' => ['suspended' => 'INTEGER NOT NULL DEFAULT 0'],

@@ -181,7 +181,7 @@ CREATE INDEX IF NOT EXISTS idx_redemptions_created ON redemptions(created_at);
 for (const [tbl, cols] of Object.entries({
   users: { suspended: 'INTEGER NOT NULL DEFAULT 0' },
   alerts: { assignee: 'TEXT', due_date: 'TEXT' },
-  reports: { assignee: 'TEXT', due_date: 'TEXT', duplicate_of: 'TEXT' }
+  reports: { assignee: 'TEXT', due_date: 'TEXT', duplicate_of: 'TEXT', sector: 'TEXT' }
 })) {
   const has = db.prepare(`PRAGMA table_info(${tbl})`).all().map(r => r.name);
   for (const [col, type] of Object.entries(cols)) {

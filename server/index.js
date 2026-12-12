@@ -154,6 +154,35 @@ function nextId(prefix, table) {
   return prefix + String(n).padStart(3, '0');
 }
 
+function alertIdForReport(reportId) {
+  const row = db.prepare('SELECT id FROM alerts WHERE report_id = ? LIMIT 1').get(reportId);
+  return row ? row.id : null;
+}
+
+function createAlertFromAcceptedReport(report, actor, how) {
+  const existing = alertIdForReport(report.id);
+  if (existing) return existing;
+  const lat = Number(report.lat);
+  const lng = Number(report.lng);
+  const d = 0.005;
+  const coords = [[lat + d, lng - d], [lat + d, lng + d], [lat - d, lng + d], [lat - d, lng - d]];
+  const areaHa = report.area_ha != null && Number(report.area_ha) > 0 ? Number(report.area_ha) : 1.0;
+  const confidence = report.ai_score != null ? Number(report.ai_score) : 0.7;
+  const alertId = nextCitizenAlertId();
+  db.prepare(`
+    INSERT INTO alerts (id, district, place, sector, area_ha, confidence, level, status, date, lat, lng, coords, report_id)
+    VALUES (?, ?, ?, ?, ?, ?, 'media', 'pendiente', ?, ?, ?, ?, ?)
+  `).run(alertId, report.district, report.place || report.district, report.sector || null,
+    areaHa, confidence, new Date().toISOString().slice(0, 10), lat, lng, JSON.stringify(coords), report.id);
+  if (report.user_id) {
+    const points = Math.min(150, Math.max(10, Math.round(areaHa * 10)));
+    db.prepare('UPDATE users SET points = points + ? WHERE id = ?').run(points, report.user_id);
+  }
+  notify(`Alerta creada desde ${report.id} (${alertId}): ${how}`);
+  audit(actor, 'alerta', `Alerta ${alertId} creada desde reporte ${report.id} (${how})`);
+  return alertId;
+}
+
 function nextCitizenAlertId() {
   let n = db.prepare('SELECT COUNT(*) AS n FROM alerts WHERE report_id IS NOT NULL').get().n + 1;
   while (db.prepare('SELECT id FROM alerts WHERE id = ?').get('FW-C' + String(n).padStart(3, '0'))) n++;
@@ -193,6 +222,7 @@ function serializeReport(row, confirmations, user) {
     id: row.id,
     district: row.district,
     place: row.place,
+    sector: row.sector || null,
     lat: row.lat,
     lng: row.lng,
     desc: row.description,
@@ -467,6 +497,10 @@ async function handleApi(req, res, url) {
 
   if (p === '/api/reports' && method === 'POST') {
     const user = requireUser(req);
+    if (user.role === 'admin') {
+      json(res, 403, { error: 'El administrador no envía reportes ciudadanos. Solo administra.' });
+      return true;
+    }
     if (!rateLimit('report:' + user.id, 20, 60 * 60_000)) {
       json(res, 429, { error: 'Demasiados reportes. Espera un poco.' });
       return true;
@@ -476,6 +510,7 @@ async function handleApi(req, res, url) {
     const lng = Number(body.lng);
     const district = String(body.district || '').trim();
     const place = String(body.place || district).trim().slice(0, 120);
+    const sector = String(body.sector || '').trim().slice(0, 120) || null;
     const description = String(body.description || '').trim().slice(0, 1000) || 'Sin descripción';
     const photo = typeof body.photo === 'string' ? body.photo : '';
     if (!DISTRICTS.includes(district)) {
@@ -499,10 +534,10 @@ async function handleApi(req, res, url) {
     const reason = result.reason;
     transaction(() => {
       db.prepare(`
-        INSERT INTO reports (id, user_id, owner, district, place, lat, lng, description, photo,
+        INSERT INTO reports (id, user_id, owner, district, place, sector, lat, lng, description, photo,
           ndvi_before, ndvi_after, ai_score, verification_source, status, reason, area_ha, date, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `).run(reportId, user.id, user.username, district, place, lat, lng, description, photo || null,
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(reportId, user.id, user.username, district, place, sector, lat, lng, description, photo || null,
         result.ndviBefore, result.ndviAfter, result.aiScore, result.source, status, reason,
         result.ok ? result.areaHa : null, date, now.toISOString());
 
@@ -511,9 +546,9 @@ async function handleApi(req, res, url) {
         const d = 0.005;
         const coords = [[lat + d, lng - d], [lat + d, lng + d], [lat - d, lng + d], [lat - d, lng - d]];
         db.prepare(`
-          INSERT INTO alerts (id, district, place, area_ha, confidence, level, status, date, lat, lng, coords, report_id)
-          VALUES (?, ?, ?, ?, ?, 'media', 'pendiente', ?, ?, ?, ?, ?)
-        `).run(alertId, district, place, result.areaHa, result.aiScore, date, lat, lng, JSON.stringify(coords), reportId);
+          INSERT INTO alerts (id, district, place, sector, area_ha, confidence, level, status, date, lat, lng, coords, report_id)
+          VALUES (?, ?, ?, ?, ?, ?, 'media', 'pendiente', ?, ?, ?, ?, ?)
+        `).run(alertId, district, place, sector, result.areaHa, result.aiScore, date, lat, lng, JSON.stringify(coords), reportId);
         const points = Math.min(150, Math.max(10, Math.round(result.areaHa * 10)));
         db.prepare('UPDATE users SET points = points + ? WHERE id = ?').run(points, user.id);
         notify(`Alerta confirmada por IA: ${reportId} (${result.areaHa} ha)`);
@@ -541,6 +576,10 @@ async function handleApi(req, res, url) {
       json(res, 404, { error: 'Reporte no encontrado.' });
       return true;
     }
+    if (user.role === 'admin') {
+      json(res, 403, { error: 'El administrador no confirma reportes como ciudadano. Usa Aceptar en la ficha del caso.' });
+      return true;
+    }
     if (report.user_id === user.id) {
       json(res, 400, { error: 'No puedes confirmar tu propio reporte.' });
       return true;
@@ -553,7 +592,10 @@ async function handleApi(req, res, url) {
       .run(id, user.id, new Date().toISOString());
     const count = db.prepare('SELECT COUNT(*) AS n FROM report_confirmations WHERE report_id = ?').get(id).n;
     if (count >= 2 && report.status !== 'verificado') {
-      db.prepare("UPDATE reports SET status = 'verificado', reason = 'Validado por la comunidad.' WHERE id = ?").run(id);
+      transaction(() => {
+        db.prepare("UPDATE reports SET status = 'verificado', reason = 'Validado por la comunidad.' WHERE id = ?").run(id);
+        createAlertFromAcceptedReport(report, user, 'validado por la comunidad');
+      });
       notify(`Reporte ${id} validado por la comunidad`);
       audit(user, 'validacion', `Reporte ${id} confirmado por comunidad`);
     } else {
@@ -568,11 +610,13 @@ async function handleApi(req, res, url) {
     const user = requireAdmin(req);
     const id = decodeURIComponent(reportMatch[1]);
     const body = await readJson(req);
-    if (!findReport(id)) {
+    const reportRow = findReport(id);
+    if (!reportRow) {
       json(res, 404, { error: 'Reporte no encontrado.' });
       return true;
     }
     const sets = []; const params = []; const changes = [];
+    let acceptReport = false;
     if ('status' in body) {
       const status = String(body.status || '');
       if (!['verificado', 'rechazado', 'pendiente'].includes(status)) {
@@ -584,6 +628,7 @@ async function handleApi(req, res, url) {
       params.push(status === 'verificado' ? 'Verificado manualmente por admin.'
         : status === 'rechazado' ? 'Rechazado manualmente por admin.' : 'Pendiente de revisión por administración.');
       changes.push('estado → ' + status);
+      if (status === 'verificado' && reportRow.status !== 'verificado') acceptReport = true;
     }
     if ('assignee' in body) {
       const a = String(body.assignee || '').trim();
@@ -608,7 +653,13 @@ async function handleApi(req, res, url) {
     }
     if (!sets.length) { json(res, 400, { error: 'Sin cambios.' }); return true; }
     params.push(id);
-    db.prepare(`UPDATE reports SET ${sets.join(', ')} WHERE id = ?`).run(...params);
+    transaction(() => {
+      db.prepare(`UPDATE reports SET ${sets.join(', ')} WHERE id = ?`).run(...params);
+      if (acceptReport) {
+        const createdAlertId = createAlertFromAcceptedReport(reportRow, user, 'aceptado por admin');
+        changes.push('alerta creada: ' + createdAlertId);
+      }
+    });
     notify(`Reporte ${id} actualizado por administración`);
     audit(user, 'moderacion', `Reporte ${id}: ${changes.join('; ')}`);
     json(res, 200, { ok: true });

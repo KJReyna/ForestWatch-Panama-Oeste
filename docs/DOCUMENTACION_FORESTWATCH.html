@@ -130,20 +130,20 @@
     <h1 id="forestwatch-panama-documento-de-funcionamiento">ForestWatch Panamá — Documento de funcionamiento</h1>
 <p><strong>Versión:</strong> 12 de diciembre de 2026<br />
 <strong>Ámbito del proyecto:</strong> Panamá Oeste<br />
-<strong>Cobertura real actual:</strong> 5 zonas de Panamá Oeste: Valle Hermoso (Arraiján), La Chorrera, Capira, Chame y San Carlos<br />
+<strong>Cobertura real actual:</strong> 14 zonas de Panamá Oeste: Valle Hermoso (barriada de Arraiján), La Chorrera, Capira, Chame, San Carlos, Veracruz, Vacamonte, Burunga, Santa Clara, Vista Alegre, El Coco, La Trinidad, Bejuco y Coronado<br />
 <strong>URL local:</strong> http://localhost/forestwatch/<br />
 <strong>Estado:</strong> piloto funcional con datos reales de Sentinel-2</p>
 <hr />
 <h2 id="1-resumen">1. Resumen</h2>
 <p>ForestWatch Panamá es una aplicación web para vigilar la cobertura vegetal en Panamá Oeste con imágenes del satélite Sentinel-2. La app permite ver un panel de control, un mapa de alertas, una comparación temporal, un informe técnico, reportes ciudadanos, puntos y un panel de administración.</p>
-<p>La app no usa alertas de ejemplo ni cifras inventadas. El análisis real disponible hoy cubre <strong>5 zonas de Panamá Oeste</strong>:</p>
+<p>La app no usa alertas de ejemplo ni cifras inventadas. El análisis real disponible hoy cubre <strong>14 zonas de Panamá Oeste</strong>:</p>
 <ul>
-<li>Área analizada: <strong>4.458,06 ha</strong> (5 ventanas de 3 km × 3 km).</li>
+<li>Área analizada: <strong>12.492,12 ha</strong> (14 ventanas de 3 km × 3 km; algunas se solapan de forma parcial, por lo que la suma no es el área única del territorio).</li>
 <li>Periodos comparados: temporadas secas de <strong>2023</strong> y <strong>2025</strong>.</li>
 <li>Escenas: <strong>5 antes / 5 después por zona</strong>.</li>
-<li>Alertas: <strong>27 celdas de 400 m</strong>.</li>
+<li>Alertas: <strong>146 celdas de 400 m</strong>.</li>
 <li>Pérdida detectada: <strong>52,69 ha</strong> (1,18 % del área total).</li>
-<li>NDVI medio: subió en las 5 zonas; el detalle está en la tabla.</li>
+<li>NDVI medio por zona: el detalle está en la tabla.</li>
 <li>Última escena usada: <strong>2025-04-18</strong>.</li>
 </ul>
 <table>
@@ -160,22 +160,22 @@
 </thead>
 <tbody>
 <tr>
-<td>Valle Hermoso</td>
-<td>Arraiján</td>
-<td style="text-align: right;">891,00</td>
-<td style="text-align: right;">26,29</td>
-<td style="text-align: right;">13</td>
-<td>0,416 → 0,419</td>
-<td>2025-03-31</td>
+<td>Bejuco</td>
+<td>Chame</td>
+<td style="text-align: right;">891,02</td>
+<td style="text-align: right;">7,07</td>
+<td style="text-align: right;">4</td>
+<td>0,733 → 0,733</td>
+<td>2025-04-18</td>
 </tr>
 <tr>
-<td>La Chorrera</td>
-<td>La Chorrera</td>
+<td>Burunga</td>
+<td>Arraiján</td>
 <td style="text-align: right;">894,00</td>
-<td style="text-align: right;">1,02</td>
-<td style="text-align: right;">1</td>
-<td>0,321 → 0,363</td>
-<td>2025-04-18</td>
+<td style="text-align: right;">0,00</td>
+<td style="text-align: right;">0</td>
+<td>0,484 → 0,524</td>
+<td>2025-03-31</td>
 </tr>
 <tr>
 <td>Capira</td>
@@ -196,6 +196,42 @@
 <td>2025-03-19</td>
 </tr>
 <tr>
+<td>Coronado</td>
+<td>Chame</td>
+<td style="text-align: right;">891,02</td>
+<td style="text-align: right;">64,50</td>
+<td style="text-align: right;">28</td>
+<td>0,546 → 0,535</td>
+<td>2025-04-18</td>
+</tr>
+<tr>
+<td>El Coco</td>
+<td>La Chorrera</td>
+<td style="text-align: right;">894,00</td>
+<td style="text-align: right;">55,49</td>
+<td style="text-align: right;">23</td>
+<td>0,478 → 0,466</td>
+<td>2025-04-18</td>
+</tr>
+<tr>
+<td>La Chorrera</td>
+<td>La Chorrera</td>
+<td style="text-align: right;">894,00</td>
+<td style="text-align: right;">1,02</td>
+<td style="text-align: right;">1</td>
+<td>0,321 → 0,363</td>
+<td>2025-04-18</td>
+</tr>
+<tr>
+<td>La Trinidad</td>
+<td>Capira</td>
+<td style="text-align: right;">891,02</td>
+<td style="text-align: right;">32,45</td>
+<td style="text-align: right;">7</td>
+<td>0,622 → 0,669</td>
+<td>2025-04-18</td>
+</tr>
+<tr>
 <td>San Carlos</td>
 <td>San Carlos</td>
 <td style="text-align: right;">891,02</td>
@@ -205,17 +241,62 @@
 <td>2025-03-31</td>
 </tr>
 <tr>
+<td>Santa Clara</td>
+<td>Arraiján</td>
+<td style="text-align: right;">894,00</td>
+<td style="text-align: right;">12,79</td>
+<td style="text-align: right;">5</td>
+<td>0,757 → 0,775</td>
+<td>2025-03-31</td>
+</tr>
+<tr>
+<td>Vacamonte</td>
+<td>Arraiján</td>
+<td style="text-align: right;">894,00</td>
+<td style="text-align: right;">20,16</td>
+<td style="text-align: right;">12</td>
+<td>0,719 → 0,709</td>
+<td>2025-03-04</td>
+</tr>
+<tr>
+<td>Valle Hermoso (barriada)</td>
+<td>Arraiján</td>
+<td style="text-align: right;">891,00</td>
+<td style="text-align: right;">26,29</td>
+<td style="text-align: right;">13</td>
+<td>0,416 → 0,419</td>
+<td>2025-03-31</td>
+</tr>
+<tr>
+<td>Veracruz</td>
+<td>Arraiján</td>
+<td style="text-align: right;">894,00</td>
+<td style="text-align: right;">9,70</td>
+<td style="text-align: right;">6</td>
+<td>0,652 → 0,685</td>
+<td>2025-03-31</td>
+</tr>
+<tr>
+<td>Vista Alegre</td>
+<td>Arraiján</td>
+<td style="text-align: right;">891,00</td>
+<td style="text-align: right;">80,80</td>
+<td style="text-align: right;">34</td>
+<td>0,541 → 0,521</td>
+<td>2025-04-18</td>
+</tr>
+<tr>
 <td><strong>Total</strong></td>
 <td>—</td>
-<td style="text-align: right;"><strong>4.458,06</strong></td>
-<td style="text-align: right;"><strong>52,69</strong></td>
-<td style="text-align: right;"><strong>27</strong></td>
+<td style="text-align: right;"><strong>12.492,12</strong></td>
+<td style="text-align: right;"><strong>335,65</strong></td>
+<td style="text-align: right;"><strong>146</strong></td>
 <td>—</td>
 <td><strong>2025-04-18</strong></td>
 </tr>
 </tbody>
 </table>
-<p>La app suma las 5 zonas. Otras zonas de Panamá Oeste aún no tienen análisis Sentinel-2 y no se muestran con cifras. La confianza promedio de las 27 alertas es <strong>59 %</strong>. El resto de este documento usa Valle Hermoso como ejemplo detallado, porque fue el primer análisis y concentra 13 de las 27 alertas.</p>
+<p>La app suma las 14 zonas. Otras zonas de Panamá Oeste aún no tienen análisis Sentinel-2 y no se muestran con cifras. La confianza promedio de las 146 alertas es <strong>61 %</strong>. El resto de este documento usa Valle Hermoso como ejemplo detallado, porque fue el primer análisis. Valle Hermoso es una barriada del distrito de Arraiján, no un distrito.</p>
 <hr />
 <h2 id="2-alcance-y-estado-real">2. Alcance y estado real</h2>
 <table>
@@ -232,11 +313,11 @@
 </tr>
 <tr>
 <td>Zonas con análisis real</td>
-<td>Valle Hermoso (Arraiján), La Chorrera, Capira, Chame y San Carlos</td>
+<td>14 zonas: Valle Hermoso, La Chorrera, Capira, Chame, San Carlos, Veracruz, Vacamonte, Burunga, Santa Clara, Vista Alegre, El Coco, La Trinidad, Bejuco y Coronado</td>
 </tr>
 <tr>
 <td>Área total analizada</td>
-<td>4.458,06 ha</td>
+<td>12.492,12 ha (suma de ventanas; hay solapes parciales)</td>
 </tr>
 <tr>
 <td>Pérdida total detectada</td>
@@ -244,7 +325,7 @@
 </tr>
 <tr>
 <td>Alertas reales</td>
-<td>27</td>
+<td>146</td>
 </tr>
 <tr>
 <td>Distritos sin análisis</td>
@@ -270,7 +351,7 @@
 </table>
 <p>La app muestra una nota de cobertura:</p>
 <blockquote>
-<p>Cobertura real actual: 5 zonas de Panamá Oeste (Valle Hermoso, La Chorrera, Capira, Chame y San Carlos). Otras zonas aún no tienen análisis Sentinel-2.</p>
+<p>Cobertura real actual: 14 zonas de Panamá Oeste con análisis Sentinel-2. Otras zonas aún no tienen análisis Sentinel-2.</p>
 </blockquote>
 <p>Esto evita que el usuario confunda el alcance del proyecto con la cobertura real disponible.</p>
 <hr />
@@ -879,11 +960,11 @@
 <h3 id="102-dashboard">10.2 Dashboard</h3>
 <p>Muestra:</p>
 <ul>
-<li><strong>Área analizada:</strong> 4.458,06 ha.</li>
-<li><strong>Alertas activas:</strong> 27.</li>
+<li><strong>Área analizada:</strong> 12.492,12 ha (suma de las 14 ventanas).</li>
+<li><strong>Alertas activas:</strong> 146.</li>
 <li><strong>Pérdida detectada:</strong> 52,7 ha.</li>
 <li><strong>Índice de confianza promedio:</strong> 59 %, promedio de las alertas, no del área completa.</li>
-<li>Nota de cobertura real: 5 zonas de Panamá Oeste; otras zonas no tienen análisis.</li>
+<li>Nota de cobertura real: 14 zonas de Panamá Oeste; otras zonas no tienen análisis.</li>
 <li>Distribución por distrito: Arraiján, La Chorrera, Capira, Chame y San Carlos.</li>
 <li>Niveles de confianza: 0 altas, 11 medias, 16 bajas.</li>
 <li>Alertas recientes.</li>
@@ -892,6 +973,9 @@
 <h3 id="103-mapa">10.3 Mapa</h3>
 <ul>
 <li>Mapa satelital y mapa de calles.</li>
+<li>Capa «Distritos y corregimientos»: límites oficiales de los 5 distritos y 54 corregimientos de Panamá Oeste (geoBoundaries ADM2/ADM3 simplificados, CC BY 4.0; archivo <code>data/panama_limites.geojson</code>).</li>
+<li>Lugares con nombre de OpenStreetMap para el detalle fino de calles y barrios.</li>
+<li>El «lugar detectado» de un reporte usa primero el límite oficial que contiene el punto y después el lugar conocido más cercano; si no calza, muestra solo el distrito. Nunca inventa un lugar.</li>
 <li>Buscador de lugares con Nominatim.</li>
 <li>Polígonos de alertas, coloreados por nivel.</li>
 <li>Rectángulos discontinuos de las 5 áreas analizadas.</li>
@@ -930,9 +1014,11 @@
 </ul>
 <h3 id="105-comparacion-temporal">10.5 Comparación temporal</h3>
 <ul>
-<li>Selector de zona para comparar las 5 zonas.</li>
+<li>Selector de zona para comparar las 14 zonas analizadas. Cada zona nueva entra sola en la lista.</li>
 <li>Imagen NDVI real de 2023.</li>
 <li>Imagen NDVI real de 2025.</li>
+<li>Botón «Vista real»: imagen de colores reales (rojo, verde, azul) de 2023 y 2025, con casas y calles visibles.</li>
+<li>Botón «NDVI»: imagen de vegetación (rojo a verde según vigor).</li>
 <li>Periodo, número de escenas, NDVI medio y fuente.</li>
 <li>Barra de cambio: porcentaje del área analizada con pérdida.</li>
 <li>Diferencia media de NDVI del área completa.</li>

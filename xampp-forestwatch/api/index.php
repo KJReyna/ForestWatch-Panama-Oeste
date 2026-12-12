@@ -183,6 +183,44 @@ function next_report_id(PDO $db): string
     return sprintf('R-%03d', $n);
 }
 
+function alert_id_for_report(PDO $db, string $reportId): ?string
+{
+    $stmt = $db->prepare('SELECT id FROM alerts WHERE report_id = ? LIMIT 1');
+    $stmt->execute([$reportId]);
+    $row = $stmt->fetch();
+    return $row ? (string)$row['id'] : null;
+}
+
+function create_alert_from_accepted_report(PDO $db, array $report, $user, string $how): ?string
+{
+    $reportId = (string)$report['id'];
+    $existing = alert_id_for_report($db, $reportId);
+    if ($existing !== null) {
+        return $existing;
+    }
+    $lat = (float)$report['lat'];
+    $lng = (float)$report['lng'];
+    $d = 0.005;
+    $coords = [[$lat + $d, $lng - $d], [$lat + $d, $lng + $d], [$lat - $d, $lng + $d], [$lat - $d, $lng - $d]];
+    $areaHa = $report['area_ha'] !== null && (float)$report['area_ha'] > 0 ? (float)$report['area_ha'] : 1.0;
+    $confidence = $report['ai_score'] !== null ? (float)$report['ai_score'] : 0.7;
+    $alertId = next_citizen_alert_id($db);
+    $db->prepare("INSERT INTO alerts (id, district, place, sector, area_ha, confidence, level, status, date, lat, lng, coords, report_id) VALUES (?, ?, ?, ?, ?, ?, 'media', 'pendiente', ?, ?, ?, ?, ?)")
+        ->execute([$alertId, $report['district'], $report['place'] ?: $report['district'], $report['sector'] ?? null, $areaHa, $confidence, date('Y-m-d'), $lat, $lng, json_encode($coords), $reportId]);
+    if ((int)$report['user_id'] > 0) {
+        $points = min(150, max(10, (int)round($areaHa * 10)));
+        $stmt = $db->prepare('SELECT points FROM users WHERE id = ?');
+        $stmt->execute([(int)$report['user_id']]);
+        $cur = $stmt->fetchColumn();
+        if ($cur !== false) {
+            $db->prepare('UPDATE users SET points = points + ? WHERE id = ?')->execute([$points, (int)$report['user_id']]);
+        }
+    }
+    notify($db, 'Alerta creada desde ' . $reportId . ' (' . $alertId . '): ' . $how);
+    audit($db, $user, 'alerta', 'Alerta ' . $alertId . ' creada desde reporte ' . $reportId . ' (' . $how . ')');
+    return $alertId;
+}
+
 function next_citizen_alert_id(PDO $db): string
 {
     $n = (int)$db->query('SELECT COUNT(*) FROM alerts WHERE report_id IS NOT NULL')->fetchColumn() + 1;
@@ -232,6 +270,7 @@ function serialize_report(array $row, array $confirmations, array $user): array
         'id' => $row['id'],
         'district' => $row['district'],
         'place' => $row['place'],
+        'sector' => $row['sector'] ?? null,
         'lat' => (float)$row['lat'],
         'lng' => (float)$row['lng'],
         'desc' => $row['description'],
@@ -616,6 +655,9 @@ if ($route === 'bootstrap' && $method === 'GET') {
 
 if ($route === 'reports' && $method === 'POST') {
     $user = require_user($db);
+    if (($user['role'] ?? '') === 'admin') {
+        out(403, ['error' => 'El administrador no envía reportes ciudadanos. Solo administra.']);
+    }
     if (!rate_limit('report', 20, 3600)) {
         out(429, ['error' => 'Demasiados reportes. Espera un poco.']);
     }
@@ -624,6 +666,7 @@ if ($route === 'reports' && $method === 'POST') {
     $lng = (float)($body['lng'] ?? NAN);
     $district = trim((string)($body['district'] ?? ''));
     $place = trim((string)($body['place'] ?? $district));
+    $sector = trim((string)($body['sector'] ?? '')) ?: null;
     $description = trim((string)($body['description'] ?? '')) ?: 'Sin descripción';
     $photo = is_string($body['photo'] ?? null) ? $body['photo'] : '';
     if (!in_array($district, DISTRICTS, true)) {
@@ -636,6 +679,7 @@ if ($route === 'reports' && $method === 'POST') {
         out(400, ['error' => 'La foto debe ser PNG, JPG o WebP y pesar menos de 2 MB.']);
     }
     $place = mb_substr($place, 0, 120);
+    $sector = $sector !== null ? mb_substr($sector, 0, 120) : null;
     $description = mb_substr($description, 0, 1000);
     $result = verify_report($lat, $lng);
     $reportId = next_report_id($db);
@@ -644,9 +688,9 @@ if ($route === 'reports' && $method === 'POST') {
     $status = $result['ok'] ? 'verificado' : (!empty($result['unavailable']) ? 'pendiente' : 'rechazado');
     $db->beginTransaction();
     try {
-        $stmt = $db->prepare('INSERT INTO reports (id, user_id, owner, district, place, lat, lng, description, photo, ndvi_before, ndvi_after, ai_score, verification_source, status, reason, area_ha, date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+        $stmt = $db->prepare('INSERT INTO reports (id, user_id, owner, district, place, sector, lat, lng, description, photo, ndvi_before, ndvi_after, ai_score, verification_source, status, reason, area_ha, date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
         $stmt->execute([
-            $reportId, (int)$user['id'], $user['username'], $district, $place, $lat, $lng, $description,
+            $reportId, (int)$user['id'], $user['username'], $district, $place, $sector, $lat, $lng, $description,
             $photo !== '' ? $photo : null, $result['ndviBefore'], $result['ndviAfter'], $result['aiScore'],
             $result['source'], $status, $result['reason'], $result['ok'] ? $result['areaHa'] : null, $date, $now
         ]);
@@ -654,8 +698,8 @@ if ($route === 'reports' && $method === 'POST') {
             $alertId = next_citizen_alert_id($db);
             $d = 0.005;
             $coords = [[$lat + $d, $lng - $d], [$lat + $d, $lng + $d], [$lat - $d, $lng + $d], [$lat - $d, $lng - $d]];
-            $stmt = $db->prepare('INSERT INTO alerts (id, district, place, area_ha, confidence, level, status, date, lat, lng, coords, report_id) VALUES (?, ?, ?, ?, ?, \'media\', \'pendiente\', ?, ?, ?, ?, ?)');
-            $stmt->execute([$alertId, $district, $place, $result['areaHa'], $result['aiScore'], $date, $lat, $lng, json_encode($coords), $reportId]);
+            $stmt = $db->prepare('INSERT INTO alerts (id, district, place, sector, area_ha, confidence, level, status, date, lat, lng, coords, report_id) VALUES (?, ?, ?, ?, ?, ?, \'media\', \'pendiente\', ?, ?, ?, ?, ?)');
+            $stmt->execute([$alertId, $district, $place, $sector, $result['areaHa'], $result['aiScore'], $date, $lat, $lng, json_encode($coords), $reportId]);
             $points = min(150, max(10, (int)round($result['areaHa'] * 10)));
             $stmt = $db->prepare('UPDATE users SET points = points + ? WHERE id = ?');
             $stmt->execute([$points, (int)$user['id']]);
@@ -687,6 +731,9 @@ if (preg_match('#^reports/([^/]+)/confirm$#', $route, $m) && $method === 'POST')
     if (!$report) {
         out(404, ['error' => 'Reporte no encontrado.']);
     }
+    if (($user['role'] ?? '') === 'admin') {
+        out(403, ['error' => 'El administrador no confirma reportes como ciudadano. Usa Aceptar en la ficha del caso.']);
+    }
     if ((int)$report['user_id'] === (int)$user['id']) {
         out(400, ['error' => 'No puedes confirmar tu propio reporte.']);
     }
@@ -699,8 +746,11 @@ if (preg_match('#^reports/([^/]+)/confirm$#', $route, $m) && $method === 'POST')
     $stmt->execute([$id]);
     $count = (int)$stmt->fetchColumn();
     if ($count >= 2 && $report['status'] !== 'verificado') {
+        $db->beginTransaction();
         $stmt = $db->prepare('UPDATE reports SET status = \'verificado\', reason = \'Validado por la comunidad.\' WHERE id = ?');
         $stmt->execute([$id]);
+        create_alert_from_accepted_report($db, $report, $user, 'validado por la comunidad');
+        $db->commit();
         notify($db, 'Reporte ' . $id . ' validado por la comunidad');
         audit($db, $user, 'validacion', 'Reporte ' . $id . ' confirmado por comunidad');
     } else {
@@ -713,12 +763,14 @@ if (preg_match('#^reports/([^/]+)$#', $route, $m) && $method === 'PATCH') {
     $user = require_admin($db);
     $id = urldecode($m[1]);
     $body = body_json();
-    $stmt = $db->prepare('SELECT id FROM reports WHERE id = ?');
+    $stmt = $db->prepare('SELECT * FROM reports WHERE id = ?');
     $stmt->execute([$id]);
-    if (!$stmt->fetch()) {
+    $reportRow = $stmt->fetch();
+    if (!$reportRow) {
         out(404, ['error' => 'Reporte no encontrado.']);
     }
     $sets = []; $params = []; $changes = [];
+    $acceptReport = false;
     if (array_key_exists('status', $body)) {
         $status = (string)$body['status'];
         if (!in_array($status, ['verificado', 'rechazado', 'pendiente'], true)) {
@@ -729,6 +781,7 @@ if (preg_match('#^reports/([^/]+)$#', $route, $m) && $method === 'PATCH') {
         $params[] = $status === 'verificado' ? 'Verificado manualmente por admin.'
             : ($status === 'rechazado' ? 'Rechazado manualmente por admin.' : 'Pendiente de revisión por administración.');
         $changes[] = 'estado → ' . $status;
+        if ($status === 'verificado' && $reportRow['status'] !== 'verificado') $acceptReport = true;
     }
     if (array_key_exists('assignee', $body)) {
         $a = trim((string)($body['assignee'] ?? ''));
@@ -755,7 +808,14 @@ if (preg_match('#^reports/([^/]+)$#', $route, $m) && $method === 'PATCH') {
     }
     if (!$sets) { out(400, ['error' => 'Sin cambios.']); }
     $params[] = $id;
+    $createdAlertId = null;
+    $db->beginTransaction();
     $db->prepare('UPDATE reports SET ' . implode(', ', $sets) . ' WHERE id = ?')->execute($params);
+    if ($acceptReport) {
+        $createdAlertId = create_alert_from_accepted_report($db, $reportRow, $user, 'aceptado por admin');
+        $changes[] = 'alerta creada: ' . $createdAlertId;
+    }
+    $db->commit();
     notify($db, 'Reporte ' . $id . ' actualizado por administración');
     audit($db, $user, 'moderacion', 'Reporte ' . $id . ': ' . implode('; ', $changes));
     out(200, ['ok' => true]);

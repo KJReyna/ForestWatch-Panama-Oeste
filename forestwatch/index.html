@@ -146,6 +146,10 @@ tr.row-click:hover{background:#f2f6ec}
 .admin-alert button{margin-left:6px}
 .admin-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .admin-case-photo{max-width:100%;border-radius:12px;border:1px solid var(--line2);margin:8px 0}
+.admin-case-layout{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,1.4fr);gap:16px;align-items:start}
+@media (max-width:1000px){.admin-case-layout{grid-template-columns:1fr}}
+#adminCaseMap{height:420px;border-radius:12px;border:1px solid var(--line2);overflow:hidden;background:#e8efe6}
+.admin-map-note{font-size:12.5px;margin-top:6px}
 .admin-note{border-bottom:1px dashed var(--line);padding:8px 0;font-size:13px}
 .admin-split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px;align-items:start}
 @media (max-width:1100px){.admin-split{grid-template-columns:1fr}}
@@ -260,7 +264,7 @@ tr.row-click:hover{background:#f2f6ec}
         <button class="nav__item" data-view="compare" type="button">
           <span class="nav__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13M13.5 4 17.5 8l-4 4"/><path d="M20 16H7M10.5 12 6.5 16l4 4"/></svg></span> Comparación temporal
         </button>
-        <button class="nav__item" data-view="report" type="button">
+        <button class="nav__item user-only" data-view="report" type="button">
           <span class="nav__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12A1.5 1.5 0 0 1 19.5 5v14a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.5Z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span> Reporte
         </button>
         <button class="nav__item" data-view="reports" type="button">
@@ -433,7 +437,11 @@ tr.row-click:hover{background:#f2f6ec}
             <span>Zona</span>
             <select id="compareZone"></select>
           </label>
-          <span class="muted">Comparación de la zona seleccionada</span>
+          <div style="display:flex;gap:6px" role="group" aria-label="Tipo de vista">
+            <button class="btn btn--sm" id="cmpViewRgb" type="button" aria-pressed="false">Vista real</button>
+            <button class="btn btn--sm btn--primary" id="cmpViewNdvi" type="button" aria-pressed="true">NDVI</button>
+          </div>
+          <span class="muted">Comparación de la zona seleccionada · 2023 contra 2025</span>
         </div>
         <div class="compare">
           <article class="card">
@@ -593,7 +601,13 @@ tr.row-click:hover{background:#f2f6ec}
         <div class="admin-split">
           <article class="card admin-case-detail" id="adminCaseCard">
             <div class="card__head"><h2>Ficha del caso</h2><span class="muted" id="adminCaseMeta">Selecciona un caso de la cola</span></div>
-            <div id="adminCaseDetail"><p class="muted">Al hacer clic en una fila de la cola verás aquí la ficha completa: foto, mapa, evidencia, duplicados e historial.</p></div>
+            <div class="admin-case-layout">
+              <div id="adminCaseDetail"><p class="muted">Al hacer clic en una fila de la cola verás a la izquierda la información del caso y a la derecha el mapa del lugar: foto, evidencia, duplicados e historial.</p></div>
+              <div>
+                <div id="adminCaseMap" role="region" aria-label="Mapa del caso seleccionado"></div>
+                <p class="muted admin-map-note" id="adminCaseMapNote">El mapa muestra el punto del reporte o el polígono de la alerta. Si el reporte se acepta, la alerta aparece en el mapa principal.</p>
+              </div>
+            </div>
           </article>
           <div>
             <article class="card">
@@ -656,11 +670,15 @@ let reportLayerGroup = null;
 let notifications = [];
 let auditLog = [];
 let mapSearchMarker = null;
+let adminCaseMap = null;
+let adminCaseMapLayer = null;
+let adminCaseMapInit = false;
 let account = null;
 let session = null;
 let analysis = null;
 let analyses = [];
 let compareAnalysis = null;
+let compareMode = 'ndvi';
 
 /* ---------- provincias de Panamá y límite Panamá Oeste ---------- */
 const PANAMA_OESTE_BBOX = [-80.05, 8.48, -79.55, 9.05];
@@ -751,6 +769,47 @@ async function loadProvincesLayer(layerGroup, which) {
     if (!res.ok) return;
     draw(await res.json());
   } catch (e) {}
+}
+
+/* ---------- límites oficiales Panamá Oeste (distrito + corregimiento) ---------- */
+let panamaLimites = null;
+async function loadPanamaLimites() {
+  if (panamaLimites) return panamaLimites;
+  try {
+    const res = await fetch('data/panama_limites.geojson');
+    if (!res.ok) return null;
+    panamaLimites = await res.json();
+  } catch (e) { return null; }
+  return panamaLimites;
+}
+function pointInFeature(lat, lng, geom) {
+  if (!geom) return false;
+  const polys = geom.type === 'Polygon' ? [geom.coordinates] : (geom.type === 'MultiPolygon' ? geom.coordinates : []);
+  return polys.some(poly => pointInRing(lat, lng, poly[0]));
+}
+function locateOfficial(lat, lng) {
+  if (!panamaLimites) return null;
+  let corr = null;
+  for (const f of panamaLimites.features) {
+    const lvl = f.properties && f.properties.level;
+    if (lvl === 'corregimiento' && pointInFeature(lat, lng, f.geometry)) { corr = f; break; }
+  }
+  if (corr) return { district: corr.properties.district, sector: corr.properties.name, place: null };
+  for (const f of panamaLimites.features) {
+    if (f.properties.level === 'distrito' && pointInFeature(lat, lng, f.geometry)) {
+      return { district: f.properties.name, sector: null, place: null };
+    }
+  }
+  return null;
+}
+async function drawLimitesLayer(layerGroup) {
+  const data = await loadPanamaLimites();
+  if (!data) return;
+  L.geoJSON(data, {
+    style: f => f.properties.level === 'distrito'
+      ? { color: '#1e5c3a', weight: 2.5, dashArray: '8 5', fill: false, interactive: false }
+      : { color: '#7fb069', weight: 1, fill: false, interactive: false }
+  }).addTo(layerGroup);
 }
 
 const REWARDS = [
@@ -916,6 +975,7 @@ async function refresh() {
 
 /* ---------- navigation ---------- */
 function setView(view) {
+  if (view === 'reports' && session && session.role === 'admin') view = 'admin';
   currentView = view;
   $$('.nav__item').forEach(b => {
     const active = b.dataset.view === view;
@@ -1055,8 +1115,10 @@ function initMap() {
     attribution: '© OpenStreetMap', maxZoom: 19
   });
   const provLayer = L.layerGroup();
-  L.control.layers({ 'Satélite': satLayer, 'Calles': streetLayer }, { 'Provincias de Panamá': provLayer }, { position: 'topright' }).addTo(map);
+  const limitesLayer = L.layerGroup();
+  L.control.layers({ 'Satélite': satLayer, 'Calles': streetLayer }, { 'Provincias de Panamá': provLayer, 'Distritos y corregimientos': limitesLayer }, { position: 'topright' }).addTo(map);
   loadProvincesLayer(provLayer, 'map');
+  drawLimitesLayer(limitesLayer);
 
   layerGroup = L.layerGroup().addTo(map);
   reportLayerGroup = L.layerGroup().addTo(map);
@@ -1261,13 +1323,15 @@ function renderCompare() {
     : `Esta zona fue analizada y no registró pérdida sobre el umbral (0 ha). No significa que no se haya analizado.`;
   const beforeLabel = $('#thumbBeforeLabel');
   const afterLabel = $('#thumbAfterLabel');
-  if (beforeLabel) beforeLabel.textContent = `NDVI · ${displayPlace(a.place, a.district)} · ${a.periodBefore}`;
-  if (afterLabel) afterLabel.textContent = `NDVI · ${displayPlace(a.place, a.district)} · ${a.periodAfter}`;
+  const modeLabel = compareMode === 'rgb' ? 'Vista real' : 'NDVI';
+  if (beforeLabel) beforeLabel.textContent = `${modeLabel} · ${displayPlace(a.place, a.district)} · ${a.periodBefore}`;
+  if (afterLabel) afterLabel.textContent = `${modeLabel} · ${displayPlace(a.place, a.district)} · ${a.periodAfter}`;
   const slug = a.slug || 'valle_hermoso';
   const imgA = $('#thumbBefore');
   const imgB = $('#thumbAfter');
-  if (imgA) { imgA.src = `analysis/${slug}_ndvi_2023.png`; imgA.alt = `Composición NDVI de la fecha anterior en ${displayPlace(a.place, a.district)}`; }
-  if (imgB) { imgB.src = `analysis/${slug}_ndvi_2025.png`; imgB.alt = `Composición NDVI de la fecha posterior en ${displayPlace(a.place, a.district)}`; }
+  const suffix = compareMode === 'rgb' ? 'rgb' : 'ndvi';
+  if (imgA) { imgA.src = `analysis/${slug}_${suffix}_2023.png`; imgA.alt = `${modeLabel} de la fecha anterior en ${displayPlace(a.place, a.district)}`; }
+  if (imgB) { imgB.src = `analysis/${slug}_${suffix}_2025.png`; imgB.alt = `${modeLabel} de la fecha posterior en ${displayPlace(a.place, a.district)}`; }
   $('#cmpDateA').textContent = a.periodBefore;
   $('#cmpDateB').textContent = a.periodAfter;
   $('#cmpScenesA').textContent = a.scenesBefore;
@@ -1289,6 +1353,16 @@ function renderPeriod() {
 
 /* ---------- run detection ---------- */
 $('#runBtn').addEventListener('click', () => { setView('alerts'); });
+function setCompareMode(mode) {
+  compareMode = mode;
+  const rgbBtn = $('#cmpViewRgb');
+  const ndviBtn = $('#cmpViewNdvi');
+  if (rgbBtn) { rgbBtn.classList.toggle('btn--primary', mode === 'rgb'); rgbBtn.setAttribute('aria-pressed', String(mode === 'rgb')); }
+  if (ndviBtn) { ndviBtn.classList.toggle('btn--primary', mode === 'ndvi'); ndviBtn.setAttribute('aria-pressed', String(mode === 'ndvi')); }
+  renderCompare();
+}
+$('#cmpViewRgb')?.addEventListener('click', () => setCompareMode('rgb'));
+$('#cmpViewNdvi')?.addEventListener('click', () => setCompareMode('ndvi'));
 
 $('#alertSearch')?.addEventListener('input', (e) => { alertQuery = e.target.value; renderAlerts(); });
 $('#alertLevel')?.addEventListener('change', (e) => { alertLevelFilter = e.target.value; renderAlerts(); });
@@ -1389,6 +1463,7 @@ function initReportMap() {
   }).addTo(reportMap);
   const provLayerR = L.layerGroup().addTo(reportMap);
   loadProvincesLayer(provLayerR, 'reportMap');
+  drawLimitesLayer(L.layerGroup().addTo(reportMap));
   reportMap.on('click', (e) => setReportLocation(e.latlng.lat, e.latlng.lng));
   setReportLocation(parseFloat($('#repLat').value), parseFloat($('#repLng').value));
 }
@@ -1402,12 +1477,22 @@ function nearestLocation(lat, lng) {
   if (!best || bestD > 0.09) return null;
   return best;
 }
+async function resolveLocation(lat, lng) {
+  await loadPanamaLimites();
+  const official = locateOfficial(lat, lng);
+  const near = nearestLocation(lat, lng);
+  if (official && near && official.district === near.district) {
+    return { district: official.district, place: near.place, sector: official.sector };
+  }
+  if (official) return { district: official.district, place: null, sector: official.sector };
+  return near;
+}
 function nearestDistrict(lat, lng) {
   const loc = nearestLocation(lat, lng);
   return loc ? loc.district : null;
 }
 
-function setReportLocation(lat, lng, district) {
+async function setReportLocation(lat, lng, district) {
   const warnBox = $('#repZoneWarn');
   if (!isInPanamaOeste(lat, lng)) {
     const prov = provinceAt(lat, lng);
@@ -1419,25 +1504,27 @@ function setReportLocation(lat, lng, district) {
   }
   $('#repLat').value = Number(lat).toFixed(4);
   $('#repLng').value = Number(lng).toFixed(4);
-  let dist = null, place = null;
+  let dist = null, place = null, sector = null;
+  const loc = await resolveLocation(lat, lng);
   if (district && districtCenters[district]) {
     dist = district;
-    const loc = nearestLocation(lat, lng);
-    place = (loc && loc.place) ? loc.place : district;
+    place = (loc && loc.place && loc.district === district) ? loc.place : district;
+    sector = (loc && loc.sector && loc.district === district) ? loc.sector : null;
+  } else if (loc) {
+    dist = loc.district; place = loc.place || null; sector = loc.sector || null;
   } else {
-    const loc = nearestLocation(lat, lng);
-    if (loc) { dist = loc.district; place = loc.place; }
-    else {
-      let bd = Infinity;
-      Object.entries(districtCenters).forEach(([d, c]) => {
-        const dd = Math.hypot(lat - c[0], lng - c[1]);
-        if (dd < bd) { bd = dd; dist = d; }
-      });
-    }
+    let bd = Infinity;
+    Object.entries(districtCenters).forEach(([d, c]) => {
+      const dd = Math.hypot(lat - c[0], lng - c[1]);
+      if (dd < bd) { bd = dd; dist = d; }
+    });
   }
   if (dist) $('#repDistrict').value = dist;
   const placeEl = $('#repPlace');
-  if (placeEl) placeEl.textContent = dist ? locLabel(dist, place) : '—';
+  if (placeEl) {
+    placeEl.textContent = dist ? locLabel(dist, place, sector) : '—';
+    placeEl.dataset.sector = sector || '';
+  }
   if (!reportMap) return;
   const ll = L.latLng(lat, lng);
   if (reportMarker) reportMap.removeLayer(reportMarker);
@@ -1653,6 +1740,65 @@ function applyRole() {
   document.querySelectorAll('.user-only').forEach(el => {
     el.classList.toggle('role-hidden', isAdmin);
   });
+  // El administrador no hace reportes ciudadanos. Solo administra.
+  const repFormCard = document.querySelector('#view-reports .card');
+  if (repFormCard) repFormCard.classList.toggle('role-hidden', isAdmin);
+  const repSubmitBtn = $('#repSubmit');
+  if (repSubmitBtn) repSubmitBtn.disabled = isAdmin;
+  if (isAdmin && currentView === 'reports') setView('admin');
+}
+
+function adminHomeView() {
+  return (session && session.role === 'admin') ? 'admin' : 'dashboard';
+}
+
+function initAdminCaseMap(item) {
+  const box = $('#adminCaseMap');
+  const note = $('#adminCaseMapNote');
+  if (!box) return;
+  const lat = item && item.lat != null ? parseFloat(item.lat) : NaN;
+  const lng = item && item.lng != null ? parseFloat(item.lng) : NaN;
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+    if (note) note.textContent = 'Este caso no tiene coordenadas en el mapa.';
+    return;
+  }
+  if (!adminCaseMapInit) {
+    adminCaseMapInit = true;
+    try {
+      adminCaseMap = L.map('adminCaseMap', { zoomControl: true }).setView([lat, lng], 13);
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles \u00a9 Esri', maxZoom: 18
+      }).addTo(adminCaseMap);
+      drawLimitesLayer(L.layerGroup().addTo(adminCaseMap));
+      adminCaseMapLayer = L.layerGroup().addTo(adminCaseMap);
+    } catch (e) {
+      adminCaseMap = null;
+    }
+  }
+  if (!adminCaseMap || !adminCaseMapLayer) return;
+  adminCaseMapLayer.clearLayers();
+  const coords = Array.isArray(item.coords) && item.coords.length ? item.coords : null;
+  if (coords) {
+    const poly = L.polygon(coords.map(c => [c[0], c[1]]), {
+      color: '#1e5c3a', weight: 2.5, fillColor: '#1e5c3a', fillOpacity: 0.28
+    }).addTo(adminCaseMapLayer);
+    adminCaseMap.flyToBounds(poly.getBounds().pad(0.35), { duration: 0.6 });
+  } else {
+    L.circleMarker([lat, lng], { radius: 9, color: '#1e5c3a', weight: 2, fillColor: '#e7b551', fillOpacity: 0.9 })
+      .addTo(adminCaseMapLayer)
+      .bindPopup(`${esc(item.id || '')}`).openPopup();
+    adminCaseMap.flyTo([lat, lng], 13, { duration: 0.6 });
+  }
+  if (note) {
+    const isReportMap = !(Array.isArray(item.coords) && item.coords.length);
+    note.textContent = isReportMap
+      ? `Punto del reporte ${item.id}. Al aceptar el reporte, se crea una alerta y aparece en el mapa principal.`
+      : `Polígono de la alerta ${item.id} en el mapa principal.`;
+    if (isReportMap && item.status === 'verificado') {
+      note.textContent += ' Este reporte ya está aceptado: busca su alerta vinculada en Alertas o en el mapa principal.';
+    }
+  }
+  setTimeout(() => { if (adminCaseMap) adminCaseMap.invalidateSize(); }, 80);
 }
 
 function showLogin() {
@@ -1676,7 +1822,7 @@ async function doLogin() {
     if (!(await refresh())) return;
     hideLogin();
     applyRole();
-    setView('dashboard');
+    setView(adminHomeView());
     showTutorial();
   } catch (e) {
     $('#loginError').textContent = e.message;
@@ -1923,9 +2069,14 @@ function renderAdminQueue() {
       <td><button class="btn btn--sm" type="button" data-admin-open-btn="${it.kind}:${it.id}">Abrir ficha</button></td>
     </tr>`;
   }).join('')}</tbody></table>`;
-  box.querySelectorAll('[data-admin-open]').forEach(tr => tr.addEventListener('click', () => {
+  box.querySelectorAll('[data-admin-open]').forEach(tr => tr.addEventListener('click', (ev) => {
     const [kind, id] = tr.dataset.adminOpen.split(':');
-    openAdminCase(kind, id);
+    openAdminCase(kind, id, ev && ev.target && ev.target.closest && ev.target.closest('[data-admin-open-btn]') ? true : false);
+  }));
+  box.querySelectorAll('[data-admin-open-btn]').forEach(b => b.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    const [kind, id] = b.dataset.adminOpenBtn.split(':');
+    openAdminCase(kind, id, true);
   }));
 }
 
@@ -1937,7 +2088,7 @@ function adminHistoryFor(kind, id) {
   return auditLog.filter(a => String(a.detail || '').includes(id) || String(a.action || '') === 'nota' && String(a.detail || '').includes(id));
 }
 
-function openAdminCase(kind, id) {
+function openAdminCase(kind, id, focusCard) {
   adminSelected = { kind, id };
   const detail = $('#adminCaseDetail');
   const meta = $('#adminCaseMeta');
@@ -2024,8 +2175,13 @@ function openAdminCase(kind, id) {
       ${adminIsOverdue(item) ? '<span class="status-pill" style="background:#fdecec;color:#b4232f;border-color:#f5c6c0">Plazo vencido</span>' : ''}
     </div>
     ${evidence}
+    ${isReport ? `<div class="admin-actions" style="margin-top:12px">
+      <button class="btn btn--sm btn--primary" type="button" id="adminCaseAcceptTop">Aceptar reporte</button>
+      <button class="btn btn--sm" type="button" id="adminCaseRejectTop">Rechazar</button>
+      <span class="muted" style="font-size:12px">Aceptar = estado verificado. Crea una alerta y aparece en el mapa principal.</span>
+    </div>` : ''}
     <div class="admin-actions" style="margin-top:12px">
-      <button class="btn btn--sm" type="button" data-admin-map="${esc(id)}">Ver en mapa</button>
+      <button class="btn btn--sm" type="button" data-admin-map="${esc(id)}">Ver en mapa principal</button>
       ${isReport ? '' : `<button class="btn btn--sm" type="button" data-admin-alertview="${esc(id)}">Abrir en Alertas</button>`}
     </div>
     <h3 style="margin:16px 0 6px;font-size:15px">Gestión</h3>
@@ -2075,8 +2231,19 @@ function openAdminCase(kind, id) {
     try { await adminAddNote(kind, id, txt); }
     catch (e) { alert(e.message); }
   });
+  const acceptTop = $('#adminCaseAcceptTop');
+  if (acceptTop) acceptTop.addEventListener('click', () => adminPatch(kind, id, { status: 'verificado' }));
+  const rejectTop = $('#adminCaseRejectTop');
+  if (rejectTop) rejectTop.addEventListener('click', () => adminPatch(kind, id, { status: 'rechazado' }));
   const mapBtn = detail.querySelector('[data-admin-map]');
   if (mapBtn) mapBtn.addEventListener('click', () => focusAlertOnMap(id));
+  initAdminCaseMap(r);
+  // La ficha queda muy abajo de la cola. Sin este paso el clic parece
+  // no hacer nada: se abre, pero el panel no entra en pantalla.
+  if (focusCard) {
+    const card = $('#adminCaseCard');
+    if (card) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
   const alertBtn = detail.querySelector('[data-admin-alertview]');
   if (alertBtn) alertBtn.addEventListener('click', () => { selectAlert(id, false); setView('alerts'); });
 }
@@ -2291,9 +2458,9 @@ function renderReports() {
     <thead><tr><th scope="col">ID</th><th scope="col">Distrito</th><th scope="col">Estado</th><th scope="col">Confirmaciones</th><th scope="col">Evidencia</th><th scope="col">Fecha</th></tr></thead>
     <tbody>${visibleReports.map(r => `
       <tr>
-        <td>${esc(r.id)}</td><td>${esc(r.district)}${r.place && !sameName(r.place, r.district) ? '<br><small class="muted">' + esc(displayPlace(r.place, r.district)) + '</small>' : ''}${r.mine ? '<br><span class="status-pill">Tu reporte</span>' : ''}</td>
+        <td>${esc(r.id)}</td><td>${esc(locLabel(r.district, r.place, r.sector))}${r.mine ? '<br><span class="status-pill">Tu reporte</span>' : ''}</td>
         <td><span class="pill" title="${esc(r.reason||'')}" style="background:${r.status==='verificado'?'#2d5a3d':r.status==='rechazado'?'#8a9a5b':'#e7b551'};color:${r.status==='verificado'?'#fff':'#1f2a1f'}">${esc(r.status)}</span>${r.reason?`<br><small class="muted" title="${esc(r.reason)}">${esc(r.reason)}</small>`:''}</td>
-        <td>${(r.confirmations||[]).length}/2 ${session && session.username !== r.owner && r.status !== 'verificado' ? `<button class="btn" data-confirm="${r.id}" type="button" aria-label="Confirmar reporte ${r.id}">Confirmar</button>` : ''}</td>
+        <td>${(r.confirmations||[]).length}/2 ${session && session.role !== 'admin' && session.username !== r.owner && r.status !== 'verificado' ? `<button class="btn" data-confirm="${r.id}" type="button" aria-label="Confirmar reporte ${r.id}">Confirmar</button>` : ''}</td>
         <td><button class="btn" data-evidence="${r.id}" type="button" aria-label="Ver evidencia del reporte ${r.id}">Ver</button></td>
         <td>${r.date}</td>
       </tr>`).join('')}
@@ -2307,6 +2474,11 @@ function renderReports() {
 }
 
 $('#repSubmit').addEventListener('click', async () => {
+  if (session && session.role === 'admin') {
+    alert('El administrador no envía reportes ciudadanos. Solo administra reportes y alertas.');
+    setView('admin');
+    return;
+  }
   const lat = $('#repLat').value;
   const lng = $('#repLng').value;
   if (lat && lng && !isInPanamaOeste(parseFloat(lat), parseFloat(lng))) {
@@ -2315,9 +2487,10 @@ $('#repSubmit').addEventListener('click', async () => {
     $('#repStatus').textContent = 'Reporte no enviado: fuera de Panamá Oeste.';
     return;
   }
-  const loc = nearestLocation(parseFloat(lat), parseFloat(lng));
+  const loc = await resolveLocation(parseFloat(lat), parseFloat(lng));
   const district = (loc && loc.district) ? loc.district : $('#repDistrict').value;
   const place = (loc && loc.place) ? dbPlace(loc.place) : district;
+  const sector = (loc && loc.sector) || ($('#repPlace') && $('#repPlace').dataset.sector) || null;
   const desc = $('#repDesc').value.trim() || 'Sin descripción';
   const photoFile = $('#repPhoto').files && $('#repPhoto').files[0];
   let photoData = '';
@@ -2336,7 +2509,7 @@ $('#repSubmit').addEventListener('click', async () => {
   try {
     const res = await api('/api/reports', {
       method: 'POST',
-      body: { lat: Number(lat), lng: Number(lng), district, place, description: desc, photo: photoData }
+      body: { lat: Number(lat), lng: Number(lng), district, place, sector, description: desc, photo: photoData }
     });
     $('#repStatus').textContent = res.status === 'verificado'
       ? 'Verificado. Revisa tus puntos y el seguimiento en Cuenta.'
@@ -2414,7 +2587,7 @@ $('#forgotBtn')?.addEventListener('click', async () => {
   if (ok) {
     hideLogin();
     applyRole();
-    setView('dashboard');
+    setView(adminHomeView());
     renderCompare();
     const m = location.hash.match(/alerta=([A-Za-z0-9-]+)/);
     if (m && data.alerts.some(a => a.id === m[1])) { setView('alerts'); selectAlert(m[1], false); }

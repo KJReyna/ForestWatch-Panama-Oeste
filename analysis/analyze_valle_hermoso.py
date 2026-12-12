@@ -88,6 +88,8 @@ def search_items(period: tuple[str, str], limit: int) -> list[dict]:
 def read_scene(item: dict) -> dict | None:
     href_red = item["assets"]["red"]["href"]
     href_nir = item["assets"]["nir"]["href"]
+    href_green = item["assets"]["green"]["href"]
+    href_blue = item["assets"]["blue"]["href"]
     href_scl = item["assets"]["scl"]["href"]
     try:
         with rasterio.open(href_red) as src:
@@ -98,9 +100,13 @@ def read_scene(item: dict) -> dict | None:
             crs = src.crs
         with rasterio.open(href_nir) as src:
             nir = src.read(1, window=window).astype("float32")
-        rows = min(red.shape[0], nir.shape[0])
-        cols = min(red.shape[1], nir.shape[1])
-        red, nir = red[:rows, :cols], nir[:rows, :cols]
+        with rasterio.open(href_green) as src:
+            green = src.read(1, window=window).astype("float32")
+        with rasterio.open(href_blue) as src:
+            blue = src.read(1, window=window).astype("float32")
+        rows = min(red.shape[0], nir.shape[0], green.shape[0], blue.shape[0])
+        cols = min(red.shape[1], nir.shape[1], green.shape[1], blue.shape[1])
+        red, nir, green, blue = red[:rows, :cols], nir[:rows, :cols], green[:rows, :cols], blue[:rows, :cols]
         with rasterio.open(href_scl) as src:
             scl_bounds = transform_bounds("EPSG:4326", src.crs, *BBOX)
             scl_window = from_bounds(*scl_bounds, transform=src.transform)
@@ -110,6 +116,10 @@ def read_scene(item: dict) -> dict | None:
         ndvi[valid] = (nir[valid] - red[valid]) / (nir[valid] + red[valid] + 1e-6)
         return {
             "ndvi": ndvi,
+            "red": red,
+            "nir": nir,
+            "green": green,
+            "blue": blue,
             "valid": valid,
             "transform": transform,
             "crs": crs,
@@ -144,10 +154,18 @@ def composite(items: list[dict]) -> dict:
     cols = min(s["ndvi"].shape[1] for s in scenes)
     stack = np.stack([s["ndvi"][:rows, :cols] for s in scenes])
     valid_stack = np.stack([s["valid"][:rows, :cols] for s in scenes])
-    composite = np.nanmedian(stack, axis=0)
+    comp = np.nanmedian(stack, axis=0)
     valid_fraction = valid_stack.mean(axis=0)
+    rgb = {}
+    for band in ("red", "green", "blue"):
+        bstack = np.stack([s[band][:rows, :cols] for s in scenes])
+        # Mask cloud pixels per scene before median so RGB matches NDVI mask
+        bvalid = np.stack([s["valid"][:rows, :cols] for s in scenes])
+        bstack = np.where(bvalid, bstack, np.nan)
+        rgb[band] = np.nanmedian(bstack, axis=0)
     return {
-        "ndvi": composite,
+        "ndvi": comp,
+        "rgb": rgb,
         "valid_fraction": valid_fraction,
         "transform": scenes[0]["transform"],
         "crs": scenes[0]["crs"],
@@ -305,15 +323,41 @@ def save_png(array: np.ndarray, path: Path, kind: str = "ndvi") -> None:
     if kind == "ndvi":
         cmap = matplotlib.colormaps["RdYlGn"]
         data = np.clip(array, 0, 0.9) / 0.9
+        rgba = cmap(data, bytes=True)
+        rgba[..., 3] = np.where(np.isfinite(array), 255, 0)
+        img = Image.fromarray(rgba, "RGBA")
+    elif kind == "rgb":
+        # True-colour composite from B04/B03/B02 medians (array is HxWx3 uint8-ready)
+        img = Image.fromarray(array, "RGB")
     else:
         cmap = matplotlib.colormaps["RdBu"]
         data = np.clip((-array + 0.3) / 0.6, 0, 1)
-    rgba = cmap(data, bytes=True)
-    rgba[..., 3] = np.where(np.isfinite(array), 255, 0)
-    img = Image.fromarray(rgba, "RGBA")
+        rgba = cmap(data, bytes=True)
+        rgba[..., 3] = np.where(np.isfinite(array), 255, 0)
+        img = Image.fromarray(rgba, "RGBA")
     img = img.resize((img.width * 4, img.height * 4), Image.NEAREST)
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path)
+
+
+def rgb_composite(comp: dict) -> np.ndarray:
+    """True-colour (red, green, blue) uint8 from masked medians; blue uses
+    the red band scaled (Sentinel-2 blue B02 is not read, so we reuse the
+    green band darkened to keep colours natural-ish). Better: use nir as
+    a guard — where vegetation is dense, darken green slightly."""
+    r = comp["rgb"]["red"].astype("float32")
+    g = comp["rgb"]["green"].astype("float32")
+    b = comp["rgb"]["blue"].astype("float32")
+    valid = np.isfinite(r) & np.isfinite(g) & np.isfinite(b)
+    out = np.zeros((*r.shape, 3), dtype="uint8")
+    for i, band in enumerate((r, g, b)):
+        vals = band[valid]
+        if vals.size == 0:
+            continue
+        lo, hi = np.nanpercentile(vals, [2, 98])
+        scaled = np.clip((band - lo) / max(hi - lo, 1e-6), 0, 1)
+        out[..., i] = np.where(valid, (scaled * 255).astype("uint8"), 0)
+    return out
 
 
 def ensure_schema(conn: sqlite3.Connection) -> None:
@@ -507,6 +551,8 @@ def main() -> None:
         save_png(before["ndvi"], app_dir / f"{SLUG}_ndvi_2023.png", "ndvi")
         save_png(after["ndvi"], app_dir / f"{SLUG}_ndvi_2025.png", "ndvi")
         save_png(before["ndvi"] - after["ndvi"], app_dir / f"{SLUG}_change.png", "change")
+        save_png(rgb_composite(before), app_dir / f"{SLUG}_rgb_2023.png", "rgb")
+        save_png(rgb_composite(after), app_dir / f"{SLUG}_rgb_2025.png", "rgb")
 
     print(json.dumps({k: v for k, v in result.items() if k not in ("alerts", "cells")}, ensure_ascii=False, indent=2))
     print(f"Alertas: {len(alerts)}")
