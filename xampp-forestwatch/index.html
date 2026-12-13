@@ -317,17 +317,17 @@ tr.row-click:hover{background:#f2f6ec}
             <span class="kpi__sub" id="kpiLossSub">hectáreas · periodo analizado</span>
           </article>
           <article class="kpi">
-            <span class="kpi__label">Índice de confianza promedio</span>
+            <span class="kpi__label">Índice de cambio promedio</span>
             <strong class="kpi__value" id="kpiConf">—</strong>
             <span class="kpi__sub">promedio de las alertas, no del área completa</span>
           </article>
         </div>
         <p class="muted" id="coverageNote" style="margin:-4px 0 16px">Cobertura real: se carga desde los análisis disponibles.</p>
         <article class="card">
-          <div class="card__head"><h2>Cómo leer el nivel de confianza</h2><span class="muted">índice, no probabilidad</span></div>
+          <div class="card__head"><h2>Cómo leer el índice de cambio</h2><span class="muted">fuerza de la caída NDVI, no probabilidad</span></div>
           <ul class="notes" style="margin:0">
-            <li><strong>Confianza = 0,5 + 1,5 × caída media de NDVI</strong> de la celda (400 m), limitada entre 55 % y 95 %. No es la probabilidad de un modelo de Machine Learning entrenado.</li>
-            <li><strong>Nivel:</strong> alta si la pérdida es ≥ 5 ha o la caída ≥ 0,25; media si ≥ 2 ha o ≥ 0,15; baja en el resto.</li>
+            <li><strong>Índice de cambio = 0,5 + 1,5 × caída media de NDVI</strong> de la celda (400 m), limitada entre 55 % y 95 %. No es la probabilidad de un modelo de Machine Learning entrenado.</li>
+            <li><strong>Prioridad:</strong> alta si la pérdida es ≥ 5 ha o la caída ≥ 0,25; media si ≥ 2 ha o ≥ 0,15; baja en el resto.</li>
             <li>El NDVI medio de una zona puede <strong>subir</strong> aunque haya pérdida local: la pérdida son pocas hectáreas dentro de ~891 ha; el resto puede reverdecer. Por eso se reporta la pérdida por celdas, no solo el promedio.</li>
             <li>Una alerta con 0 en su zona significa <strong>zona analizada sin pérdida sobre el umbral</strong>, no zona sin analizar (ver cobertura arriba).</li>
           </ul>
@@ -343,8 +343,8 @@ tr.row-click:hover{background:#f2f6ec}
           </article>
           <article class="card">
             <div class="card__head">
-              <h2>Niveles de confianza</h2>
-              <span class="muted">alertas por nivel</span>
+              <h2>Prioridad de las alertas</h2>
+              <span class="muted">alertas por prioridad</span>
             </div>
             <div id="confBars" class="bars"></div>
           </article>
@@ -400,7 +400,7 @@ tr.row-click:hover{background:#f2f6ec}
             <select id="alertSort" aria-label="Ordenar alertas" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)">
               <option value="fecha">Orden: fecha (reciente)</option>
               <option value="area">Orden: mayor superficie</option>
-              <option value="confianza">Orden: mayor confianza</option>
+              <option value="confianza">Orden: mayor índice de cambio</option>
               <option value="nivel">Orden: nivel (alta primero)</option>
             </select>
             <button class="btn" id="alertExportFiltered" type="button">Exportar filtro (CSV)</button>
@@ -423,9 +423,9 @@ tr.row-click:hover{background:#f2f6ec}
               <li>Validación por bloques espaciales (no píxeles vecinos al azar).</li>
               <li>Resolución 10 m (Sentinel-2): cambios muy pequeños pueden no detectarse.</li>
               <li>Celdas de 400 m: el área de la alerta es la pérdida detectada dentro de la celda, no el área total del cuadro.</li>
-              <li>Confianza = 0,5 + 1,5 × caída media de NDVI, limitada entre 0,55 y 0,95. Es un índice, no una probabilidad de un modelo entrenado.</li>
-              <li>La caída media se calcula con toda la celda, no solo con los píxeles con pérdida. Por eso una pérdida pequeña dentro de una celda grande puede tener confianza baja.</li>
-              <li>Nivel: alta si el área ≥ 5 ha o la caída ≥ 0,25; media si ≥ 2 ha o ≥ 0,15; baja en el resto.</li>
+              <li>Índice de cambio = 0,5 + 1,5 × caída media de NDVI, limitada entre 0,55 y 0,95. Mide la fuerza de la caída. No es una probabilidad de un modelo entrenado.</li>
+              <li>La caída media se calcula con toda la celda, no solo con los píxeles con pérdida. Por eso una pérdida pequeña dentro de una celda grande puede tener un índice de cambio bajo.</li>
+              <li>Prioridad: alta si el área ≥ 5 ha o la caída ≥ 0,25; media si ≥ 2 ha o ≥ 0,15; baja en el resto.</li>
             </ul>
           </article>
         </div>
@@ -496,7 +496,7 @@ tr.row-click:hover{background:#f2f6ec}
             <p>Sentinel-2 L2A (10 m) · Earth Search / AWS Open Data. Sin datos de ejemplo.</p>
             <h3>3. Método</h3>
             <p>Compuesto mediano de NDVI por periodo (5 escenas), máscara SCL de nubes y sombras, umbral de caída ≥ 0,15 y celdas de 400 m. Es detección de cambio por NDVI; no se ha entrenado un modelo de Machine Learning.</p>
-            <p>La confianza es un índice: 0,5 + 1,5 × caída media de NDVI, limitada entre 0,55 y 0,95. No es una probabilidad de un modelo entrenado. La caída media se calcula con toda la celda, no solo con los píxeles con pérdida.</p>
+            <p>El índice de cambio mide la fuerza de la caída media de NDVI: 0,5 + 1,5 × caída, limitada entre 0,55 y 0,95. No es una probabilidad de un modelo entrenado. La caída media se calcula con toda la celda, no solo con los píxeles con pérdida.</p>
             <h3>4. Resultados (Sentinel-2)</h3>
             <p id="reportSummary">—</p>
             <div id="reportZones" class="table" style="margin:8px 0 12px"></div>
@@ -580,21 +580,15 @@ tr.row-click:hover{background:#f2f6ec}
             </label>
             <label class="select"><span>Estado</span><select id="adminFilterStatus"><option value="">Todos</option></select></label>
             <label class="select"><span>Distrito</span><select id="adminFilterDistrict"><option value="">Todos</option></select></label>
-            <label class="select"><span>Responsable</span>
-              <select id="adminFilterAssignee"><option value="">Todos</option><option value="__none">Sin responsable</option><option value="__me">Asignados a mí</option></select>
-            </label>
-            <label class="select"><span>Plazo</span>
-              <select id="adminFilterDue"><option value="">Todos</option><option value="overdue">Vencidos</option><option value="today">Vencen hoy</option><option value="soon">Vencen en ≤3 días</option><option value="nodue">Sin plazo</option></select>
-            </label>
             <label class="select"><span>Buscar</span><input id="adminFilterSearch" type="search" placeholder="ID, lugar, usuario, sector…" /></label>
             <label class="select"><span>Orden</span>
               <select id="adminSort">
                 <option value="oldest">Más antigua primero</option>
                 <option value="newest">Más reciente primero</option>
-                <option value="due">Por plazo más cercano</option>
-                <option value="priority">Prioridad (alta/vencido primero)</option>
+                <option value="priority" selected>Prioridad (alta primero)</option>
               </select>
             </label>
+            <div style="display:flex;align-items:flex-end"><button class="btn btn--sm" type="button" id="adminClearFilters">Limpiar filtros</button></div>
           </div>
           <div id="adminQueue" class="admin-table-wrap"></div>
         </article>
@@ -610,11 +604,11 @@ tr.row-click:hover{background:#f2f6ec}
             </div>
           </article>
           <div>
-            <article class="card">
+            <article class="card" id="adminRedemptionCard" hidden>
               <div class="card__head"><h2>Canjes pendientes</h2><span class="muted" id="adminRedemptionCount">—</span></div>
               <div id="adminRedemptions" class="table"></div>
             </article>
-            <article class="card">
+            <article class="card" id="adminPassCard" hidden>
               <div class="card__head"><h2>Recuperación de contraseña</h2><span class="muted" id="adminPassCount">—</span></div>
               <div id="adminPasswordRequests" class="table"></div>
             </article>
@@ -624,14 +618,10 @@ tr.row-click:hover{background:#f2f6ec}
             </article>
           </div>
         </div>
-        <div class="grid2">
-          <article class="card">
+        <div>
+          <article class="card" id="districtSummaryCard">
             <div class="card__head"><h2>Resumen por distrito</h2></div>
             <div id="districtSummary" class="table"></div>
-          </article>
-          <article class="card">
-            <div class="card__head"><h2>Resumen admin</h2></div>
-            <div id="adminSummary"></div>
           </article>
         </div>
         <article class="card">
@@ -882,6 +872,8 @@ let alertSortKey = 'fecha';
 let adminData = null;
 let caseNotes = [];
 let adminSelected = null; // {kind:'report'|'alert', id}
+let adminPage = 0; let adminAuditPage = 0; let adminQueueTitleOnly = ''; let adminQueuePage = null;
+const ADMIN_PAGE_SIZE = 25; const ADMIN_AUDIT_SIZE = 25;
 let adminAuditQuery = '';
 let alertLimit = 15;
 let repMineOnly = false;
@@ -1090,7 +1082,7 @@ function tableHTML(list, detailed = false) {
     ? '<th scope="col">Lugar</th><th scope="col">Sector</th>'
     : '<th scope="col">Lugar</th>';
   return `<table>
-    <thead><tr><th scope="col">ID</th><th scope="col">Distrito</th>${placeHead}<th scope="col">Superficie (ha)</th><th scope="col">Confianza</th><th scope="col">Nivel</th><th scope="col">Estado</th><th scope="col">Fecha</th></tr></thead>
+    <thead><tr><th scope="col">ID</th><th scope="col">Distrito</th>${placeHead}<th scope="col">Superficie (ha)</th><th scope="col">Índice de cambio</th><th scope="col">Prioridad</th><th scope="col">Estado</th><th scope="col">Fecha</th></tr></thead>
     <tbody>${list.map(a => `
       <tr data-id="${a.id}" class="row-click" tabindex="0" aria-label="Alerta ${a.id}, ${esc(a.district)}, ${esc(a.place || '')}, ${fmt(a.areaHa, 1)} hectáreas">
         <td>${a.id}</td><td>${esc(a.district)}</td><td>${a.place && !sameName(a.place, a.district) ? esc(displayPlace(a.place, a.district)) : '—'}</td>${detailed ? `<td>${esc(a.sector || '—')}</td>` : ''}<td>${fmt(a.areaHa, 1)}</td>
@@ -1132,7 +1124,7 @@ function initMap() {
   const legend = L.control({ position: 'bottomright' });
   legend.onAdd = () => {
     const div = L.DomUtil.create('div', 'legend');
-    div.innerHTML = '<strong>Nivel de confianza</strong>' +
+    div.innerHTML = '<strong>Prioridad</strong>' +
       Object.keys(levelColor).map(k => `<div><i style="background:${levelColor[k]}"></i>${levelLabel[k]}</div>`).join('') +
       '<div><i style="background:transparent;border:1px dashed #1f2a1f"></i>Área analizada</div>';
     return div;
@@ -1163,7 +1155,7 @@ function selectAlert(id, pan) {
   const a = selectedAlert;
   const html = `
     <div class="detail__head">
-      <span class="pill" style="background:${levelColor[a.level]};color:${a.level === 'alta' ? '#fff' : '#1f2a1f'}">${levelLabel[a.level]} confianza</span>
+      <span class="pill" style="background:${levelColor[a.level]};color:${a.level === 'alta' ? '#fff' : '#1f2a1f'}">Prioridad ${levelLabel[a.level]}</span>
       <h3>${a.id}</h3>
     </div>
     <dl class="meta">
@@ -1171,7 +1163,7 @@ function selectAlert(id, pan) {
       <div><dt>Lugar</dt><dd>${a.place && !sameName(a.place, a.district) ? esc(displayPlace(a.place, a.district)) : '—'}</dd></div>
       ${a.sector ? `<div><dt>Sector</dt><dd>${esc(a.sector)}</dd></div>` : ''}
       <div><dt>Superficie estimada</dt><dd>${fmt(a.areaHa, 1)} ha</dd></div>
-      <div><dt>Confianza</dt><dd>${(a.confidence * 100).toFixed(0)}%</dd></div>
+      <div><dt>Índice de cambio</dt><dd>${(a.confidence * 100).toFixed(0)}%</dd></div>
       <div><dt>Fecha comparada</dt><dd>${a.date || '—'}</dd></div>
       ${a.source ? `<div><dt>Fuente</dt><dd>${esc(a.source)}</dd></div>` : ''}
       ${a.method ? `<div><dt>Método</dt><dd>${esc(a.method)}</dd></div>` : ''}
@@ -1390,7 +1382,7 @@ $('#alertClear')?.addEventListener('click', () => {
 
 $('#exportPdfBtn').addEventListener('click', () => { window.print(); });
 function exportAlertsCSV(list, filename = 'alertas_filtradas.csv') {
-  const rows = [['id', 'distrito', 'lugar', 'sector', 'area_ha', 'confianza', 'nivel', 'estado', 'fecha', 'ndvi_antes', 'ndvi_despues', 'caida_media_ndvi', 'fraccion_valida', 'fuente']];
+  const rows = [['id', 'distrito', 'lugar', 'sector', 'area_ha', 'indice_cambio', 'prioridad', 'estado', 'fecha', 'ndvi_antes', 'ndvi_despues', 'caida_media_ndvi', 'fraccion_valida', 'fuente']];
   (list || []).forEach(a => rows.push([
     a.id, a.district, a.place || '', a.sector || '', a.areaHa, a.confidence, a.level, alertStatusLabel[a.status] || 'Pendiente', a.date || '',
     a.ndviBefore ?? '', a.ndviAfter ?? '', a.meanDrop ?? ((a.ndviBefore != null && a.ndviAfter != null) ? +(a.ndviBefore - a.ndviAfter).toFixed(3) : ''), a.validFraction ?? '', a.source || ''
@@ -1671,8 +1663,8 @@ function renderAccount() {
   box.innerHTML = `
     <p><strong>${esc(account.name)}</strong></p>
     <p class="muted">${esc(account.email)}</p>
-    <p>Puntos: <strong>${account.points}</strong> · Nivel: <strong>${level}</strong></p>
-    <div style="margin:8px 0"><div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" aria-label="Progreso al siguiente nivel" style="height:8px;background:#e5e5e5;border-radius:4px;overflow:hidden"><div style="height:8px;width:${progress}%;background:#2d5a3d"></div></div><p class="muted" style="margin:4px 0 0">${next ? (next.min - account.points) + ' pts para ' + next.name : 'Nivel máximo alcanzado'}</p></div>
+    <p>Puntos: <strong>${account.points}</strong> · Nivel de puntos: <strong>${level}</strong></p>
+    <div style="margin:8px 0"><div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}" aria-label="Progreso al siguiente nivel de puntos" style="height:8px;background:#e5e5e5;border-radius:4px;overflow:hidden"><div style="height:8px;width:${progress}%;background:#2d5a3d"></div></div><p class="muted" style="margin:4px 0 0">${next ? (next.min - account.points) + ' pts para ' + next.name : 'Nivel máximo alcanzado'}</p></div>
     <p class="muted">Reportes verificados: ${account.reports.length} · Área total perdida reportada: ${totalArea.toFixed(1)} ha</p>
     <p class="muted">Tu último reporte ayudó a confirmar ${verifiedCount} alerta(s).</p>
     <button class="btn" id="notifBtn" type="button">Activar notificaciones del navegador</button>
@@ -1950,17 +1942,8 @@ async function adminAddNote(kind, id, text) {
 }
 
 function adminToday() { return new Date().toISOString().slice(0, 10); }
-function adminIsOverdue(item) { return item.dueDate && item.dueDate < adminToday() && !['resuelta', 'verificado', 'rechazado'].includes(item.status); }
-function adminDueLabel(item) {
-  if (!item.dueDate) return '<span class="muted">sin plazo</span>';
-  const today = adminToday();
-  const days = Math.round((new Date(item.dueDate + 'T00:00:00') - new Date(today + 'T00:00:00')) / 86400000);
-  const base = esc(item.dueDate);
-  if (adminIsOverdue(item)) return `<span style="color:#b4232f;font-weight:700">${base} · vencido hace ${-days} d</span>`;
-  if (days === 0) return `<span style="color:#b4232f;font-weight:700">${base} · vence hoy</span>`;
-  if (days <= 3) return `<span style="color:#9a6a00;font-weight:700">${base} · en ${days} d</span>`;
-  return base;
-}
+function adminIsOverdue(item) { return false; }
+function adminDueLabel(item) { return '<span class="muted">sin plazo</span>'; }
 
 function adminQueueItems() {
   const items = [];
@@ -1980,17 +1963,24 @@ function adminQueueItems() {
   return items;
 }
 
+function adminSyncStatusFilter(){
+  const sel=$('#adminFilterStatus'); if(!sel) return;
+  const type=($('#adminFilterType')||{}).value||'';
+  const allowed = type==='report'? ADMIN_REPORT_STATUSES : type==='alert'? ADMIN_ALERT_STATUSES : [...new Set([...ADMIN_REPORT_STATUSES,...ADMIN_ALERT_STATUSES])];
+  const cur=sel.value;
+  sel.innerHTML='<option value="">Todos</option>'+allowed.map(s=>`<option value="${s}" ${s===cur?'selected':''}>${adminStatusLabel[s]||s}</option>`).join('');
+  if(cur && !allowed.includes(cur)) sel.value='';
+}
 function adminFilteredItems() {
   const type = $('#adminFilterType').value;
   const status = $('#adminFilterStatus').value;
   const district = $('#adminFilterDistrict').value;
-  const assignee = $('#adminFilterAssignee').value;
-  const due = $('#adminFilterDue').value;
+  const assignee = '';
+  const due = '';
   const q = normText($('#adminFilterSearch').value);
   const me = (session && session.username) || '';
-  const today = adminToday();
-  const soonLimit = new Date(today + 'T00:00:00'); soonLimit.setDate(soonLimit.getDate() + 3);
-  const soonStr = soonLimit.toISOString().slice(0, 10);
+  const today = '';
+  const soonStr = '';
   let list = adminQueueItems().filter(it => {
     if (type && it.kind !== type) return false;
     if (status && it.status !== status) return false;
@@ -2019,8 +2009,8 @@ function adminFilteredItems() {
       return a.dueDate.localeCompare(b.dueDate);
     }
     if (sort === 'priority') {
-      const pa = (adminIsOverdue(a) ? 0 : 1) * 10 + (levelRank[a.level] ?? 3);
-      const pb = (adminIsOverdue(b) ? 0 : 1) * 10 + (levelRank[b.level] ?? 3);
+      const pa = (levelRank[a.level] ?? 3);
+      const pb = (levelRank[b.level] ?? 3);
       if (pa !== pb) return pa - pb;
     }
     return String(a.date).localeCompare(String(b.date)); // oldest primero por defecto
@@ -2047,24 +2037,24 @@ function renderAdminAlerts() { /* la cola única reemplaza a la tabla separada d
 function renderAdminBand() {
   const items = adminQueueItems();
   const open = items.filter(i => !['resuelta', 'verificado', 'rechazado'].includes(i.status)).length;
-  const overdue = items.filter(adminIsOverdue).length;
+  const overdue = 0;
   const unassigned = items.filter(i => !i.assignee && !['resuelta', 'verificado', 'rechazado'].includes(i.status)).length;
   const reds = (adminData && adminData.redemptions) || [];
   const pendReds = reds.filter(r => r.status === 'pendiente').length;
   const reqs = (adminData && adminData.passwordRequests) || [];
   const pendReqs = reqs.filter(r => r.status === 'pendiente').length;
   $('#adminBand').innerHTML = [
-    ['Casos abiertos', open], ['Vencidos', overdue], ['Sin responsable', unassigned],
-    ['Canjes pendientes', pendReds], ['Recuperaciones pendientes', pendReqs]
+    ['Casos abiertos', open], ['Sin responsable', unassigned],
+    ...(pendReds ? [['Canjes pendientes', pendReds]] : []),
+    ...(pendReqs ? [['Recuperaciones pendientes', pendReqs]] : [])
   ].map(([l, v]) => `<article class="kpi"><span class="kpi__label">${l}</span><strong class="kpi__value">${v}</strong></article>`).join('');
   const alerts = [];
-  if (overdue) alerts.push(`<div class="admin-alert"><strong>${overdue}</strong> caso(s) con plazo vencido. <button class="btn btn--sm" type="button" data-admin-jumpdue>Ver vencidos</button></div>`);
   if (pendReds) alerts.push(`<div class="admin-alert"><strong>${pendReds}</strong> canje(s) pendiente(s) de entrega.</div>`);
   if (pendReqs) alerts.push(`<div class="admin-alert"><strong>${pendReqs}</strong> solicitud(es) de restablecimiento de contraseña sin atender.</div>`);
   $('#adminAlertsBox').innerHTML = alerts.join('');
-  const jump = $('#adminAlertsBox [data-admin-jumpdue]');
-  if (jump) jump.addEventListener('click', () => { $('#adminFilterDue').value = 'overdue'; renderAdminQueue(); });
 }
+
+function jumpOverdue(){ return; }
 
 function renderAdminQueue() {
   const box = $('#adminQueue');
@@ -2072,36 +2062,30 @@ function renderAdminQueue() {
   const dSel = $('#adminFilterDistrict');
   const curD = dSel.value;
   dSel.innerHTML = '<option value="">Todos</option>' + districts.map(d => `<option value="${esc(d)}" ${d === curD ? 'selected' : ''}>${esc(d)}</option>`).join('');
-  const assignees = [...new Set(adminQueueItems().map(i => i.assignee).filter(Boolean))];
-  const aSel = $('#adminFilterAssignee');
-  const curA = aSel.value;
-  const keep = ['', '__none', '__me'];
-  aSel.innerHTML = '<option value="">Todos</option><option value="__none">Sin responsable</option><option value="__me">Asignados a mí</option>' +
-    assignees.map(a => `<option value="${esc(a)}" ${a === curA ? 'selected' : ''}>${esc(a)}</option>`).join('');
-  if (keep.includes(curA) || assignees.includes(curA)) aSel.value = curA;
-
-  const list = adminFilteredItems();
+  adminSyncStatusFilter();
+  const list = (adminQueuePage !== null) ? adminQueuePage : adminFilteredItems();
   const total = adminQueueItems().length;
+  const pages = Math.max(1, Math.ceil(list.length / ADMIN_PAGE_SIZE));
+  if (adminPage >= pages) adminPage = pages - 1; if (adminPage < 0) adminPage = 0;
+  const pageList = list.slice(adminPage * ADMIN_PAGE_SIZE, (adminPage + 1) * ADMIN_PAGE_SIZE);
   $('#adminQueueCount').textContent = `${list.length} de ${total} casos`;
   if (!list.length) { box.innerHTML = '<p class="muted" style="padding:14px">Ningún caso coincide con los filtros.</p>'; return; }
   box.innerHTML = `<table><thead><tr>
     <th scope="col">Tipo</th><th scope="col">ID</th><th scope="col">Distrito / lugar</th><th scope="col">Fecha</th>
-    <th scope="col">Estado</th><th scope="col">Responsable</th><th scope="col">Plazo</th><th scope="col">Acción</th>
-  </tr></thead><tbody>${list.map(it => {
-    const overdue = adminIsOverdue(it);
+    <th scope="col">Estado</th><th scope="col">Acción</th>
+  </tr></thead><tbody>${pageList.map(it => {
+    const overdue = false;
     const typeLabel = it.kind === 'report' ? 'Reporte' : 'Alerta';
     const sub = it.kind === 'report' ? esc(it.owner) : esc(it.raw.sector || it.place || '');
-    return `<tr class="row-click" data-admin-open="${it.kind}:${it.id}" style="${overdue ? 'background:#fdf1f0' : ''}">
+    return `<tr class="row-click" data-admin-open="${it.kind}:${it.id}">
       <td>${typeLabel}${it.level ? `<br><span class="pill" style="background:${levelColor[it.level]};color:${it.level === 'alta' ? '#fff' : '#1f2a1f'}">${levelLabel[it.level] || it.level}</span>` : ''}</td>
-      <td><strong>${it.id}</strong><br><small class="muted">${sub}</small></td>
-      <td>${esc(it.district)}<br><small class="muted">${esc(it.place)}</small></td>
+      <td><strong>${it.id}</strong>${sub && normText(sub) !== normText(it.place) ? `<br><small class="muted">${sub}</small>` : ''}</td>
+      <td>${esc(it.district)}${normText(it.district) !== normText(it.place) ? `<br><small class="muted">${esc(it.place)}</small>` : ''}</td>
       <td>${esc(String(it.date || '—').slice(0, 10))}</td>
       <td><span class="status-pill">${adminStatusLabel[it.status] || it.status}</span></td>
-      <td>${it.assignee ? esc(it.assignee) : '<span class="muted">sin asignar</span>'}</td>
-      <td>${adminDueLabel(it)}</td>
-      <td><button class="btn btn--sm" type="button" data-admin-open-btn="${it.kind}:${it.id}">Abrir ficha</button></td>
+      <td style="white-space:nowrap">${it.assignee ? `<span class="muted">${esc(it.assignee)}</span>` : '<span class="muted">sin asignar</span>'} · <button class="btn btn--sm" type="button" data-admin-open-btn="${it.kind}:${it.id}">Abrir ficha</button></td>
     </tr>`;
-  }).join('')}</tbody></table>`;
+  }).join('')}</tbody></table>` + `<div class="admin-pager" style="display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:wrap;border-top:1px solid var(--line)"><button class="btn btn--sm" type="button" data-admin-prev ${adminPage===0?'disabled':''}>Anterior</button><span class="muted">Página ${adminPage+1} de ${pages} · ${pageList.length} casos</span><button class="btn btn--sm" type="button" data-admin-next ${adminPage>=pages-1?'disabled':''}>Siguiente</button></div>`;
   box.querySelectorAll('[data-admin-open]').forEach(tr => tr.addEventListener('click', (ev) => {
     const [kind, id] = tr.dataset.adminOpen.split(':');
     openAdminCase(kind, id, ev && ev.target && ev.target.closest && ev.target.closest('[data-admin-open-btn]') ? true : false);
@@ -2111,6 +2095,8 @@ function renderAdminQueue() {
     const [kind, id] = b.dataset.adminOpenBtn.split(':');
     openAdminCase(kind, id, true);
   }));
+  const prevB = box.querySelector('[data-admin-prev]'); if (prevB) prevB.addEventListener('click', () => { adminPage--; renderAdminQueue(); box.scrollIntoView({behavior:'smooth',block:'start'}); });
+  const nextB = box.querySelector('[data-admin-next]'); if (nextB) nextB.addEventListener('click', () => { adminPage++; renderAdminQueue(); box.scrollIntoView({behavior:'smooth',block:'start'}); });
 }
 
 function adminCaseNotes(kind, id) {
@@ -2151,6 +2137,15 @@ function openAdminCase(kind, id, focusCard) {
     : [];
 
   let evidence = '';
+  const technicalAlert = isReport ? '' : `<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Datos técnicos (Sentinel-2)</summary><dl class="meta" style="margin-top:8px">${[
+    ['Distrito', r.district], ['Lugar', r.place||'—'], r.sector ? ['Sector', r.sector] : null,
+    ['Superficie estimada', fmt(r.areaHa,1)+' ha'], ['Índice de cambio', (r.confidence*100).toFixed(0)+'%'],
+    ['Prioridad', levelLabel[r.level]||r.level], ['Fecha comparada', r.date||'—'],
+    r.source?['Fuente',r.source]:null, r.method?['Método',r.method]:null, r.period?['Periodo',r.period]:null,
+    r.ndviBefore!=null?['NDVI antes',fmt(r.ndviBefore,2)]:null, r.ndviAfter!=null?['NDVI después',fmt(r.ndviAfter,2)]:null,
+    r.meanDrop!=null?['Caída media',fmt(r.meanDrop,3)]:null, r.validFraction!=null?['Píxeles válidos',Math.round(r.validFraction*100)+'%']:null,
+    r.scenes?['Escenas',r.scenes]:null, r.report_id?['Reporte vinculado',r.report_id]:null
+  ].filter(Boolean).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl></details>`;
   if (isReport) {
     const e = r.evidence || {};
     evidence = `<dl class="meta">
@@ -2169,24 +2164,7 @@ function openAdminCase(kind, id, focusCard) {
     ${e.photo ? `<img class="admin-case-photo" src="${e.photo}" alt="Foto del reporte ${esc(r.id)}" />` : '<p class="muted">Sin foto adjunta.</p>'}
     <p class="muted">${esc(r.desc || '')}</p>`;
   } else {
-    evidence = `<dl class="meta">
-      <div><dt>Distrito</dt><dd>${esc(r.district)}</dd></div>
-      <div><dt>Lugar</dt><dd>${esc(r.place || '—')}</dd></div>
-      ${r.sector ? `<div><dt>Sector</dt><dd>${esc(r.sector)}</dd></div>` : ''}
-      <div><dt>Superficie estimada</dt><dd>${fmt(r.areaHa, 1)} ha</dd></div>
-      <div><dt>Confianza</dt><dd>${(r.confidence * 100).toFixed(0)}%</dd></div>
-      <div><dt>Nivel</dt><dd>${levelLabel[r.level] || r.level}</dd></div>
-      <div><dt>Fecha comparada</dt><dd>${esc(r.date || '—')}</dd></div>
-      ${r.source ? `<div><dt>Fuente</dt><dd>${esc(r.source)}</dd></div>` : ''}
-      ${r.method ? `<div><dt>Método</dt><dd>${esc(r.method)}</dd></div>` : ''}
-      ${r.period ? `<div><dt>Periodo</dt><dd>${esc(r.period)}</dd></div>` : ''}
-      ${r.ndviBefore != null ? `<div><dt>NDVI antes</dt><dd>${fmt(r.ndviBefore, 2)}</dd></div>` : ''}
-      ${r.ndviAfter != null ? `<div><dt>NDVI después</dt><dd>${fmt(r.ndviAfter, 2)}</dd></div>` : ''}
-      ${r.meanDrop != null ? `<div><dt>Caída media</dt><dd>${fmt(r.meanDrop, 3)}</dd></div>` : ''}
-      ${r.validFraction != null ? `<div><dt>Píxeles válidos</dt><dd>${Math.round(r.validFraction * 100)}%</dd></div>` : ''}
-      ${r.scenes ? `<div><dt>Escenas</dt><dd>${esc(r.scenes)}</dd></div>` : ''}
-      ${r.report_id ? `<div><dt>Reporte vinculado</dt><dd>${esc(r.report_id)}</dd></div>` : ''}
-    </dl>`;
+    evidence = `<p style="margin:8px 0"><strong>${esc(r.district)}</strong>${normText(r.district)!==normText(r.place||'')?` · ${esc(r.place||'')}`:''} · ${fmt(r.areaHa,1)} ha · índice de cambio ${(r.confidence*100).toFixed(0)}% (prioridad ${esc(levelLabel[r.level]||r.level||'')}) · ${esc(r.date||'')}</p>`;
   }
 
   const dupSection = isReport ? `
@@ -2205,7 +2183,6 @@ function openAdminCase(kind, id, focusCard) {
       <span class="pill" style="background:${isReport ? '#2d5a3d' : '#c2436b'};color:#fff">${isReport ? 'Reporte' : 'Alerta'}</span>
       <h3>${esc(id)}</h3>
       <span class="status-pill">${adminStatusLabel[item.status] || item.status}</span>
-      ${adminIsOverdue(item) ? '<span class="status-pill" style="background:#fdecec;color:#b4232f;border-color:#f5c6c0">Plazo vencido</span>' : ''}
     </div>
     ${evidence}
     ${isReport ? `<div class="admin-actions" style="margin-top:12px">
@@ -2214,8 +2191,8 @@ function openAdminCase(kind, id, focusCard) {
       <span class="muted" style="font-size:12px">Aceptar = estado verificado. Crea una alerta y aparece en el mapa principal.</span>
     </div>` : ''}
     <div class="admin-actions" style="margin-top:12px">
+      <button class="btn btn--sm btn--primary" type="button" id="adminBackToQueue">Volver a la lista</button>
       <button class="btn btn--sm" type="button" data-admin-map="${esc(id)}">Ver en mapa principal</button>
-      ${isReport ? '' : `<button class="btn btn--sm" type="button" data-admin-alertview="${esc(id)}">Abrir en Alertas</button>`}
     </div>
     <h3 style="margin:16px 0 6px;font-size:15px">Gestión</h3>
     <label class="select" style="max-width:320px"><span>Estado</span>
@@ -2224,9 +2201,6 @@ function openAdminCase(kind, id, focusCard) {
     <label class="select" style="max-width:320px;margin-top:8px"><span>Responsable</span>
       <select id="adminCaseAssignee">${adminAssigneeOptions(item.assignee)}</select>
     </label>
-    <label class="select" style="max-width:320px;margin-top:8px"><span>Plazo</span>
-      <input id="adminCaseDue" type="date" value="${esc(item.dueDate || '')}" />
-    </label>
     <div class="admin-actions">
       <button class="btn" type="button" id="adminCaseSave">Guardar cambios</button>
       ${isReport ? `<button class="btn btn--sm" type="button" id="adminCaseVerify">Verificar</button>
@@ -2234,6 +2208,7 @@ function openAdminCase(kind, id, focusCard) {
       <button class="btn btn--sm" type="button" id="adminCasePending">Volver a pendiente</button>` : ''}
     </div>
     ${dupSection}
+    ${isReport ? '' : technicalAlert}
     <h3 style="margin:16px 0 6px;font-size:15px">Añadir nota</h3>
     <textarea id="adminCaseNoteText" rows="3" style="width:100%" placeholder="Nota interna (visible solo para administración)…"></textarea>
     <div class="admin-actions"><button class="btn btn--sm" type="button" id="adminCaseAddNote">Añadir nota</button></div>
@@ -2247,7 +2222,7 @@ function openAdminCase(kind, id, focusCard) {
   $('#adminCaseSave').addEventListener('click', async () => {
     await adminPatch(kind, id, {
       assignee: $('#adminCaseAssignee').value,
-      dueDate: $('#adminCaseDue').value || ''
+      dueDate: ''
     });
   });
   const verifyBtn = $('#adminCaseVerify');
@@ -2277,8 +2252,8 @@ function openAdminCase(kind, id, focusCard) {
     const card = $('#adminCaseCard');
     if (card) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
-  const alertBtn = detail.querySelector('[data-admin-alertview]');
-  if (alertBtn) alertBtn.addEventListener('click', () => { selectAlert(id, false); setView('alerts'); });
+  const backBtn = detail.querySelector('#adminBackToQueue');
+  if (backBtn) backBtn.addEventListener('click', () => { const q=$('#adminQueue'); if(q) q.scrollIntoView({behavior:'smooth',block:'start'}); });
 }
 
 function renderAdminRedemptions() {
@@ -2286,6 +2261,7 @@ function renderAdminRedemptions() {
   const reds = (adminData && adminData.redemptions) || [];
   const pend = reds.filter(r => r.status === 'pendiente');
   $('#adminRedemptionCount').textContent = pend.length ? `${pend.length} pendientes · ${reds.length} total` : `${reds.length} total`;
+  const redCard = document.getElementById('adminRedemptionCard'); if (redCard) redCard.hidden = !reds.length;
   if (!reds.length) { box.innerHTML = '<p class="muted">Sin canjes registrados.</p>'; return; }
   box.innerHTML = `<table><thead><tr><th scope="col">#</th><th scope="col">Usuario</th><th scope="col">Premio</th><th scope="col">Costo</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead><tbody>${reds.map(r => `<tr>
     <td>${r.id}</td><td>${esc(r.username)}<br><small class="muted">${esc(String(r.createdAt || '').slice(0, 10))}</small></td>
@@ -2308,6 +2284,7 @@ function renderAdminPasswordRequests() {
   const reqs = (adminData && adminData.passwordRequests) || [];
   const pend = reqs.filter(r => r.status === 'pendiente');
   $('#adminPassCount').textContent = pend.length ? `${pend.length} pendientes` : `${reqs.length} total`;
+  const passCard = document.getElementById('adminPassCard'); if (passCard) passCard.hidden = !reqs.length;
   if (!reqs.length) { box.innerHTML = '<p class="muted">Sin solicitudes de recuperación.</p>'; return; }
   box.innerHTML = `<table><thead><tr><th scope="col">#</th><th scope="col">Usuario / correo</th><th scope="col">Solicitada</th><th scope="col">Estado</th><th scope="col">Contraseña temporal</th></tr></thead><tbody>${reqs.map(r => `<tr>
     <td>${r.id}</td><td>${esc(r.email)}</td><td>${esc(String(r.requestedAt || '').slice(0, 10))}</td>
@@ -2375,12 +2352,15 @@ async function downloadAdminBackup() {
   } catch (e) { alert(e.message); }
 }
 
+function clearAdminFilters(){
+  adminQueuePage=null; adminQueueTitleOnly=''; adminPage=0; adminAuditPage=0;
+  ['adminFilterType','adminFilterStatus','adminFilterDistrict'].forEach(id=>{const e=document.getElementById(id); if(e) e.value='';});
+  const q=document.getElementById('adminFilterSearch'); if(q) q.value='';
+  const s=document.getElementById('adminSort'); if(s) s.value='priority';
+  adminSyncStatusFilter(); renderAdminQueue();
+}
 function renderAdmin() {
-  const statusSel = $('#adminFilterStatus');
-  const curS = statusSel.value;
-  const allStatuses = [...new Set([...ADMIN_REPORT_STATUSES, ...ADMIN_ALERT_STATUSES])];
-  statusSel.innerHTML = '<option value="">Todos</option>' + allStatuses.map(s =>
-    `<option value="${s}" ${s === curS ? 'selected' : ''}>${adminStatusLabel[s]}</option>`).join('');
+  adminSyncStatusFilter();
   renderAdminBand();
   renderAdminQueue();
   if (adminSelected) openAdminCase(adminSelected.kind, adminSelected.id);
@@ -2388,25 +2368,10 @@ function renderAdmin() {
   renderAdminPasswordRequests();
   renderAdminUsers();
   renderAudit();
-  renderAdminSummary();
   renderDistrictSummary();
 }
 
-function renderAdminSummary() {
-  const box = $('#adminSummary');
-  if (!box) return;
-  const users = [...new Set(citizenReports.map(r => r.owner || 'anonimo'))];
-  const items = adminQueueItems();
-  const byStatus = {};
-  items.forEach(i => { byStatus[i.status] = (byStatus[i.status] || 0) + 1; });
-  box.innerHTML = `
-    <p>Reportes totales: <strong>${citizenReports.length}</strong></p>
-    <p>Alertas totales: <strong>${data.alerts.length}</strong></p>
-    <p>Usuarios con reportes: <strong>${users.length}</strong></p>
-    <p>Verificados: <strong>${citizenReports.filter(r => r.status === 'verificado').length}</strong></p>
-    <p>Rechazados: <strong>${citizenReports.filter(r => r.status === 'rechazado').length}</strong></p>
-    <p class="muted" style="margin-top:8px">Por estado (cola): ${Object.entries(byStatus).map(([s, n]) => `${adminStatusLabel[s] || s}: ${n}`).join(' · ') || '—'}</p>`;
-}
+function renderAdminSummary() { return; }
 
 function renderDistrictSummary() {
   const districts = [...new Set(citizenReports.map(r => r.district))];
@@ -2415,16 +2380,18 @@ function renderDistrictSummary() {
     const reps = citizenReports.filter(r => r.district === d);
     const area = reps.filter(r => r.status === 'verificado').reduce((s, r) => s + (r.areaHa || 0), 0);
     const verified = reps.filter(r => r.status === 'verificado').length;
-    return `<tr><td>${esc(d)}</td><td>${reps.length}</td><td>${verified}</td><td>${area.toFixed(1)} ha</td></tr>`;
+    return `<tr><td>${esc(d)}</td><td>${reps.length}</td><td>${verified}</td><td>${area > 0 ? area.toFixed(1) + ' ha' : '—'}</td></tr>`;
   }).join('');
   $('#districtSummary').innerHTML = `<table><thead><tr><th scope="col">Distrito</th><th scope="col">Reportes</th><th scope="col">Verificados</th><th scope="col">Área perdida</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
 
-['adminFilterType', 'adminFilterStatus', 'adminFilterDistrict', 'adminFilterAssignee', 'adminFilterDue', 'adminSort'].forEach(id => {
+['adminFilterType', 'adminFilterStatus', 'adminFilterDistrict', 'adminSort'].forEach(id => {
   const el = document.getElementById(id);
-  if (el) el.addEventListener('change', renderAdminQueue);
+  if (el) el.addEventListener('change', () => { adminQueuePage=null; adminQueueTitleOnly=''; adminPage=0; if(id==='adminFilterType') adminSyncStatusFilter(); renderAdminQueue(); });
 });
+const clearBtnEl = document.getElementById('adminClearFilters');
+if (clearBtnEl) clearBtnEl.addEventListener('click', clearAdminFilters);
 const adminSearchEl = document.getElementById('adminFilterSearch');
 if (adminSearchEl) adminSearchEl.addEventListener('input', renderAdminQueue);
 const adminExportEl = document.getElementById('adminExportFiltered');
@@ -2458,15 +2425,21 @@ function renderAudit() {
   const q = normText(adminAuditQuery || '');
   const list = q ? auditLog.filter(a => normText([a.date, a.user, a.action, a.detail].join(' ')).includes(q)) : auditLog;
   if (!list.length) { box.innerHTML = '<p class="muted">Sin registros' + (q ? ' para esa búsqueda.' : '.') + '</p>'; return; }
-  box.innerHTML = `<table><thead><tr><th scope="col">Fecha</th><th scope="col">Usuario</th><th scope="col">Acción</th><th scope="col">Detalle</th></tr></thead><tbody>${list.map(a => `
-    <tr><td>${esc(a.date)}</td><td>${esc(a.user)}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join('')}</tbody></table>`;
+  const sorted = [...list].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  const pages = Math.max(1, Math.ceil(sorted.length / ADMIN_AUDIT_SIZE));
+  if (adminAuditPage >= pages) adminAuditPage = pages - 1; if (adminAuditPage < 0) adminAuditPage = 0;
+  const pageList = sorted.slice(adminAuditPage * ADMIN_AUDIT_SIZE, (adminAuditPage + 1) * ADMIN_AUDIT_SIZE);
+  box.innerHTML = `<table><thead><tr><th scope="col">Fecha</th><th scope="col">Usuario</th><th scope="col">Acción</th><th scope="col">Detalle</th></tr></thead><tbody>${pageList.map(a => `
+    <tr><td>${esc(a.date)}</td><td>${esc(a.user)}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join('')}</tbody></table>` + `<div class="admin-pager" style="display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:wrap;border-top:1px solid var(--line)"><button class="btn btn--sm" type="button" data-audit-prev ${adminAuditPage===0?'disabled':''}>Anterior</button><span class="muted">Página ${adminAuditPage+1} de ${pages} · ${pageList.length} de ${sorted.length} registros</span><button class="btn btn--sm" type="button" data-audit-next ${adminAuditPage>=pages-1?'disabled':''}>Siguiente</button></div>`;
+  const ap = box.querySelector('[data-audit-prev]'); if (ap) ap.addEventListener('click', () => { adminAuditPage--; renderAudit(); box.scrollIntoView({behavior:'smooth',block:'start'}); });
+  const an = box.querySelector('[data-audit-next]'); if (an) an.addEventListener('click', () => { adminAuditPage++; renderAudit(); box.scrollIntoView({behavior:'smooth',block:'start'}); });
 }
 
 function showEvidence(id) {
   const r = citizenReports.find(x => x.id === id);
   if (!r) return;
   const e = r.evidence || {};
-  const msg = `Evidencia ${r.id}\nNDVI antes: ${e.ndviBefore}\nNDVI después: ${e.ndviAfter}\nConfianza de verificación: ${e.aiScore}\nFecha: ${e.date}\nFoto: ${e.photo ? 'sí' : 'no'}`;
+  const msg = `Evidencia ${r.id}\nNDVI antes: ${e.ndviBefore}\nNDVI después: ${e.ndviAfter}\nÍndice de verificación: ${e.aiScore}\nFecha: ${e.date}\nFoto: ${e.photo ? 'sí' : 'no'}`;
   alert(msg);
 }
 
