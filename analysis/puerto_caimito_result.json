@@ -1,0 +1,729 @@
+{
+  "place": "Puerto Caimito",
+  "slug": "puerto_caimito",
+  "district": "La Chorrera",
+  "bbox": [
+    -79.7416,
+    8.8581,
+    -79.7146,
+    8.8851
+  ],
+  "area_ha": 894.0,
+  "loss_ha": 10.41,
+  "period_before": "2023-01-01 a 2023-04-30",
+  "period_after": "2025-01-01 a 2025-04-30",
+  "period": "2023-01-01 a 2023-04-30 → 2025-01-01 a 2025-04-30",
+  "scenes_before": 5,
+  "scenes_after": 5,
+  "scenes": "5 antes / 5 después",
+  "ndvi_before": 0.595,
+  "ndvi_after": 0.627,
+  "mean_drop": -0.028,
+  "date": "2025-04-18",
+  "source": "Sentinel-2 L2A (Earth Search / AWS Open Data)",
+  "method": "Mediana NDVI estacional, máscara SCL y umbral de cambio",
+  "alerts": [
+    {
+      "area_ha": 5.1,
+      "ndvi_before": 0.68,
+      "ndvi_after": 0.52,
+      "mean_drop": 0.159,
+      "confidence": 0.74,
+      "level": "alta",
+      "lat": 8.876143,
+      "lng": -79.739812,
+      "coords": [
+        [
+          8.87795771806005,
+          -79.7416243565347
+        ],
+        [
+          8.877945437811318,
+          -79.73798724402232
+        ],
+        [
+          8.874328260735789,
+          -79.73799960713148
+        ],
+        [
+          8.87434053590335,
+          -79.74163668403642
+        ]
+      ],
+      "valid_fraction": 0.924,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 4.16,
+      "ndvi_before": 0.75,
+      "ndvi_after": 0.62,
+      "mean_drop": 0.129,
+      "confidence": 0.69,
+      "level": "media",
+      "lat": 8.876131,
+      "lng": -79.736175,
+      "coords": [
+        [
+          8.877945437811318,
+          -79.73798724402232
+        ],
+        [
+          8.877933122142485,
+          -79.73435013675005
+        ],
+        [
+          8.87431595016278,
+          -79.73436253546642
+        ],
+        [
+          8.874328260735789,
+          -79.73799960713148
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Puerto Caimito"
+    },
+    {
+      "area_ha": 1.15,
+      "ndvi_before": 0.62,
+      "ndvi_after": 0.59,
+      "mean_drop": 0.03,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.872526,
+      "lng": -79.739824,
+      "coords": [
+        [
+          8.87434053590335,
+          -79.74163668403642
+        ],
+        [
+          8.874328260735789,
+          -79.73799960713148
+        ],
+        [
+          8.870711082944043,
+          -79.73801196500078
+        ],
+        [
+          8.870723353030534,
+          -79.74164900631335
+        ]
+      ],
+      "valid_fraction": 0.928,
+      "sector": "Puerto Caimito"
+    }
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "area_ha": 0.05,
+      "ndvi_before": 0.744,
+      "ndvi_after": 0.758,
+      "mean_drop": -0.013,
+      "valid_fraction": 0.939,
+      "loss_pixels": 5
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "area_ha": 0.0,
+      "ndvi_before": 0.692,
+      "ndvi_after": 0.78,
+      "mean_drop": -0.088,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "area_ha": 0.0,
+      "ndvi_before": 0.749,
+      "ndvi_after": 0.774,
+      "mean_drop": -0.026,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "area_ha": 0.0,
+      "ndvi_before": 0.827,
+      "ndvi_after": 0.832,
+      "mean_drop": -0.005,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "area_ha": 0.0,
+      "ndvi_before": 0.659,
+      "ndvi_after": 0.729,
+      "mean_drop": -0.07,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "area_ha": 0.0,
+      "ndvi_before": 0.702,
+      "ndvi_after": 0.794,
+      "mean_drop": -0.092,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.699,
+      "ndvi_after": 0.75,
+      "mean_drop": -0.05,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "area_ha": 0.13,
+      "ndvi_before": 0.839,
+      "ndvi_after": 0.83,
+      "mean_drop": 0.009,
+      "valid_fraction": 1.0,
+      "loss_pixels": 13
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "area_ha": 0.12,
+      "ndvi_before": 0.607,
+      "ndvi_after": 0.629,
+      "mean_drop": -0.022,
+      "valid_fraction": 0.878,
+      "loss_pixels": 12
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "area_ha": 0.06,
+      "ndvi_before": 0.613,
+      "ndvi_after": 0.771,
+      "mean_drop": -0.158,
+      "valid_fraction": 0.999,
+      "loss_pixels": 6
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "area_ha": 0.01,
+      "ndvi_before": 0.69,
+      "ndvi_after": 0.739,
+      "mean_drop": -0.049,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "area_ha": 0.23,
+      "ndvi_before": 0.712,
+      "ndvi_after": 0.747,
+      "mean_drop": -0.036,
+      "valid_fraction": 1.0,
+      "loss_pixels": 23
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "area_ha": 0.26,
+      "ndvi_before": 0.672,
+      "ndvi_after": 0.712,
+      "mean_drop": -0.04,
+      "valid_fraction": 1.0,
+      "loss_pixels": 26
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "area_ha": 0.0,
+      "ndvi_before": 0.784,
+      "ndvi_after": 0.802,
+      "mean_drop": -0.018,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "area_ha": 0.12,
+      "ndvi_before": 0.545,
+      "ndvi_after": 0.575,
+      "mean_drop": -0.03,
+      "valid_fraction": 0.982,
+      "loss_pixels": 12
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "area_ha": 0.13,
+      "ndvi_before": 0.66,
+      "ndvi_after": 0.661,
+      "mean_drop": -0.001,
+      "valid_fraction": 0.918,
+      "loss_pixels": 13
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "area_ha": 5.1,
+      "ndvi_before": 0.677,
+      "ndvi_after": 0.518,
+      "mean_drop": 0.159,
+      "valid_fraction": 0.924,
+      "loss_pixels": 510
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "area_ha": 4.16,
+      "ndvi_before": 0.749,
+      "ndvi_after": 0.62,
+      "mean_drop": 0.129,
+      "valid_fraction": 1.0,
+      "loss_pixels": 416
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "area_ha": 0.01,
+      "ndvi_before": 0.668,
+      "ndvi_after": 0.728,
+      "mean_drop": -0.059,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "area_ha": 0.01,
+      "ndvi_before": 0.567,
+      "ndvi_after": 0.61,
+      "mean_drop": -0.043,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "area_ha": 0.29,
+      "ndvi_before": 0.553,
+      "ndvi_after": 0.599,
+      "mean_drop": -0.046,
+      "valid_fraction": 0.987,
+      "loss_pixels": 29
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "area_ha": 0.41,
+      "ndvi_before": 0.651,
+      "ndvi_after": 0.671,
+      "mean_drop": -0.019,
+      "valid_fraction": 0.994,
+      "loss_pixels": 41
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "area_ha": 0.46,
+      "ndvi_before": 0.609,
+      "ndvi_after": 0.633,
+      "mean_drop": -0.024,
+      "valid_fraction": 0.89,
+      "loss_pixels": 46
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "area_ha": 0.06,
+      "ndvi_before": 0.415,
+      "ndvi_after": 0.428,
+      "mean_drop": -0.013,
+      "valid_fraction": 0.81,
+      "loss_pixels": 6
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "area_ha": 1.15,
+      "ndvi_before": 0.622,
+      "ndvi_after": 0.593,
+      "mean_drop": 0.03,
+      "valid_fraction": 0.928,
+      "loss_pixels": 115
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "area_ha": 0.39,
+      "ndvi_before": 0.638,
+      "ndvi_after": 0.666,
+      "mean_drop": -0.028,
+      "valid_fraction": 0.859,
+      "loss_pixels": 39
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "area_ha": 0.0,
+      "ndvi_before": 0.493,
+      "ndvi_after": 0.618,
+      "mean_drop": -0.125,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "area_ha": 0.02,
+      "ndvi_before": 0.562,
+      "ndvi_after": 0.665,
+      "mean_drop": -0.103,
+      "valid_fraction": 1.0,
+      "loss_pixels": 2
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "area_ha": 0.7,
+      "ndvi_before": 0.421,
+      "ndvi_after": 0.411,
+      "mean_drop": 0.01,
+      "valid_fraction": 0.628,
+      "loss_pixels": 70
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "area_ha": 0.04,
+      "ndvi_before": 0.406,
+      "ndvi_after": 0.407,
+      "mean_drop": -0.002,
+      "valid_fraction": 0.531,
+      "loss_pixels": 4
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "area_ha": 0.18,
+      "ndvi_before": 0.525,
+      "ndvi_after": 0.533,
+      "mean_drop": -0.007,
+      "valid_fraction": 0.667,
+      "loss_pixels": 18
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "area_ha": 0.16,
+      "ndvi_before": 0.452,
+      "ndvi_after": 0.456,
+      "mean_drop": -0.004,
+      "valid_fraction": 0.849,
+      "loss_pixels": 16
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "area_ha": 0.01,
+      "ndvi_before": 0.514,
+      "ndvi_after": 0.542,
+      "mean_drop": -0.028,
+      "valid_fraction": 0.749,
+      "loss_pixels": 1
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "area_ha": 0.9,
+      "ndvi_before": 0.657,
+      "ndvi_after": 0.662,
+      "mean_drop": -0.005,
+      "valid_fraction": 0.905,
+      "loss_pixels": 90
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "area_ha": 0.02,
+      "ndvi_before": 0.677,
+      "ndvi_after": 0.747,
+      "mean_drop": -0.07,
+      "valid_fraction": 1.0,
+      "loss_pixels": 2
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "area_ha": 0.0,
+      "ndvi_before": 0.694,
+      "ndvi_after": 0.728,
+      "mean_drop": -0.034,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "area_ha": 0.17,
+      "ndvi_before": 0.499,
+      "ndvi_after": 0.527,
+      "mean_drop": -0.028,
+      "valid_fraction": 0.713,
+      "loss_pixels": 17
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "area_ha": 0.33,
+      "ndvi_before": 0.509,
+      "ndvi_after": 0.498,
+      "mean_drop": 0.011,
+      "valid_fraction": 0.757,
+      "loss_pixels": 33
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "area_ha": 0.04,
+      "ndvi_before": 0.748,
+      "ndvi_after": 0.761,
+      "mean_drop": -0.013,
+      "valid_fraction": 0.889,
+      "loss_pixels": 4
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "area_ha": 0.22,
+      "ndvi_before": 0.795,
+      "ndvi_after": 0.777,
+      "mean_drop": 0.018,
+      "valid_fraction": 1.0,
+      "loss_pixels": 22
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "area_ha": 0.74,
+      "ndvi_before": 0.621,
+      "ndvi_after": 0.625,
+      "mean_drop": -0.004,
+      "valid_fraction": 0.816,
+      "loss_pixels": 74
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "area_ha": 0.0,
+      "ndvi_before": 0.66,
+      "ndvi_after": 0.735,
+      "mean_drop": -0.075,
+      "valid_fraction": 0.738,
+      "loss_pixels": 0
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "area_ha": 0.0,
+      "ndvi_before": 0.751,
+      "ndvi_after": 0.801,
+      "mean_drop": -0.049,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "area_ha": 0.0,
+      "ndvi_before": 0.619,
+      "ndvi_after": 0.655,
+      "mean_drop": -0.036,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "area_ha": 0.13,
+      "ndvi_before": 0.532,
+      "ndvi_after": 0.581,
+      "mean_drop": -0.049,
+      "valid_fraction": 0.87,
+      "loss_pixels": 13
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "area_ha": 0.08,
+      "ndvi_before": 0.72,
+      "ndvi_after": 0.728,
+      "mean_drop": -0.008,
+      "valid_fraction": 0.841,
+      "loss_pixels": 8
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.874,
+      "ndvi_after": 0.861,
+      "mean_drop": 0.013,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "area_ha": 0.01,
+      "ndvi_before": 0.873,
+      "ndvi_after": 0.851,
+      "mean_drop": 0.022,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "area_ha": 0.45,
+      "ndvi_before": 0.429,
+      "ndvi_after": 0.403,
+      "mean_drop": 0.026,
+      "valid_fraction": 0.188,
+      "loss_pixels": 45
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "area_ha": 0.24,
+      "ndvi_before": 0.593,
+      "ndvi_after": 0.722,
+      "mean_drop": -0.129,
+      "valid_fraction": 0.443,
+      "loss_pixels": 24
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "area_ha": 0.57,
+      "ndvi_before": 0.754,
+      "ndvi_after": 0.802,
+      "mean_drop": -0.048,
+      "valid_fraction": 1.0,
+      "loss_pixels": 57
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "area_ha": 0.6,
+      "ndvi_before": 0.682,
+      "ndvi_after": 0.712,
+      "mean_drop": -0.029,
+      "valid_fraction": 1.0,
+      "loss_pixels": 60
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "area_ha": 0.1,
+      "ndvi_before": 0.723,
+      "ndvi_after": 0.73,
+      "mean_drop": -0.007,
+      "valid_fraction": 0.935,
+      "loss_pixels": 10
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "area_ha": 0.6,
+      "ndvi_before": 0.811,
+      "ndvi_after": 0.762,
+      "mean_drop": 0.048,
+      "valid_fraction": 0.411,
+      "loss_pixels": 60
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "area_ha": 0.02,
+      "ndvi_before": 0.758,
+      "ndvi_after": 0.75,
+      "mean_drop": 0.008,
+      "valid_fraction": 0.522,
+      "loss_pixels": 2
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.774,
+      "ndvi_after": 0.768,
+      "mean_drop": 0.006,
+      "valid_fraction": 0.675,
+      "loss_pixels": 0
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "area_ha": 0.15,
+      "ndvi_before": 0.56,
+      "ndvi_after": 0.571,
+      "mean_drop": -0.011,
+      "valid_fraction": 0.835,
+      "loss_pixels": 15
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "area_ha": 0.01,
+      "ndvi_before": 0.422,
+      "ndvi_after": 0.568,
+      "mean_drop": -0.146,
+      "valid_fraction": 0.046,
+      "loss_pixels": 1
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "area_ha": 0.0,
+      "ndvi_before": 0.77,
+      "ndvi_after": 0.816,
+      "mean_drop": -0.046,
+      "valid_fraction": 0.877,
+      "loss_pixels": 0
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "area_ha": 0.0,
+      "ndvi_before": 0.567,
+      "ndvi_after": 0.62,
+      "mean_drop": -0.053,
+      "valid_fraction": 0.998,
+      "loss_pixels": 0
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "area_ha": 0.01,
+      "ndvi_before": 0.609,
+      "ndvi_after": 0.608,
+      "mean_drop": 0.001,
+      "valid_fraction": 0.236,
+      "loss_pixels": 1
+    }
+  ]
+}

@@ -3,40 +3,46 @@
     "ndvi_before",
     "ndvi_after",
     "mean_drop",
-    "valid_fraction"
+    "valid_fraction",
+    "ratio_ndvi",
+    "rel_drop",
+    "mean_ndvi"
   ],
-  "nota": "Sin area_ha como variable (filtracion). Etiqueta = regla actual de alerta (area>=1.0 ha y valid_fraction>=0.2). Validacion por zona completa.",
+  "nota": "Variables derivadas ratio_ndvi, rel_drop, mean_ndvi. Sin area_ha ni loss_pixels (filtracion). Etiqueta = regla actual (area>=1.0 ha y valid_fraction>=0.2). Validacion por zona completa.",
   "total_celdas": 877,
   "alertas_regla": 146,
   "holdout_aleatorio": {
-    "accuracy": 0.85,
-    "precision": 0.5417,
-    "recall": 0.7027,
-    "f1": 0.6118,
-    "roc_auc": 0.8919
+    "accuracy": 0.8727,
+    "precision": 0.5957,
+    "recall": 0.7568,
+    "f1": 0.6667,
+    "roc_auc": 0.8852
   },
   "validacion_por_zona": {
-    "accuracy": 0.8769,
-    "precision": 0.6067,
-    "recall": 0.7397,
-    "f1": 0.6667,
-    "roc_auc": 0.9176,
+    "accuracy": 0.886,
+    "precision": 0.6292,
+    "recall": 0.7671,
+    "f1": 0.6914,
+    "roc_auc": 0.92,
     "confusion_matrix_tn_fp_fn_tp": [
       [
-        661,
-        70
+        665,
+        66
       ],
       [
-        38,
-        108
+        34,
+        112
       ]
     ]
   },
   "feature_importance": {
-    "ndvi_before": 0.1396,
-    "ndvi_after": 0.2006,
-    "mean_drop": 0.5752,
-    "valid_fraction": 0.0846
+    "ndvi_before": 0.0678,
+    "ndvi_after": 0.0904,
+    "mean_drop": 0.1864,
+    "valid_fraction": 0.0526,
+    "ratio_ndvi": 0.2658,
+    "rel_drop": 0.2541,
+    "mean_ndvi": 0.0827
   },
   "settings": {
     "n_estimators": 300,

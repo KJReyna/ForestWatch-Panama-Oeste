@@ -1,0 +1,169 @@
+{
+  "place": "Nuevo Emperador",
+  "slug": "nuevo_emperador",
+  "district": "Arraiján",
+  "bbox": [
+    -79.737,
+    9.0416,
+    -79.71,
+    9.0686
+  ],
+  "area_ha": 98.34,
+  "loss_ha": 7.14,
+  "period_before": "2023-01-01 a 2023-04-30",
+  "period_after": "2025-01-01 a 2025-04-30",
+  "period": "2023-01-01 a 2023-04-30 → 2025-01-01 a 2025-04-30",
+  "scenes_before": 5,
+  "scenes_after": 5,
+  "scenes": "5 antes / 5 después",
+  "ndvi_before": 0.791,
+  "ndvi_after": 0.763,
+  "mean_drop": 0.028,
+  "date": "2025-03-19",
+  "source": "Sentinel-2 L2A (Earth Search / AWS Open Data)",
+  "method": "Mediana NDVI estacional, máscara SCL y umbral de cambio",
+  "alerts": [
+    {
+      "area_ha": 4.46,
+      "ndvi_before": 0.71,
+      "ndvi_after": 0.61,
+      "mean_drop": 0.102,
+      "confidence": 0.65,
+      "level": "media",
+      "lat": 9.067196,
+      "lng": -79.735185,
+      "coords": [
+        [
+          9.068694257751467,
+          -79.73699967047183
+        ],
+        [
+          9.068681669954954,
+          -79.7333606645369
+        ],
+        [
+          9.06569753499923,
+          -79.73337112548613
+        ],
+        [
+          9.065710118586377,
+          -79.73701010138666
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Santa Clara"
+    },
+    {
+      "area_ha": 2.68,
+      "ndvi_before": 0.79,
+      "ndvi_after": 0.7,
+      "mean_drop": 0.082,
+      "confidence": 0.62,
+      "level": "media",
+      "lat": 9.067183,
+      "lng": -79.731546,
+      "coords": [
+        [
+          9.068681669954954,
+          -79.7333606645369
+        ],
+        [
+          9.068669045965379,
+          -79.72972166387196
+        ],
+        [
+          9.06568491523112,
+          -79.72973215485537
+        ],
+        [
+          9.06569753499923,
+          -79.73337112548613
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Santa Clara"
+    }
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "area_ha": 4.46,
+      "ndvi_before": 0.714,
+      "ndvi_after": 0.611,
+      "mean_drop": 0.102,
+      "valid_fraction": 1.0,
+      "loss_pixels": 446
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "area_ha": 2.68,
+      "ndvi_before": 0.787,
+      "ndvi_after": 0.704,
+      "mean_drop": 0.082,
+      "valid_fraction": 1.0,
+      "loss_pixels": 268
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "area_ha": 0.04,
+      "ndvi_before": 0.813,
+      "ndvi_after": 0.794,
+      "mean_drop": 0.019,
+      "valid_fraction": 1.0,
+      "loss_pixels": 4
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "area_ha": 0.02,
+      "ndvi_before": 0.798,
+      "ndvi_after": 0.781,
+      "mean_drop": 0.017,
+      "valid_fraction": 1.0,
+      "loss_pixels": 2
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "area_ha": 0.0,
+      "ndvi_before": 0.827,
+      "ndvi_after": 0.812,
+      "mean_drop": 0.016,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "area_ha": 0.01,
+      "ndvi_before": 0.792,
+      "ndvi_after": 0.802,
+      "mean_drop": -0.01,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.801,
+      "ndvi_after": 0.814,
+      "mean_drop": -0.013,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.8,
+      "ndvi_after": 0.808,
+      "mean_drop": -0.008,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    }
+  ]
+}

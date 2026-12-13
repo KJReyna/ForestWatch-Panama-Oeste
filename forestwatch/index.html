@@ -923,13 +923,16 @@ function refreshMapLayers() {
       .bindTooltip(`Área analizada · ${fmt(a.areaHa, 1)} ha · ${esc(displayPlace(a.place, a.district))}`, { sticky: true });
   });
   data.alerts.forEach(a => {
+    const fillOp = a.level === 'alta' ? 0.55 : a.level === 'media' ? 0.5 : 0.45;
     const poly = L.polygon(a.coords.map(c => [c[0], c[1]]), {
-      color: levelColor[a.level], weight: 2, fillColor: levelColor[a.level], fillOpacity: 0.35
+      color: levelColor[a.level], weight: 3, fillColor: levelColor[a.level], fillOpacity: fillOp
     }).addTo(layerGroup);
+    if (typeof poly.bringToFront === 'function') poly.bringToFront();
     poly.on('click', () => selectAlert(a.id, true));
     poly.bindTooltip(`${a.id} · ${esc(locLabel(a.district, a.place, a.sector))} · ${fmt(a.areaHa, 1)} ha`, { sticky: true });
   });
-  syncReportMarkers();
+  // Los reportes ciudadanos no se marcan en el mapa principal: solo se ven las alertas del script y las areas analizadas.
+  if (reportLayerGroup) reportLayerGroup.clearLayers();
 }
 
 async function refresh() {
@@ -1436,15 +1439,45 @@ function copyText(text) {
     navigator.clipboard.writeText(text).then(() => alert('Copiado: ' + text)).catch(() => prompt('Copia el texto:', text));
   } else { prompt('Copia el texto:', text); }
 }
+function showMapTop() {
+  // El scroll real es #view-map, no la ventana. Sin esto, el boton
+  // "Ver en el mapa" parece no hacer nada: el mapa queda arriba.
+  const view = document.getElementById('view-map');
+  const mapEl = document.getElementById('map');
+  if (view && mapEl) {
+    try { mapEl.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { view.scrollTop = 0; }
+  } else if (view) { view.scrollTop = 0; }
+  if (map) { try { map.invalidateSize(); } catch (e) {} }
+}
 function focusAlertOnMap(id) {
   const a = data.alerts.find(x => x.id === id);
-  if (!a) return;
+  if (!a) {
+    // Puede ser un reporte ciudadano (R-...): no es una alerta del script.
+    // Se abre el mapa en su punto, sin inventar una alerta.
+    const r = citizenReports.find(x => x.id === id);
+    if (!r) return;
+    setView('map');
+    showMapTop();
+    if (!map) initMap();
+    if (map && r.lat != null && r.lng != null) {
+      try { map.flyTo([parseFloat(r.lat), parseFloat(r.lng)], 13, { duration: 0.8 }); } catch (e) { console.warn(e); }
+      if (mapSearchMarker) map.removeLayer(mapSearchMarker);
+      mapSearchMarker = L.marker([parseFloat(r.lat), parseFloat(r.lng)]).addTo(map)
+        .bindPopup(`${esc(r.id)} · ${esc(locLabel(r.district, r.place, r.sector))} · ${esc(r.status || '')}`).openPopup();
+    }
+    return;
+  }
   selectAlert(id, false);
   setView('map');
+  showMapTop();
   if (!map) initMap();
+  if (map) refreshMapLayers();
   if (map && a.lat != null) {
-    if (Array.isArray(a.coords) && a.coords.length) map.flyToBounds(L.polygon(a.coords).getBounds().pad(0.35), { duration: 0.8 });
-    else map.flyTo([a.lat, a.lng], 13, { duration: 0.8 });
+    if (Array.isArray(a.coords) && a.coords.length) {
+      try { map.flyToBounds(L.polygon(a.coords).getBounds().pad(0.35), { duration: 0.8 }); } catch (e) { console.warn(e); }
+    } else {
+      try { map.flyTo([a.lat, a.lng], 13, { duration: 0.8 }); } catch (e) { console.warn(e); }
+    }
   }
 }
 document.addEventListener('keydown', (e) => {

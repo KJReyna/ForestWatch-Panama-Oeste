@@ -1,0 +1,1599 @@
+{
+  "place": "Cerro Silvestre",
+  "slug": "cerro_silvestre",
+  "district": "Arraiján",
+  "bbox": [
+    -79.6936,
+    8.92,
+    -79.6666,
+    8.947
+  ],
+  "area_ha": 894.0,
+  "loss_ha": 91.0,
+  "period_before": "2023-01-01 a 2023-04-30",
+  "period_after": "2025-01-01 a 2025-04-30",
+  "period": "2023-01-01 a 2023-04-30 → 2025-01-01 a 2025-04-30",
+  "scenes_before": 5,
+  "scenes_after": 5,
+  "scenes": "5 antes / 5 después",
+  "ndvi_before": 0.562,
+  "ndvi_after": 0.542,
+  "mean_drop": 0.028,
+  "date": "2025-03-31",
+  "source": "Sentinel-2 L2A (Earth Search / AWS Open Data)",
+  "method": "Mediana NDVI estacional, máscara SCL y umbral de cambio",
+  "alerts": [
+    {
+      "area_ha": 3.41,
+      "ndvi_before": 0.51,
+      "ndvi_after": 0.31,
+      "mean_drop": 0.202,
+      "confidence": 0.8,
+      "level": "media",
+      "lat": 8.945281,
+      "lng": -79.691787,
+      "coords": [
+        [
+          8.947096200162969,
+          -79.69359965686365
+        ],
+        [
+          8.947083353576755,
+          -79.68996192931266
+        ],
+        [
+          8.943466258412448,
+          -79.68997486439815
+        ],
+        [
+          8.943479099723074,
+          -79.69361255605578
+        ]
+      ],
+      "valid_fraction": 0.562,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 3.38,
+      "ndvi_before": 0.64,
+      "ndvi_after": 0.57,
+      "mean_drop": 0.067,
+      "confidence": 0.6,
+      "level": "media",
+      "lat": 8.945268,
+      "lng": -79.68815,
+      "coords": [
+        [
+          8.947083353576755,
+          -79.68996192931266
+        ],
+        [
+          8.947070471292909,
+          -79.68632420720506
+        ],
+        [
+          8.943453381418843,
+          -79.68633717818362
+        ],
+        [
+          8.943466258412448,
+          -79.68997486439815
+        ]
+      ],
+      "valid_fraction": 0.979,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 1.38,
+      "ndvi_before": 0.58,
+      "ndvi_after": 0.56,
+      "mean_drop": 0.019,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.945255,
+      "lng": -79.684512,
+      "coords": [
+        [
+          8.947070471292909,
+          -79.68632420720506
+        ],
+        [
+          8.947057553311693,
+          -79.68268649055591
+        ],
+        [
+          8.943440468742532,
+          -79.6826994974273
+        ],
+        [
+          8.943453381418843,
+          -79.68633717818362
+        ]
+      ],
+      "valid_fraction": 0.959,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 1.56,
+      "ndvi_before": 0.57,
+      "ndvi_after": 0.55,
+      "mean_drop": 0.016,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.945243,
+      "lng": -79.680874,
+      "coords": [
+        [
+          8.947057553311693,
+          -79.68268649055591
+        ],
+        [
+          8.94704459963336,
+          -79.67904877938034
+        ],
+        [
+          8.943427520383763,
+          -79.67906182214429
+        ],
+        [
+          8.943440468742532,
+          -79.6826994974273
+        ]
+      ],
+      "valid_fraction": 0.729,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 1.42,
+      "ndvi_before": 0.52,
+      "ndvi_after": 0.49,
+      "mean_drop": 0.031,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.94523,
+      "lng": -79.677236,
+      "coords": [
+        [
+          8.94704459963336,
+          -79.67904877938034
+        ],
+        [
+          8.94703161025817,
+          -79.67541107369344
+        ],
+        [
+          8.943414536342793,
+          -79.67542415234968
+        ],
+        [
+          8.943427520383763,
+          -79.67906182214429
+        ]
+      ],
+      "valid_fraction": 0.706,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 1.47,
+      "ndvi_before": 0.53,
+      "ndvi_after": 0.51,
+      "mean_drop": 0.014,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.945217,
+      "lng": -79.673599,
+      "coords": [
+        [
+          8.94703161025817,
+          -79.67541107369344
+        ],
+        [
+          8.947018585186383,
+          -79.67177337351033
+        ],
+        [
+          8.943401516619884,
+          -79.6717864880586
+        ],
+        [
+          8.943414536342793,
+          -79.67542415234968
+        ]
+      ],
+      "valid_fraction": 0.794,
+      "sector": "Arraiján"
+    },
+    {
+      "area_ha": 13.07,
+      "ndvi_before": 0.74,
+      "ndvi_after": 0.23,
+      "mean_drop": 0.513,
+      "confidence": 0.95,
+      "level": "alta",
+      "lat": 8.941664,
+      "lng": -79.6918,
+      "coords": [
+        [
+          8.943479099723074,
+          -79.69361255605578
+        ],
+        [
+          8.943466258412448,
+          -79.68997486439815
+        ],
+        [
+          8.939849162525213,
+          -79.68998779404053
+        ],
+        [
+          8.939861998560357,
+          -79.69362544981992
+        ]
+      ],
+      "valid_fraction": 0.96,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 2.53,
+      "ndvi_before": 0.65,
+      "ndvi_after": 0.61,
+      "mean_drop": 0.045,
+      "confidence": 0.57,
+      "level": "media",
+      "lat": 8.941651,
+      "lng": -79.688162,
+      "coords": [
+        [
+          8.943466258412448,
+          -79.68997486439815
+        ],
+        [
+          8.943453381418843,
+          -79.68633717818362
+        ],
+        [
+          8.939836290821756,
+          -79.68635014370399
+        ],
+        [
+          8.939849162525213,
+          -79.68998779404053
+        ]
+      ],
+      "valid_fraction": 0.947,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 2.17,
+      "ndvi_before": 0.55,
+      "ndvi_after": 0.52,
+      "mean_drop": 0.033,
+      "confidence": 0.55,
+      "level": "media",
+      "lat": 8.941625,
+      "lng": -79.680887,
+      "coords": [
+        [
+          8.943440468742532,
+          -79.6826994974273
+        ],
+        [
+          8.943427520383763,
+          -79.67906182214429
+        ],
+        [
+          8.93981044041094,
+          -79.67907485941983
+        ],
+        [
+          8.939823383450246,
+          -79.68271249882538
+        ]
+      ],
+      "valid_fraction": 0.883,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 2.63,
+      "ndvi_before": 0.61,
+      "ndvi_after": 0.57,
+      "mean_drop": 0.041,
+      "confidence": 0.56,
+      "level": "media",
+      "lat": 8.941612,
+      "lng": -79.67725,
+      "coords": [
+        [
+          8.943427520383763,
+          -79.67906182214429
+        ],
+        [
+          8.943414536342793,
+          -79.67542415234968
+        ],
+        [
+          8.93979746170409,
+          -79.6754372255024
+        ],
+        [
+          8.93981044041094,
+          -79.67907485941983
+        ]
+      ],
+      "valid_fraction": 0.895,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 2.33,
+      "ndvi_before": 0.6,
+      "ndvi_after": 0.58,
+      "mean_drop": 0.021,
+      "confidence": 0.55,
+      "level": "media",
+      "lat": 8.941599,
+      "lng": -79.673612,
+      "coords": [
+        [
+          8.943414536342793,
+          -79.67542415234968
+        ],
+        [
+          8.943401516619884,
+          -79.6717864880586
+        ],
+        [
+          8.939784447329965,
+          -79.67179959708827
+        ],
+        [
+          8.93979746170409,
+          -79.6754372255024
+        ]
+      ],
+      "valid_fraction": 0.95,
+      "sector": "Arraiján"
+    },
+    {
+      "area_ha": 2.0,
+      "ndvi_before": 0.5,
+      "ndvi_after": 0.51,
+      "mean_drop": -0.008,
+      "confidence": 0.55,
+      "level": "media",
+      "lat": 8.941586,
+      "lng": -79.669974,
+      "coords": [
+        [
+          8.943401516619884,
+          -79.6717864880586
+        ],
+        [
+          8.943388461215301,
+          -79.66814882928614
+        ],
+        [
+          8.939771397288817,
+          -79.66816197419244
+        ],
+        [
+          8.939784447329965,
+          -79.67179959708827
+        ]
+      ],
+      "valid_fraction": 0.927,
+      "sector": "Arraiján"
+    },
+    {
+      "area_ha": 1.72,
+      "ndvi_before": 0.56,
+      "ndvi_after": 0.5,
+      "mean_drop": 0.06,
+      "confidence": 0.59,
+      "level": "baja",
+      "lat": 8.941577,
+      "lng": -79.667337,
+      "coords": [
+        [
+          8.943388461215301,
+          -79.66814882928614
+        ],
+        [
+          8.943382574642161,
+          -79.66651188464299
+        ],
+        [
+          8.939765513134004,
+          -79.66652504569373
+        ],
+        [
+          8.939771397288817,
+          -79.66816197419244
+        ]
+      ],
+      "valid_fraction": 0.944,
+      "sector": "Arraiján"
+    },
+    {
+      "area_ha": 1.65,
+      "ndvi_before": 0.67,
+      "ndvi_after": 0.66,
+      "mean_drop": 0.016,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.937982,
+      "lng": -79.673625,
+      "coords": [
+        [
+          8.93979746170409,
+          -79.6754372255024
+        ],
+        [
+          8.939784447329965,
+          -79.67179959708827
+        ],
+        [
+          8.936167377316895,
+          -79.67181270059956
+        ],
+        [
+          8.936180386342345,
+          -79.6754502931519
+        ]
+      ],
+      "valid_fraction": 0.984,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 11.02,
+      "ndvi_before": 0.74,
+      "ndvi_after": 0.5,
+      "mean_drop": 0.243,
+      "confidence": 0.86,
+      "level": "alta",
+      "lat": 8.937969,
+      "lng": -79.669987,
+      "coords": [
+        [
+          8.939784447329965,
+          -79.67179959708827
+        ],
+        [
+          8.939771397288817,
+          -79.66816197419244
+        ],
+        [
+          8.936154332639084,
+          -79.66817511356531
+        ],
+        [
+          8.936167377316895,
+          -79.67181270059956
+        ]
+      ],
+      "valid_fraction": 0.997,
+      "sector": "Arraiján"
+    },
+    {
+      "area_ha": 2.45,
+      "ndvi_before": 0.71,
+      "ndvi_after": 0.63,
+      "mean_drop": 0.079,
+      "confidence": 0.62,
+      "level": "media",
+      "lat": 8.93796,
+      "lng": -79.66735,
+      "coords": [
+        [
+          8.939771397288817,
+          -79.66816197419244
+        ],
+        [
+          8.939765513134004,
+          -79.66652504569373
+        ],
+        [
+          8.936148450902555,
+          -79.6665382012042
+        ],
+        [
+          8.936154332639084,
+          -79.66817511356531
+        ]
+      ],
+      "valid_fraction": 0.985,
+      "sector": "Arraiján"
+    },
+    {
+      "area_ha": 1.04,
+      "ndvi_before": 0.47,
+      "ndvi_after": 0.44,
+      "mean_drop": 0.034,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.934417,
+      "lng": -79.688188,
+      "coords": [
+        [
+          8.93623206591534,
+          -79.69000071824007
+        ],
+        [
+          8.936219199501927,
+          -79.6863631037664
+        ],
+        [
+          8.932602107459637,
+          -79.68637605837114
+        ],
+        [
+          8.932614968583104,
+          -79.69001363699704
+        ]
+      ],
+      "valid_fraction": 0.524,
+      "sector": "Vista Alegre"
+    },
+    {
+      "area_ha": 1.52,
+      "ndvi_before": 0.54,
+      "ndvi_after": 0.53,
+      "mean_drop": 0.012,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.934391,
+      "lng": -79.680913,
+      "coords": [
+        [
+          8.93620629743512,
+          -79.68272549475041
+        ],
+        [
+          8.936193359715174,
+          -79.6790878912072
+        ],
+        [
+          8.932576278296747,
+          -79.67910091750672
+        ],
+        [
+          8.932589210697433,
+          -79.68273848520266
+        ]
+      ],
+      "valid_fraction": 0.917,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 5.0,
+      "ndvi_before": 0.67,
+      "ndvi_after": 0.57,
+      "mean_drop": 0.098,
+      "confidence": 0.65,
+      "level": "alta",
+      "lat": 8.934365,
+      "lng": -79.673638,
+      "coords": [
+        [
+          8.936180386342345,
+          -79.6754502931519
+        ],
+        [
+          8.936167377316895,
+          -79.67181270059956
+        ],
+        [
+          8.932550306580964,
+          -79.67182579859278
+        ],
+        [
+          8.932563310257839,
+          -79.67546335529838
+        ]
+      ],
+      "valid_fraction": 0.993,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 5.5,
+      "ndvi_before": 0.73,
+      "ndvi_after": 0.61,
+      "mean_drop": 0.117,
+      "confidence": 0.68,
+      "level": "alta",
+      "lat": 8.934352,
+      "lng": -79.67,
+      "coords": [
+        [
+          8.936167377316895,
+          -79.67181270059956
+        ],
+        [
+          8.936154332639084,
+          -79.66817511356531
+        ],
+        [
+          8.932537267266387,
+          -79.66818824740498
+        ],
+        [
+          8.932550306580964,
+          -79.67182579859278
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 2.73,
+      "ndvi_before": 0.47,
+      "ndvi_after": 0.43,
+      "mean_drop": 0.049,
+      "confidence": 0.57,
+      "level": "media",
+      "lat": 8.930813,
+      "lng": -79.691839,
+      "coords": [
+        [
+          8.932627794067578,
+          -79.69365122106524
+        ],
+        [
+          8.932614968583104,
+          -79.69001363699704
+        ],
+        [
+          8.928997870528796,
+          -79.69002655031167
+        ],
+        [
+          8.929010690738082,
+          -79.69366409854695
+        ]
+      ],
+      "valid_fraction": 0.906,
+      "sector": "Vista Alegre"
+    },
+    {
+      "area_ha": 2.14,
+      "ndvi_before": 0.56,
+      "ndvi_after": 0.5,
+      "mean_drop": 0.059,
+      "confidence": 0.59,
+      "level": "media",
+      "lat": 8.9308,
+      "lng": -79.688201,
+      "coords": [
+        [
+          8.932614968583104,
+          -79.69001363699704
+        ],
+        [
+          8.932602107459637,
+          -79.68637605837114
+        ],
+        [
+          8.928985014695176,
+          -79.68638900751846
+        ],
+        [
+          8.928997870528796,
+          -79.69002655031167
+        ]
+      ],
+      "valid_fraction": 0.862,
+      "sector": "Vista Alegre"
+    },
+    {
+      "area_ha": 1.86,
+      "ndvi_before": 0.64,
+      "ndvi_after": 0.62,
+      "mean_drop": 0.022,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.930748,
+      "lng": -79.673651,
+      "coords": [
+        [
+          8.932563310257839,
+          -79.67546335529838
+        ],
+        [
+          8.932550306580964,
+          -79.67182579859278
+        ],
+        [
+          8.928933235122456,
+          -79.67183889106816
+        ],
+        [
+          8.928946233450853,
+          -79.67547641194216
+        ]
+      ],
+      "valid_fraction": 0.981,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 1.12,
+      "ndvi_before": 0.57,
+      "ndvi_after": 0.53,
+      "mean_drop": 0.036,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.927196,
+      "lng": -79.691852,
+      "coords": [
+        [
+          8.929010690738082,
+          -79.69366409854695
+        ],
+        [
+          8.928997870528796,
+          -79.69002655031167
+        ],
+        [
+          8.925380771752696,
+          -79.69003945818424
+        ],
+        [
+          8.925393586686894,
+          -79.69367697060169
+        ]
+      ],
+      "valid_fraction": 0.725,
+      "sector": "Vista Alegre"
+    },
+    {
+      "area_ha": 1.15,
+      "ndvi_before": 0.74,
+      "ndvi_after": 0.71,
+      "mean_drop": 0.037,
+      "confidence": 0.56,
+      "level": "baja",
+      "lat": 8.927157,
+      "lng": -79.680939,
+      "coords": [
+        [
+          8.92897212323747,
+          -79.6827514701824
+        ],
+        [
+          8.928959196155944,
+          -79.6791139383186
+        ],
+        [
+          8.925342113293052,
+          -79.67912695364312
+        ],
+        [
+          8.925355035055516,
+          -79.68276444968988
+        ]
+      ],
+      "valid_fraction": 0.998,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 1.89,
+      "ndvi_before": 0.73,
+      "ndvi_after": 0.69,
+      "mean_drop": 0.039,
+      "confidence": 0.56,
+      "level": "baja",
+      "lat": 8.927131,
+      "lng": -79.673664,
+      "coords": [
+        [
+          8.928946233450853,
+          -79.67547641194216
+        ],
+        [
+          8.928933235122456,
+          -79.67183889106816
+        ],
+        [
+          8.925316162941655,
+          -79.67185197802601
+        ],
+        [
+          8.925329155921675,
+          -79.67548946308348
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 4.46,
+      "ndvi_before": 0.69,
+      "ndvi_after": 0.61,
+      "mean_drop": 0.089,
+      "confidence": 0.63,
+      "level": "media",
+      "lat": 8.927118,
+      "lng": -79.670027,
+      "coords": [
+        [
+          8.928933235122456,
+          -79.67183889106816
+        ],
+        [
+          8.928920201171014,
+          -79.66820137571173
+        ],
+        [
+          8.925303134353243,
+          -79.66821449848584
+        ],
+        [
+          8.925316162941655,
+          -79.67185197802601
+        ]
+      ],
+      "valid_fraction": 0.998,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 2.64,
+      "ndvi_before": 0.7,
+      "ndvi_after": 0.56,
+      "mean_drop": 0.135,
+      "confidence": 0.7,
+      "level": "media",
+      "lat": 8.927109,
+      "lng": -79.66739,
+      "coords": [
+        [
+          8.928920201171014,
+          -79.66820137571173
+        ],
+        [
+          8.928914324270915,
+          -79.66656449560546
+        ],
+        [
+          8.925297259871291,
+          -79.66657763449679
+        ],
+        [
+          8.925303134353243,
+          -79.66821449848584
+        ]
+      ],
+      "valid_fraction": 0.999,
+      "sector": "Cerro Silvestre"
+    },
+    {
+      "area_ha": 1.59,
+      "ndvi_before": 0.64,
+      "ndvi_after": 0.61,
+      "mean_drop": 0.031,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.923566,
+      "lng": -79.688227,
+      "coords": [
+        [
+          8.925380771752696,
+          -79.69003945818424
+        ],
+        [
+          8.925367921208819,
+          -79.68640195120861
+        ],
+        [
+          8.921750827000853,
+          -79.68641488944189
+        ],
+        [
+          8.921763672255086,
+          -79.69005236061506
+        ]
+      ],
+      "valid_fraction": 0.846,
+      "sector": "Vista Alegre"
+    },
+    {
+      "area_ha": 1.4,
+      "ndvi_before": 0.57,
+      "ndvi_after": 0.55,
+      "mean_drop": 0.025,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.923553,
+      "lng": -79.68459,
+      "coords": [
+        [
+          8.925367921208819,
+          -79.68640195120861
+        ],
+        [
+          8.925355035055516,
+          -79.68276444968988
+        ],
+        [
+          8.921737946151856,
+          -79.68277742372535
+        ],
+        [
+          8.921750827000853,
+          -79.68641488944189
+        ]
+      ],
+      "valid_fraction": 0.828,
+      "sector": "Vista Alegre"
+    },
+    {
+      "area_ha": 2.77,
+      "ndvi_before": 0.67,
+      "ndvi_after": 0.61,
+      "mean_drop": 0.06,
+      "confidence": 0.59,
+      "level": "media",
+      "lat": 8.92354,
+      "lng": -79.680952,
+      "coords": [
+        [
+          8.925355035055516,
+          -79.68276444968988
+        ],
+        [
+          8.925342113293052,
+          -79.67912695364312
+        ],
+        [
+          8.921725029708346,
+          -79.67913996348057
+        ],
+        [
+          8.921737946151856,
+          -79.68277742372535
+        ]
+      ],
+      "valid_fraction": 0.971,
+      "sector": "Cerro Silvestre"
+    }
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "area_ha": 3.41,
+      "ndvi_before": 0.511,
+      "ndvi_after": 0.309,
+      "mean_drop": 0.202,
+      "valid_fraction": 0.562,
+      "loss_pixels": 341
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "area_ha": 3.38,
+      "ndvi_before": 0.641,
+      "ndvi_after": 0.574,
+      "mean_drop": 0.067,
+      "valid_fraction": 0.979,
+      "loss_pixels": 338
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "area_ha": 1.38,
+      "ndvi_before": 0.583,
+      "ndvi_after": 0.563,
+      "mean_drop": 0.019,
+      "valid_fraction": 0.959,
+      "loss_pixels": 138
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "area_ha": 1.56,
+      "ndvi_before": 0.566,
+      "ndvi_after": 0.55,
+      "mean_drop": 0.016,
+      "valid_fraction": 0.729,
+      "loss_pixels": 156
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "area_ha": 1.42,
+      "ndvi_before": 0.519,
+      "ndvi_after": 0.488,
+      "mean_drop": 0.031,
+      "valid_fraction": 0.706,
+      "loss_pixels": 142
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "area_ha": 1.47,
+      "ndvi_before": 0.526,
+      "ndvi_after": 0.512,
+      "mean_drop": 0.014,
+      "valid_fraction": 0.794,
+      "loss_pixels": 147
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.604,
+      "ndvi_after": 0.667,
+      "mean_drop": -0.063,
+      "valid_fraction": 0.928,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "area_ha": 0.38,
+      "ndvi_before": 0.547,
+      "ndvi_after": 0.541,
+      "mean_drop": 0.006,
+      "valid_fraction": 0.799,
+      "loss_pixels": 38
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "area_ha": 13.07,
+      "ndvi_before": 0.741,
+      "ndvi_after": 0.227,
+      "mean_drop": 0.513,
+      "valid_fraction": 0.96,
+      "loss_pixels": 1307
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "area_ha": 2.53,
+      "ndvi_before": 0.652,
+      "ndvi_after": 0.607,
+      "mean_drop": 0.045,
+      "valid_fraction": 0.947,
+      "loss_pixels": 253
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "area_ha": 0.31,
+      "ndvi_before": 0.625,
+      "ndvi_after": 0.624,
+      "mean_drop": 0.002,
+      "valid_fraction": 0.961,
+      "loss_pixels": 31
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "area_ha": 2.17,
+      "ndvi_before": 0.549,
+      "ndvi_after": 0.516,
+      "mean_drop": 0.033,
+      "valid_fraction": 0.883,
+      "loss_pixels": 217
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "area_ha": 2.63,
+      "ndvi_before": 0.612,
+      "ndvi_after": 0.571,
+      "mean_drop": 0.041,
+      "valid_fraction": 0.895,
+      "loss_pixels": 263
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "area_ha": 2.33,
+      "ndvi_before": 0.599,
+      "ndvi_after": 0.578,
+      "mean_drop": 0.021,
+      "valid_fraction": 0.95,
+      "loss_pixels": 233
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "area_ha": 2.0,
+      "ndvi_before": 0.504,
+      "ndvi_after": 0.512,
+      "mean_drop": -0.008,
+      "valid_fraction": 0.927,
+      "loss_pixels": 200
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "area_ha": 1.72,
+      "ndvi_before": 0.556,
+      "ndvi_after": 0.495,
+      "mean_drop": 0.06,
+      "valid_fraction": 0.944,
+      "loss_pixels": 172
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "area_ha": 0.05,
+      "ndvi_before": 0.582,
+      "ndvi_after": 0.711,
+      "mean_drop": -0.129,
+      "valid_fraction": 0.882,
+      "loss_pixels": 5
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "area_ha": 0.06,
+      "ndvi_before": 0.566,
+      "ndvi_after": 0.6,
+      "mean_drop": -0.034,
+      "valid_fraction": 0.811,
+      "loss_pixels": 6
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "area_ha": 0.5,
+      "ndvi_before": 0.573,
+      "ndvi_after": 0.588,
+      "mean_drop": -0.015,
+      "valid_fraction": 0.805,
+      "loss_pixels": 50
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "area_ha": 0.67,
+      "ndvi_before": 0.543,
+      "ndvi_after": 0.595,
+      "mean_drop": -0.051,
+      "valid_fraction": 0.873,
+      "loss_pixels": 67
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "area_ha": 0.86,
+      "ndvi_before": 0.6,
+      "ndvi_after": 0.617,
+      "mean_drop": -0.017,
+      "valid_fraction": 0.919,
+      "loss_pixels": 86
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "area_ha": 1.65,
+      "ndvi_before": 0.674,
+      "ndvi_after": 0.658,
+      "mean_drop": 0.016,
+      "valid_fraction": 0.984,
+      "loss_pixels": 165
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "area_ha": 11.02,
+      "ndvi_before": 0.74,
+      "ndvi_after": 0.497,
+      "mean_drop": 0.243,
+      "valid_fraction": 0.997,
+      "loss_pixels": 1102
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "area_ha": 2.45,
+      "ndvi_before": 0.714,
+      "ndvi_after": 0.635,
+      "mean_drop": 0.079,
+      "valid_fraction": 0.985,
+      "loss_pixels": 245
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "area_ha": 0.14,
+      "ndvi_before": 0.56,
+      "ndvi_after": 0.605,
+      "mean_drop": -0.045,
+      "valid_fraction": 0.825,
+      "loss_pixels": 14
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "area_ha": 1.04,
+      "ndvi_before": 0.469,
+      "ndvi_after": 0.435,
+      "mean_drop": 0.034,
+      "valid_fraction": 0.524,
+      "loss_pixels": 104
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "area_ha": 0.51,
+      "ndvi_before": 0.509,
+      "ndvi_after": 0.511,
+      "mean_drop": -0.003,
+      "valid_fraction": 0.78,
+      "loss_pixels": 51
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "area_ha": 1.52,
+      "ndvi_before": 0.543,
+      "ndvi_after": 0.531,
+      "mean_drop": 0.012,
+      "valid_fraction": 0.917,
+      "loss_pixels": 152
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "area_ha": 0.2,
+      "ndvi_before": 0.66,
+      "ndvi_after": 0.675,
+      "mean_drop": -0.015,
+      "valid_fraction": 0.994,
+      "loss_pixels": 20
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "area_ha": 5.0,
+      "ndvi_before": 0.667,
+      "ndvi_after": 0.569,
+      "mean_drop": 0.098,
+      "valid_fraction": 0.993,
+      "loss_pixels": 500
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "area_ha": 5.5,
+      "ndvi_before": 0.731,
+      "ndvi_after": 0.614,
+      "mean_drop": 0.117,
+      "valid_fraction": 1.0,
+      "loss_pixels": 550
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "area_ha": 0.31,
+      "ndvi_before": 0.713,
+      "ndvi_after": 0.697,
+      "mean_drop": 0.016,
+      "valid_fraction": 0.996,
+      "loss_pixels": 31
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "area_ha": 2.73,
+      "ndvi_before": 0.475,
+      "ndvi_after": 0.426,
+      "mean_drop": 0.049,
+      "valid_fraction": 0.906,
+      "loss_pixels": 273
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "area_ha": 2.14,
+      "ndvi_before": 0.564,
+      "ndvi_after": 0.505,
+      "mean_drop": 0.059,
+      "valid_fraction": 0.862,
+      "loss_pixels": 214
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "area_ha": 0.54,
+      "ndvi_before": 0.587,
+      "ndvi_after": 0.602,
+      "mean_drop": -0.016,
+      "valid_fraction": 0.902,
+      "loss_pixels": 54
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "area_ha": 0.46,
+      "ndvi_before": 0.649,
+      "ndvi_after": 0.649,
+      "mean_drop": 0.0,
+      "valid_fraction": 0.978,
+      "loss_pixels": 46
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "area_ha": 0.27,
+      "ndvi_before": 0.672,
+      "ndvi_after": 0.657,
+      "mean_drop": 0.015,
+      "valid_fraction": 0.989,
+      "loss_pixels": 27
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "area_ha": 1.86,
+      "ndvi_before": 0.64,
+      "ndvi_after": 0.617,
+      "mean_drop": 0.022,
+      "valid_fraction": 0.981,
+      "loss_pixels": 186
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "area_ha": 0.51,
+      "ndvi_before": 0.621,
+      "ndvi_after": 0.641,
+      "mean_drop": -0.019,
+      "valid_fraction": 0.982,
+      "loss_pixels": 51
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "area_ha": 0.03,
+      "ndvi_before": 0.613,
+      "ndvi_after": 0.648,
+      "mean_drop": -0.035,
+      "valid_fraction": 0.999,
+      "loss_pixels": 3
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "area_ha": 1.12,
+      "ndvi_before": 0.565,
+      "ndvi_after": 0.53,
+      "mean_drop": 0.036,
+      "valid_fraction": 0.725,
+      "loss_pixels": 112
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "area_ha": 0.93,
+      "ndvi_before": 0.67,
+      "ndvi_after": 0.654,
+      "mean_drop": 0.016,
+      "valid_fraction": 1.0,
+      "loss_pixels": 93
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "area_ha": 0.33,
+      "ndvi_before": 0.556,
+      "ndvi_after": 0.592,
+      "mean_drop": -0.036,
+      "valid_fraction": 0.985,
+      "loss_pixels": 33
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "area_ha": 1.15,
+      "ndvi_before": 0.745,
+      "ndvi_after": 0.707,
+      "mean_drop": 0.037,
+      "valid_fraction": 0.998,
+      "loss_pixels": 115
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "area_ha": 0.26,
+      "ndvi_before": 0.64,
+      "ndvi_after": 0.71,
+      "mean_drop": -0.071,
+      "valid_fraction": 0.998,
+      "loss_pixels": 26
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "area_ha": 1.89,
+      "ndvi_before": 0.732,
+      "ndvi_after": 0.694,
+      "mean_drop": 0.039,
+      "valid_fraction": 1.0,
+      "loss_pixels": 189
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "area_ha": 4.46,
+      "ndvi_before": 0.694,
+      "ndvi_after": 0.605,
+      "mean_drop": 0.089,
+      "valid_fraction": 0.998,
+      "loss_pixels": 446
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "area_ha": 2.64,
+      "ndvi_before": 0.697,
+      "ndvi_after": 0.562,
+      "mean_drop": 0.135,
+      "valid_fraction": 0.999,
+      "loss_pixels": 264
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "area_ha": 0.06,
+      "ndvi_before": 0.412,
+      "ndvi_after": 0.453,
+      "mean_drop": -0.041,
+      "valid_fraction": 0.403,
+      "loss_pixels": 6
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "area_ha": 1.59,
+      "ndvi_before": 0.637,
+      "ndvi_after": 0.605,
+      "mean_drop": 0.031,
+      "valid_fraction": 0.846,
+      "loss_pixels": 159
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "area_ha": 1.4,
+      "ndvi_before": 0.574,
+      "ndvi_after": 0.549,
+      "mean_drop": 0.025,
+      "valid_fraction": 0.828,
+      "loss_pixels": 140
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "area_ha": 2.77,
+      "ndvi_before": 0.666,
+      "ndvi_after": 0.606,
+      "mean_drop": 0.06,
+      "valid_fraction": 0.971,
+      "loss_pixels": 277
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "area_ha": 0.7,
+      "ndvi_before": 0.603,
+      "ndvi_after": 0.62,
+      "mean_drop": -0.017,
+      "valid_fraction": 0.935,
+      "loss_pixels": 70
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "area_ha": 0.28,
+      "ndvi_before": 0.615,
+      "ndvi_after": 0.729,
+      "mean_drop": -0.114,
+      "valid_fraction": 0.821,
+      "loss_pixels": 28
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "area_ha": 0.95,
+      "ndvi_before": 0.74,
+      "ndvi_after": 0.725,
+      "mean_drop": 0.015,
+      "valid_fraction": 0.949,
+      "loss_pixels": 95
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "area_ha": 0.66,
+      "ndvi_before": 0.754,
+      "ndvi_after": 0.704,
+      "mean_drop": 0.05,
+      "valid_fraction": 1.0,
+      "loss_pixels": 66
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "area_ha": 0.0,
+      "ndvi_before": 0.357,
+      "ndvi_after": 0.372,
+      "mean_drop": -0.016,
+      "valid_fraction": 0.269,
+      "loss_pixels": 0
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "area_ha": 0.66,
+      "ndvi_before": 0.318,
+      "ndvi_after": 0.217,
+      "mean_drop": 0.1,
+      "valid_fraction": 0.532,
+      "loss_pixels": 66
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "area_ha": 0.8,
+      "ndvi_before": 0.635,
+      "ndvi_after": 0.596,
+      "mean_drop": 0.039,
+      "valid_fraction": 0.954,
+      "loss_pixels": 80
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "area_ha": 0.01,
+      "ndvi_before": 0.783,
+      "ndvi_after": 0.773,
+      "mean_drop": 0.011,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "area_ha": 0.02,
+      "ndvi_before": 0.736,
+      "ndvi_after": 0.743,
+      "mean_drop": -0.007,
+      "valid_fraction": 0.971,
+      "loss_pixels": 2
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "area_ha": 0.18,
+      "ndvi_before": 0.683,
+      "ndvi_after": 0.7,
+      "mean_drop": -0.017,
+      "valid_fraction": 0.964,
+      "loss_pixels": 18
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "area_ha": 0.59,
+      "ndvi_before": 0.62,
+      "ndvi_after": 0.664,
+      "mean_drop": -0.044,
+      "valid_fraction": 0.845,
+      "loss_pixels": 59
+    },
+    {
+      "row": 7,
+      "col": 7,
+      "area_ha": 0.15,
+      "ndvi_before": 0.69,
+      "ndvi_after": 0.689,
+      "mean_drop": 0.0,
+      "valid_fraction": 1.0,
+      "loss_pixels": 15
+    }
+  ]
+}

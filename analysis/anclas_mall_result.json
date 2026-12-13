@@ -1,0 +1,909 @@
+{
+  "place": "Anclas Mall",
+  "slug": "anclas_mall",
+  "district": "La Chorrera",
+  "bbox": [
+    -79.7772,
+    8.8783,
+    -79.7502,
+    8.9053
+  ],
+  "area_ha": 894.0,
+  "loss_ha": 31.37,
+  "period_before": "2023-01-01 a 2023-04-30",
+  "period_after": "2025-01-01 a 2025-04-30",
+  "period": "2023-01-01 a 2023-04-30 → 2025-01-01 a 2025-04-30",
+  "scenes_before": 5,
+  "scenes_after": 5,
+  "scenes": "5 antes / 5 después",
+  "ndvi_before": 0.405,
+  "ndvi_after": 0.436,
+  "mean_drop": -0.031,
+  "date": "2025-04-18",
+  "source": "Sentinel-2 L2A (Earth Search / AWS Open Data)",
+  "method": "Mediana NDVI estacional, máscara SCL y umbral de cambio",
+  "alerts": [
+    {
+      "area_ha": 1.26,
+      "ndvi_before": 0.63,
+      "ndvi_after": 0.64,
+      "mean_drop": -0.007,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.903563,
+      "lng": -79.77175,
+      "coords": [
+        [
+          8.905377728782911,
+          -79.7735622694801
+        ],
+        [
+          8.905365723059589,
+          -79.7699248421015
+        ],
+        [
+          8.901748507153732,
+          -79.76993693021171
+        ],
+        [
+          8.901760507924246,
+          -79.7735743218667
+        ]
+      ],
+      "valid_fraction": 0.976,
+      "sector": "Barrio Colón"
+    },
+    {
+      "area_ha": 1.57,
+      "ndvi_before": 0.6,
+      "ndvi_after": 0.59,
+      "mean_drop": 0.007,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.903515,
+      "lng": -79.7572,
+      "coords": [
+        [
+          8.905329492693104,
+          -79.75901259068051
+        ],
+        [
+          8.905317344839576,
+          -79.75537518382878
+        ],
+        [
+          8.901700148891551,
+          -79.75538741483096
+        ],
+        [
+          8.901712291733638,
+          -79.75902478596007
+        ]
+      ],
+      "valid_fraction": 0.838,
+      "sector": "Barrio Colón"
+    },
+    {
+      "area_ha": 1.18,
+      "ndvi_before": 0.48,
+      "ndvi_after": 0.48,
+      "mean_drop": 0.002,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.896293,
+      "lng": -79.760862,
+      "coords": [
+        [
+          8.89810719238423,
+          -79.76267431666098
+        ],
+        [
+          8.898095090056373,
+          -79.75903697608553
+        ],
+        [
+          8.894477887661585,
+          -79.7590491610571
+        ],
+        [
+          8.894489984992846,
+          -79.76268646593988
+        ]
+      ],
+      "valid_fraction": 0.745,
+      "sector": "Barrio Colón"
+    },
+    {
+      "area_ha": 2.63,
+      "ndvi_before": 0.7,
+      "ndvi_after": 0.71,
+      "mean_drop": -0.006,
+      "confidence": 0.55,
+      "level": "media",
+      "lat": 8.892663,
+      "lng": -79.757237,
+      "coords": [
+        [
+          8.894477887661585,
+          -79.7590491610571
+        ],
+        [
+          8.894465754842107,
+          -79.75541186132793
+        ],
+        [
+          8.890848556741247,
+          -79.75542407682323
+        ],
+        [
+          8.890860684549562,
+          -79.75906134087506
+        ]
+      ],
+      "valid_fraction": 0.889,
+      "sector": "Barrio Colón"
+    },
+    {
+      "area_ha": 6.93,
+      "ndvi_before": 0.65,
+      "ndvi_after": 0.54,
+      "mean_drop": 0.113,
+      "confidence": 0.67,
+      "level": "alta",
+      "lat": 8.892651,
+      "lng": -79.753599,
+      "coords": [
+        [
+          8.894465754842107,
+          -79.75541186132793
+        ],
+        [
+          8.894453586534654,
+          -79.7517745667675
+        ],
+        [
+          8.890836393459617,
+          -79.75178681793986
+        ],
+        [
+          8.890848556741247,
+          -79.75542407682323
+        ]
+      ],
+      "valid_fraction": 0.929,
+      "sector": "Barrio Colón"
+    },
+    {
+      "area_ha": 5.28,
+      "ndvi_before": 0.76,
+      "ndvi_after": 0.67,
+      "mean_drop": 0.093,
+      "confidence": 0.64,
+      "level": "alta",
+      "lat": 8.889046,
+      "lng": -79.757249,
+      "coords": [
+        [
+          8.890860684549562,
+          -79.75906134087506
+        ],
+        [
+          8.890848556741247,
+          -79.75542407682323
+        ],
+        [
+          8.887231357923342,
+          -79.75543628715005
+        ],
+        [
+          8.88724348072059,
+          -79.75907351553964
+        ]
+      ],
+      "valid_fraction": 0.922,
+      "sector": "Barrio Colón"
+    },
+    {
+      "area_ha": 10.02,
+      "ndvi_before": 0.8,
+      "ndvi_after": 0.47,
+      "mean_drop": 0.336,
+      "confidence": 0.95,
+      "level": "alta",
+      "lat": 8.889034,
+      "lng": -79.753612,
+      "coords": [
+        [
+          8.890848556741247,
+          -79.75542407682323
+        ],
+        [
+          8.890836393459617,
+          -79.75178681793986
+        ],
+        [
+          8.887219199667431,
+          -79.75179906392869
+        ],
+        [
+          8.887231357923342,
+          -79.75543628715005
+        ]
+      ],
+      "valid_fraction": 0.959,
+      "sector": "Barrio Colón"
+    },
+    {
+      "area_ha": 2.5,
+      "ndvi_before": 0.53,
+      "ndvi_after": 0.35,
+      "mean_drop": 0.177,
+      "confidence": 0.77,
+      "level": "media",
+      "lat": 8.889025,
+      "lng": -79.750975,
+      "coords": [
+        [
+          8.890836393459617,
+          -79.75178681793986
+        ],
+        [
+          8.890830908409773,
+          -79.75015005313259
+        ],
+        [
+          8.887213716883952,
+          -79.75016231516922
+        ],
+        [
+          8.887219199667431,
+          -79.75179906392869
+        ]
+      ],
+      "valid_fraction": 0.686,
+      "sector": "Puerto Caimito"
+    }
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "area_ha": 0.32,
+      "ndvi_before": 0.676,
+      "ndvi_after": 0.763,
+      "mean_drop": -0.087,
+      "valid_fraction": 0.997,
+      "loss_pixels": 32
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "area_ha": 1.26,
+      "ndvi_before": 0.632,
+      "ndvi_after": 0.639,
+      "mean_drop": -0.007,
+      "valid_fraction": 0.976,
+      "loss_pixels": 126
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "area_ha": 0.27,
+      "ndvi_before": 0.494,
+      "ndvi_after": 0.547,
+      "mean_drop": -0.053,
+      "valid_fraction": 0.951,
+      "loss_pixels": 27
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "area_ha": 0.34,
+      "ndvi_before": 0.481,
+      "ndvi_after": 0.545,
+      "mean_drop": -0.065,
+      "valid_fraction": 0.928,
+      "loss_pixels": 34
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "area_ha": 0.65,
+      "ndvi_before": 0.611,
+      "ndvi_after": 0.64,
+      "mean_drop": -0.029,
+      "valid_fraction": 0.706,
+      "loss_pixels": 65
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "area_ha": 1.57,
+      "ndvi_before": 0.596,
+      "ndvi_after": 0.589,
+      "mean_drop": 0.007,
+      "valid_fraction": 0.838,
+      "loss_pixels": 157
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "area_ha": 0.48,
+      "ndvi_before": 0.478,
+      "ndvi_after": 0.556,
+      "mean_drop": -0.078,
+      "valid_fraction": 0.871,
+      "loss_pixels": 48
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.574,
+      "ndvi_after": 0.711,
+      "mean_drop": -0.137,
+      "valid_fraction": 0.936,
+      "loss_pixels": 0
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "area_ha": 0.48,
+      "ndvi_before": 0.664,
+      "ndvi_after": 0.68,
+      "mean_drop": -0.016,
+      "valid_fraction": 0.967,
+      "loss_pixels": 48
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "area_ha": 0.05,
+      "ndvi_before": 0.53,
+      "ndvi_after": 0.577,
+      "mean_drop": -0.046,
+      "valid_fraction": 0.965,
+      "loss_pixels": 5
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "area_ha": 0.02,
+      "ndvi_before": 0.525,
+      "ndvi_after": 0.614,
+      "mean_drop": -0.089,
+      "valid_fraction": 0.935,
+      "loss_pixels": 2
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "area_ha": 0.05,
+      "ndvi_before": 0.437,
+      "ndvi_after": 0.571,
+      "mean_drop": -0.134,
+      "valid_fraction": 0.898,
+      "loss_pixels": 5
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "area_ha": 0.44,
+      "ndvi_before": 0.561,
+      "ndvi_after": 0.603,
+      "mean_drop": -0.042,
+      "valid_fraction": 0.801,
+      "loss_pixels": 44
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "area_ha": 0.33,
+      "ndvi_before": 0.576,
+      "ndvi_after": 0.663,
+      "mean_drop": -0.087,
+      "valid_fraction": 0.82,
+      "loss_pixels": 33
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "area_ha": 0.16,
+      "ndvi_before": 0.425,
+      "ndvi_after": 0.533,
+      "mean_drop": -0.108,
+      "valid_fraction": 0.407,
+      "loss_pixels": 16
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "area_ha": 0.37,
+      "ndvi_before": 0.571,
+      "ndvi_after": 0.591,
+      "mean_drop": -0.02,
+      "valid_fraction": 0.822,
+      "loss_pixels": 37
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "area_ha": 0.64,
+      "ndvi_before": 0.48,
+      "ndvi_after": 0.462,
+      "mean_drop": 0.018,
+      "valid_fraction": 0.929,
+      "loss_pixels": 64
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "area_ha": 0.2,
+      "ndvi_before": 0.528,
+      "ndvi_after": 0.536,
+      "mean_drop": -0.009,
+      "valid_fraction": 0.863,
+      "loss_pixels": 20
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "area_ha": 0.76,
+      "ndvi_before": 0.527,
+      "ndvi_after": 0.52,
+      "mean_drop": 0.007,
+      "valid_fraction": 0.571,
+      "loss_pixels": 76
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "area_ha": 0.0,
+      "ndvi_before": 0.493,
+      "ndvi_after": 0.603,
+      "mean_drop": -0.109,
+      "valid_fraction": 0.491,
+      "loss_pixels": 0
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "area_ha": 1.18,
+      "ndvi_before": 0.483,
+      "ndvi_after": 0.481,
+      "mean_drop": 0.002,
+      "valid_fraction": 0.745,
+      "loss_pixels": 118
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "area_ha": 0.16,
+      "ndvi_before": 0.525,
+      "ndvi_after": 0.588,
+      "mean_drop": -0.063,
+      "valid_fraction": 0.834,
+      "loss_pixels": 16
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "area_ha": 0.12,
+      "ndvi_before": 0.384,
+      "ndvi_after": 0.523,
+      "mean_drop": -0.139,
+      "valid_fraction": 0.292,
+      "loss_pixels": 12
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.341,
+      "ndvi_after": 0.512,
+      "mean_drop": -0.171,
+      "valid_fraction": 0.303,
+      "loss_pixels": 0
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "area_ha": 0.52,
+      "ndvi_before": 0.498,
+      "ndvi_after": 0.519,
+      "mean_drop": -0.021,
+      "valid_fraction": 0.825,
+      "loss_pixels": 52
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "area_ha": 0.17,
+      "ndvi_before": 0.446,
+      "ndvi_after": 0.454,
+      "mean_drop": -0.008,
+      "valid_fraction": 0.594,
+      "loss_pixels": 17
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "area_ha": 0.02,
+      "ndvi_before": 0.422,
+      "ndvi_after": 0.449,
+      "mean_drop": -0.027,
+      "valid_fraction": 0.659,
+      "loss_pixels": 2
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "area_ha": 0.08,
+      "ndvi_before": 0.386,
+      "ndvi_after": 0.524,
+      "mean_drop": -0.138,
+      "valid_fraction": 0.448,
+      "loss_pixels": 8
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "area_ha": 0.02,
+      "ndvi_before": 0.429,
+      "ndvi_after": 0.548,
+      "mean_drop": -0.12,
+      "valid_fraction": 0.587,
+      "loss_pixels": 2
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "area_ha": 2.63,
+      "ndvi_before": 0.701,
+      "ndvi_after": 0.707,
+      "mean_drop": -0.006,
+      "valid_fraction": 0.889,
+      "loss_pixels": 263
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "area_ha": 6.93,
+      "ndvi_before": 0.654,
+      "ndvi_after": 0.541,
+      "mean_drop": 0.113,
+      "valid_fraction": 0.929,
+      "loss_pixels": 693
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.319,
+      "ndvi_after": 0.542,
+      "mean_drop": -0.223,
+      "valid_fraction": 0.249,
+      "loss_pixels": 0
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "area_ha": 0.52,
+      "ndvi_before": 0.446,
+      "ndvi_after": 0.573,
+      "mean_drop": -0.127,
+      "valid_fraction": 0.707,
+      "loss_pixels": 52
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "area_ha": 0.29,
+      "ndvi_before": 0.349,
+      "ndvi_after": 0.334,
+      "mean_drop": 0.015,
+      "valid_fraction": 0.263,
+      "loss_pixels": 29
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "area_ha": 0.25,
+      "ndvi_before": 0.448,
+      "ndvi_after": 0.472,
+      "mean_drop": -0.023,
+      "valid_fraction": 0.744,
+      "loss_pixels": 25
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "area_ha": 0.05,
+      "ndvi_before": 0.475,
+      "ndvi_after": 0.528,
+      "mean_drop": -0.053,
+      "valid_fraction": 0.772,
+      "loss_pixels": 5
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "area_ha": 0.2,
+      "ndvi_before": 0.373,
+      "ndvi_after": 0.434,
+      "mean_drop": -0.062,
+      "valid_fraction": 0.608,
+      "loss_pixels": 20
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "area_ha": 5.28,
+      "ndvi_before": 0.761,
+      "ndvi_after": 0.668,
+      "mean_drop": 0.093,
+      "valid_fraction": 0.922,
+      "loss_pixels": 528
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "area_ha": 10.02,
+      "ndvi_before": 0.802,
+      "ndvi_after": 0.466,
+      "mean_drop": 0.336,
+      "valid_fraction": 0.959,
+      "loss_pixels": 1002
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "area_ha": 2.5,
+      "ndvi_before": 0.526,
+      "ndvi_after": 0.35,
+      "mean_drop": 0.177,
+      "valid_fraction": 0.686,
+      "loss_pixels": 250
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "area_ha": 0.04,
+      "ndvi_before": 0.359,
+      "ndvi_after": 0.402,
+      "mean_drop": -0.043,
+      "valid_fraction": 0.164,
+      "loss_pixels": 4
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "area_ha": 0.3,
+      "ndvi_before": 0.434,
+      "ndvi_after": 0.53,
+      "mean_drop": -0.095,
+      "valid_fraction": 0.78,
+      "loss_pixels": 30
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "area_ha": 0.06,
+      "ndvi_before": 0.428,
+      "ndvi_after": 0.492,
+      "mean_drop": -0.064,
+      "valid_fraction": 0.839,
+      "loss_pixels": 6
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "area_ha": 0.28,
+      "ndvi_before": 0.466,
+      "ndvi_after": 0.486,
+      "mean_drop": -0.02,
+      "valid_fraction": 0.629,
+      "loss_pixels": 28
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "area_ha": 0.24,
+      "ndvi_before": 0.462,
+      "ndvi_after": 0.486,
+      "mean_drop": -0.024,
+      "valid_fraction": 0.801,
+      "loss_pixels": 24
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "area_ha": 0.24,
+      "ndvi_before": 0.494,
+      "ndvi_after": 0.513,
+      "mean_drop": -0.019,
+      "valid_fraction": 0.376,
+      "loss_pixels": 24
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "area_ha": 0.05,
+      "ndvi_before": 0.748,
+      "ndvi_after": 0.806,
+      "mean_drop": -0.058,
+      "valid_fraction": 0.973,
+      "loss_pixels": 5
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "area_ha": 0.63,
+      "ndvi_before": 0.786,
+      "ndvi_after": 0.785,
+      "mean_drop": 0.002,
+      "valid_fraction": 0.999,
+      "loss_pixels": 63
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "area_ha": 0.09,
+      "ndvi_before": 0.423,
+      "ndvi_after": 0.459,
+      "mean_drop": -0.035,
+      "valid_fraction": 0.673,
+      "loss_pixels": 9
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "area_ha": 0.03,
+      "ndvi_before": 0.409,
+      "ndvi_after": 0.468,
+      "mean_drop": -0.06,
+      "valid_fraction": 0.698,
+      "loss_pixels": 3
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "area_ha": 0.0,
+      "ndvi_before": 0.492,
+      "ndvi_after": 0.55,
+      "mean_drop": -0.058,
+      "valid_fraction": 0.571,
+      "loss_pixels": 0
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "area_ha": 0.03,
+      "ndvi_before": 0.349,
+      "ndvi_after": 0.384,
+      "mean_drop": -0.036,
+      "valid_fraction": 0.282,
+      "loss_pixels": 3
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "area_ha": 0.05,
+      "ndvi_before": 0.474,
+      "ndvi_after": 0.567,
+      "mean_drop": -0.093,
+      "valid_fraction": 0.39,
+      "loss_pixels": 5
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "area_ha": 0.01,
+      "ndvi_before": 0.537,
+      "ndvi_after": 0.572,
+      "mean_drop": -0.035,
+      "valid_fraction": 0.52,
+      "loss_pixels": 1
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "area_ha": 0.11,
+      "ndvi_before": 0.652,
+      "ndvi_after": 0.65,
+      "mean_drop": 0.002,
+      "valid_fraction": 0.537,
+      "loss_pixels": 11
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "area_ha": 0.05,
+      "ndvi_before": 0.686,
+      "ndvi_after": 0.723,
+      "mean_drop": -0.037,
+      "valid_fraction": 0.736,
+      "loss_pixels": 5
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "area_ha": 0.05,
+      "ndvi_before": 0.459,
+      "ndvi_after": 0.484,
+      "mean_drop": -0.025,
+      "valid_fraction": 0.719,
+      "loss_pixels": 5
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "area_ha": 0.02,
+      "ndvi_before": 0.592,
+      "ndvi_after": 0.64,
+      "mean_drop": -0.048,
+      "valid_fraction": 0.91,
+      "loss_pixels": 2
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "area_ha": 0.0,
+      "ndvi_before": 0.542,
+      "ndvi_after": 0.616,
+      "mean_drop": -0.073,
+      "valid_fraction": 0.705,
+      "loss_pixels": 0
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "area_ha": 0.49,
+      "ndvi_before": 0.562,
+      "ndvi_after": 0.571,
+      "mean_drop": -0.01,
+      "valid_fraction": 0.713,
+      "loss_pixels": 49
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "area_ha": 0.09,
+      "ndvi_before": 0.512,
+      "ndvi_after": 0.551,
+      "mean_drop": -0.039,
+      "valid_fraction": 0.585,
+      "loss_pixels": 9
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "area_ha": 0.0,
+      "ndvi_before": 0.3,
+      "ndvi_after": 0.327,
+      "mean_drop": -0.027,
+      "valid_fraction": 0.339,
+      "loss_pixels": 0
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "area_ha": 0.0,
+      "ndvi_before": 0.285,
+      "ndvi_after": 0.266,
+      "mean_drop": 0.018,
+      "valid_fraction": 0.333,
+      "loss_pixels": 0
+    },
+    {
+      "row": 7,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.31,
+      "ndvi_after": 0.337,
+      "mean_drop": -0.027,
+      "valid_fraction": 0.242,
+      "loss_pixels": 0
+    }
+  ]
+}

@@ -1,0 +1,879 @@
+{
+  "place": "Santa Rita",
+  "slug": "santa_rita",
+  "district": "La Chorrera",
+  "bbox": [
+    -79.9217,
+    8.8669,
+    -79.8947,
+    8.8939
+  ],
+  "area_ha": 891.02,
+  "loss_ha": 15.91,
+  "period_before": "2023-01-01 a 2023-04-30",
+  "period_after": "2025-01-01 a 2025-04-30",
+  "period": "2023-01-01 a 2023-04-30 → 2025-01-01 a 2025-04-30",
+  "scenes_before": 5,
+  "scenes_after": 5,
+  "scenes": "5 antes / 5 después",
+  "ndvi_before": 0.607,
+  "ndvi_after": 0.667,
+  "mean_drop": -0.06,
+  "date": "2025-04-18",
+  "source": "Sentinel-2 L2A (Earth Search / AWS Open Data)",
+  "method": "Mediana NDVI estacional, máscara SCL y umbral de cambio",
+  "alerts": [
+    {
+      "area_ha": 1.04,
+      "ndvi_before": 0.67,
+      "ndvi_after": 0.64,
+      "mean_drop": 0.033,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.888476,
+      "lng": -79.895435,
+      "coords": [
+        [
+          8.890287175554358,
+          -79.89624815766611
+        ],
+        [
+          8.890282325112766,
+          -79.8946113099761
+        ],
+        [
+          8.886664944798063,
+          -79.89462215423475
+        ],
+        [
+          8.886669793235283,
+          -79.89625898587464
+        ]
+      ],
+      "valid_fraction": 0.999,
+      "sector": "Santa Rita"
+    },
+    {
+      "area_ha": 1.97,
+      "ndvi_before": 0.73,
+      "ndvi_after": 0.67,
+      "mean_drop": 0.055,
+      "confidence": 0.58,
+      "level": "baja",
+      "lat": 8.881302,
+      "lng": -79.916281,
+      "coords": [
+        [
+          8.8831163433665,
+          -79.91809410560394
+        ],
+        [
+          8.883105776463164,
+          -79.91445671159951
+        ],
+        [
+          8.879488370647698,
+          -79.9144673524543
+        ],
+        [
+          8.879498933180976,
+          -79.91810471082076
+        ]
+      ],
+      "valid_fraction": 0.998,
+      "sector": "Santa Rita"
+    },
+    {
+      "area_ha": 2.41,
+      "ndvi_before": 0.64,
+      "ndvi_after": 0.63,
+      "mean_drop": 0.01,
+      "confidence": 0.55,
+      "level": "media",
+      "lat": 8.874046,
+      "lng": -79.909027,
+      "coords": [
+        [
+          8.875860370536135,
+          -79.91084067056524
+        ],
+        [
+          8.875849741531983,
+          -79.90720335685188
+        ],
+        [
+          8.872232343076035,
+          -79.90721405990618
+        ],
+        [
+          8.872242967680975,
+          -79.9108513380122
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Santa Rita"
+    },
+    {
+      "area_ha": 6.19,
+      "ndvi_before": 0.66,
+      "ndvi_after": 0.54,
+      "mean_drop": 0.121,
+      "confidence": 0.68,
+      "level": "alta",
+      "lat": 8.870418,
+      "lng": -79.905401,
+      "coords": [
+        [
+          8.872232343076035,
+          -79.90721405990618
+        ],
+        [
+          8.872221683065646,
+          -79.90357678633772
+        ],
+        [
+          8.868604288311623,
+          -79.90358752044648
+        ],
+        [
+          8.868614943908218,
+          -79.90722475842291
+        ]
+      ],
+      "valid_fraction": 0.995,
+      "sector": "Santa Rita"
+    },
+    {
+      "area_ha": 1.39,
+      "ndvi_before": 0.55,
+      "ndvi_after": 0.53,
+      "mean_drop": 0.025,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.870408,
+      "lng": -79.901764,
+      "coords": [
+        [
+          8.872221683065646,
+          -79.90357678633772
+        ],
+        [
+          8.872210987650027,
+          -79.89993951732191
+        ],
+        [
+          8.868593597324452,
+          -79.89995028702246
+        ],
+        [
+          8.868604288311623,
+          -79.90358752044648
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Santa Rita"
+    },
+    {
+      "area_ha": 1.67,
+      "ndvi_before": 0.62,
+      "ndvi_after": 0.57,
+      "mean_drop": 0.054,
+      "confidence": 0.58,
+      "level": "baja",
+      "lat": 8.867793,
+      "lng": -79.919958,
+      "coords": [
+        [
+          8.868657212384615,
+          -79.9217737555511
+        ],
+        [
+          8.868646698352439,
+          -79.91813649951588
+        ],
+        [
+          8.866928427250649,
+          -79.91814152901844
+        ],
+        [
+          8.866938939214156,
+          -79.92177876815232
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Los Díaz"
+    },
+    {
+      "area_ha": 1.24,
+      "ndvi_before": 0.62,
+      "ndvi_after": 0.64,
+      "mean_drop": -0.019,
+      "confidence": 0.55,
+      "level": "baja",
+      "lat": 8.867782,
+      "lng": -79.91632,
+      "coords": [
+        [
+          8.868646698352439,
+          -79.91813649951588
+        ],
+        [
+          8.86863614892884,
+          -79.91449924797271
+        ],
+        [
+          8.86691787990268,
+          -79.91450429437651
+        ],
+        [
+          8.866928427250649,
+          -79.91814152901844
+        ]
+      ],
+      "valid_fraction": 1.0,
+      "sector": "Santa Rita"
+    }
+  ],
+  "cells": [
+    {
+      "row": 0,
+      "col": 0,
+      "area_ha": 0.02,
+      "ndvi_before": 0.773,
+      "ndvi_after": 0.779,
+      "mean_drop": -0.006,
+      "valid_fraction": 1.0,
+      "loss_pixels": 2
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "area_ha": 0.94,
+      "ndvi_before": 0.802,
+      "ndvi_after": 0.77,
+      "mean_drop": 0.031,
+      "valid_fraction": 1.0,
+      "loss_pixels": 94
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "area_ha": 0.13,
+      "ndvi_before": 0.582,
+      "ndvi_after": 0.665,
+      "mean_drop": -0.083,
+      "valid_fraction": 1.0,
+      "loss_pixels": 13
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "area_ha": 0.0,
+      "ndvi_before": 0.51,
+      "ndvi_after": 0.647,
+      "mean_drop": -0.137,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "area_ha": 0.03,
+      "ndvi_before": 0.596,
+      "ndvi_after": 0.668,
+      "mean_drop": -0.072,
+      "valid_fraction": 1.0,
+      "loss_pixels": 3
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "area_ha": 0.01,
+      "ndvi_before": 0.664,
+      "ndvi_after": 0.733,
+      "mean_drop": -0.069,
+      "valid_fraction": 0.996,
+      "loss_pixels": 1
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "area_ha": 0.18,
+      "ndvi_before": 0.625,
+      "ndvi_after": 0.723,
+      "mean_drop": -0.098,
+      "valid_fraction": 0.989,
+      "loss_pixels": 18
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "area_ha": 0.23,
+      "ndvi_before": 0.698,
+      "ndvi_after": 0.739,
+      "mean_drop": -0.041,
+      "valid_fraction": 0.993,
+      "loss_pixels": 23
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "area_ha": 0.0,
+      "ndvi_before": 0.734,
+      "ndvi_after": 0.792,
+      "mean_drop": -0.059,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "area_ha": 0.4,
+      "ndvi_before": 0.797,
+      "ndvi_after": 0.791,
+      "mean_drop": 0.006,
+      "valid_fraction": 1.0,
+      "loss_pixels": 40
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "area_ha": 0.21,
+      "ndvi_before": 0.603,
+      "ndvi_after": 0.655,
+      "mean_drop": -0.052,
+      "valid_fraction": 1.0,
+      "loss_pixels": 21
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "area_ha": 0.2,
+      "ndvi_before": 0.509,
+      "ndvi_after": 0.645,
+      "mean_drop": -0.137,
+      "valid_fraction": 1.0,
+      "loss_pixels": 20
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "area_ha": 0.0,
+      "ndvi_before": 0.624,
+      "ndvi_after": 0.733,
+      "mean_drop": -0.109,
+      "valid_fraction": 0.999,
+      "loss_pixels": 0
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "area_ha": 0.02,
+      "ndvi_before": 0.555,
+      "ndvi_after": 0.649,
+      "mean_drop": -0.094,
+      "valid_fraction": 0.989,
+      "loss_pixels": 2
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "area_ha": 0.05,
+      "ndvi_before": 0.539,
+      "ndvi_after": 0.667,
+      "mean_drop": -0.127,
+      "valid_fraction": 0.969,
+      "loss_pixels": 5
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "area_ha": 1.04,
+      "ndvi_before": 0.673,
+      "ndvi_after": 0.64,
+      "mean_drop": 0.033,
+      "valid_fraction": 0.999,
+      "loss_pixels": 104
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "area_ha": 0.1,
+      "ndvi_before": 0.699,
+      "ndvi_after": 0.756,
+      "mean_drop": -0.057,
+      "valid_fraction": 1.0,
+      "loss_pixels": 10
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "area_ha": 0.02,
+      "ndvi_before": 0.751,
+      "ndvi_after": 0.789,
+      "mean_drop": -0.038,
+      "valid_fraction": 1.0,
+      "loss_pixels": 2
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "area_ha": 0.0,
+      "ndvi_before": 0.544,
+      "ndvi_after": 0.628,
+      "mean_drop": -0.085,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "area_ha": 0.0,
+      "ndvi_before": 0.642,
+      "ndvi_after": 0.68,
+      "mean_drop": -0.038,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "area_ha": 0.0,
+      "ndvi_before": 0.635,
+      "ndvi_after": 0.715,
+      "mean_drop": -0.08,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "area_ha": 0.08,
+      "ndvi_before": 0.573,
+      "ndvi_after": 0.63,
+      "mean_drop": -0.057,
+      "valid_fraction": 1.0,
+      "loss_pixels": 8
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "area_ha": 0.23,
+      "ndvi_before": 0.512,
+      "ndvi_after": 0.596,
+      "mean_drop": -0.084,
+      "valid_fraction": 0.997,
+      "loss_pixels": 23
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "area_ha": 0.54,
+      "ndvi_before": 0.625,
+      "ndvi_after": 0.699,
+      "mean_drop": -0.075,
+      "valid_fraction": 1.0,
+      "loss_pixels": 54
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "area_ha": 0.25,
+      "ndvi_before": 0.516,
+      "ndvi_after": 0.616,
+      "mean_drop": -0.1,
+      "valid_fraction": 0.987,
+      "loss_pixels": 25
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "area_ha": 1.97,
+      "ndvi_before": 0.728,
+      "ndvi_after": 0.674,
+      "mean_drop": 0.055,
+      "valid_fraction": 0.998,
+      "loss_pixels": 197
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "area_ha": 0.72,
+      "ndvi_before": 0.656,
+      "ndvi_after": 0.702,
+      "mean_drop": -0.046,
+      "valid_fraction": 1.0,
+      "loss_pixels": 72
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "area_ha": 0.0,
+      "ndvi_before": 0.598,
+      "ndvi_after": 0.675,
+      "mean_drop": -0.077,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "area_ha": 0.0,
+      "ndvi_before": 0.66,
+      "ndvi_after": 0.723,
+      "mean_drop": -0.063,
+      "valid_fraction": 0.999,
+      "loss_pixels": 0
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "area_ha": 0.04,
+      "ndvi_before": 0.57,
+      "ndvi_after": 0.647,
+      "mean_drop": -0.076,
+      "valid_fraction": 0.993,
+      "loss_pixels": 4
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "area_ha": 0.01,
+      "ndvi_before": 0.583,
+      "ndvi_after": 0.635,
+      "mean_drop": -0.051,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.622,
+      "ndvi_after": 0.692,
+      "mean_drop": -0.07,
+      "valid_fraction": 0.997,
+      "loss_pixels": 0
+    },
+    {
+      "row": 4,
+      "col": 0,
+      "area_ha": 0.7,
+      "ndvi_before": 0.569,
+      "ndvi_after": 0.603,
+      "mean_drop": -0.034,
+      "valid_fraction": 0.997,
+      "loss_pixels": 70
+    },
+    {
+      "row": 4,
+      "col": 1,
+      "area_ha": 0.19,
+      "ndvi_before": 0.543,
+      "ndvi_after": 0.67,
+      "mean_drop": -0.127,
+      "valid_fraction": 1.0,
+      "loss_pixels": 19
+    },
+    {
+      "row": 4,
+      "col": 2,
+      "area_ha": 0.02,
+      "ndvi_before": 0.582,
+      "ndvi_after": 0.707,
+      "mean_drop": -0.125,
+      "valid_fraction": 0.998,
+      "loss_pixels": 2
+    },
+    {
+      "row": 4,
+      "col": 3,
+      "area_ha": 0.01,
+      "ndvi_before": 0.602,
+      "ndvi_after": 0.708,
+      "mean_drop": -0.105,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 4,
+      "col": 4,
+      "area_ha": 0.09,
+      "ndvi_before": 0.559,
+      "ndvi_after": 0.619,
+      "mean_drop": -0.06,
+      "valid_fraction": 1.0,
+      "loss_pixels": 9
+    },
+    {
+      "row": 4,
+      "col": 5,
+      "area_ha": 0.23,
+      "ndvi_before": 0.498,
+      "ndvi_after": 0.53,
+      "mean_drop": -0.032,
+      "valid_fraction": 1.0,
+      "loss_pixels": 23
+    },
+    {
+      "row": 4,
+      "col": 6,
+      "area_ha": 0.28,
+      "ndvi_before": 0.529,
+      "ndvi_after": 0.584,
+      "mean_drop": -0.055,
+      "valid_fraction": 0.999,
+      "loss_pixels": 28
+    },
+    {
+      "row": 4,
+      "col": 7,
+      "area_ha": 0.01,
+      "ndvi_before": 0.595,
+      "ndvi_after": 0.711,
+      "mean_drop": -0.116,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 5,
+      "col": 0,
+      "area_ha": 0.91,
+      "ndvi_before": 0.591,
+      "ndvi_after": 0.634,
+      "mean_drop": -0.044,
+      "valid_fraction": 1.0,
+      "loss_pixels": 91
+    },
+    {
+      "row": 5,
+      "col": 1,
+      "area_ha": 0.02,
+      "ndvi_before": 0.51,
+      "ndvi_after": 0.678,
+      "mean_drop": -0.168,
+      "valid_fraction": 0.987,
+      "loss_pixels": 2
+    },
+    {
+      "row": 5,
+      "col": 2,
+      "area_ha": 0.0,
+      "ndvi_before": 0.586,
+      "ndvi_after": 0.709,
+      "mean_drop": -0.123,
+      "valid_fraction": 0.999,
+      "loss_pixels": 0
+    },
+    {
+      "row": 5,
+      "col": 3,
+      "area_ha": 2.41,
+      "ndvi_before": 0.638,
+      "ndvi_after": 0.628,
+      "mean_drop": 0.01,
+      "valid_fraction": 1.0,
+      "loss_pixels": 241
+    },
+    {
+      "row": 5,
+      "col": 4,
+      "area_ha": 0.25,
+      "ndvi_before": 0.611,
+      "ndvi_after": 0.646,
+      "mean_drop": -0.036,
+      "valid_fraction": 0.991,
+      "loss_pixels": 25
+    },
+    {
+      "row": 5,
+      "col": 5,
+      "area_ha": 0.16,
+      "ndvi_before": 0.575,
+      "ndvi_after": 0.575,
+      "mean_drop": 0.0,
+      "valid_fraction": 1.0,
+      "loss_pixels": 16
+    },
+    {
+      "row": 5,
+      "col": 6,
+      "area_ha": 0.22,
+      "ndvi_before": 0.597,
+      "ndvi_after": 0.669,
+      "mean_drop": -0.071,
+      "valid_fraction": 1.0,
+      "loss_pixels": 22
+    },
+    {
+      "row": 5,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.551,
+      "ndvi_after": 0.69,
+      "mean_drop": -0.139,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    },
+    {
+      "row": 6,
+      "col": 0,
+      "area_ha": 0.41,
+      "ndvi_before": 0.651,
+      "ndvi_after": 0.688,
+      "mean_drop": -0.038,
+      "valid_fraction": 1.0,
+      "loss_pixels": 41
+    },
+    {
+      "row": 6,
+      "col": 1,
+      "area_ha": 0.94,
+      "ndvi_before": 0.552,
+      "ndvi_after": 0.657,
+      "mean_drop": -0.106,
+      "valid_fraction": 1.0,
+      "loss_pixels": 94
+    },
+    {
+      "row": 6,
+      "col": 2,
+      "area_ha": 0.16,
+      "ndvi_before": 0.596,
+      "ndvi_after": 0.697,
+      "mean_drop": -0.101,
+      "valid_fraction": 1.0,
+      "loss_pixels": 16
+    },
+    {
+      "row": 6,
+      "col": 3,
+      "area_ha": 0.11,
+      "ndvi_before": 0.599,
+      "ndvi_after": 0.668,
+      "mean_drop": -0.069,
+      "valid_fraction": 0.881,
+      "loss_pixels": 11
+    },
+    {
+      "row": 6,
+      "col": 4,
+      "area_ha": 6.19,
+      "ndvi_before": 0.664,
+      "ndvi_after": 0.543,
+      "mean_drop": 0.121,
+      "valid_fraction": 0.995,
+      "loss_pixels": 619
+    },
+    {
+      "row": 6,
+      "col": 5,
+      "area_ha": 1.39,
+      "ndvi_before": 0.554,
+      "ndvi_after": 0.529,
+      "mean_drop": 0.025,
+      "valid_fraction": 1.0,
+      "loss_pixels": 139
+    },
+    {
+      "row": 6,
+      "col": 6,
+      "area_ha": 0.22,
+      "ndvi_before": 0.546,
+      "ndvi_after": 0.645,
+      "mean_drop": -0.099,
+      "valid_fraction": 1.0,
+      "loss_pixels": 22
+    },
+    {
+      "row": 6,
+      "col": 7,
+      "area_ha": 0.02,
+      "ndvi_before": 0.588,
+      "ndvi_after": 0.72,
+      "mean_drop": -0.132,
+      "valid_fraction": 1.0,
+      "loss_pixels": 2
+    },
+    {
+      "row": 7,
+      "col": 0,
+      "area_ha": 1.67,
+      "ndvi_before": 0.62,
+      "ndvi_after": 0.567,
+      "mean_drop": 0.054,
+      "valid_fraction": 1.0,
+      "loss_pixels": 167
+    },
+    {
+      "row": 7,
+      "col": 1,
+      "area_ha": 1.24,
+      "ndvi_before": 0.623,
+      "ndvi_after": 0.642,
+      "mean_drop": -0.019,
+      "valid_fraction": 1.0,
+      "loss_pixels": 124
+    },
+    {
+      "row": 7,
+      "col": 2,
+      "area_ha": 0.78,
+      "ndvi_before": 0.676,
+      "ndvi_after": 0.651,
+      "mean_drop": 0.025,
+      "valid_fraction": 1.0,
+      "loss_pixels": 78
+    },
+    {
+      "row": 7,
+      "col": 3,
+      "area_ha": 0.03,
+      "ndvi_before": 0.763,
+      "ndvi_after": 0.759,
+      "mean_drop": 0.005,
+      "valid_fraction": 1.0,
+      "loss_pixels": 3
+    },
+    {
+      "row": 7,
+      "col": 4,
+      "area_ha": 0.01,
+      "ndvi_before": 0.593,
+      "ndvi_after": 0.65,
+      "mean_drop": -0.056,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 7,
+      "col": 5,
+      "area_ha": 0.58,
+      "ndvi_before": 0.58,
+      "ndvi_after": 0.616,
+      "mean_drop": -0.036,
+      "valid_fraction": 1.0,
+      "loss_pixels": 58
+    },
+    {
+      "row": 7,
+      "col": 6,
+      "area_ha": 0.01,
+      "ndvi_before": 0.578,
+      "ndvi_after": 0.671,
+      "mean_drop": -0.094,
+      "valid_fraction": 1.0,
+      "loss_pixels": 1
+    },
+    {
+      "row": 7,
+      "col": 7,
+      "area_ha": 0.0,
+      "ndvi_before": 0.548,
+      "ndvi_after": 0.619,
+      "mean_drop": -0.072,
+      "valid_fraction": 1.0,
+      "loss_pixels": 0
+    }
+  ]
+}
