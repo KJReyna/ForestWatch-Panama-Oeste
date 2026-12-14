@@ -1,0 +1,10 @@
+.git
+.gitignore
+docs
+entrega
+ml
+server
+analysis
+node_modules
+*.zip
+*.log

@@ -7,3 +7,6 @@ __pycache__/
 .tmp/
 .freebuff/
 *.db
+
+.vercel
+.env*
