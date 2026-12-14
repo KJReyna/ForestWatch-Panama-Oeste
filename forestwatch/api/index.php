@@ -56,16 +56,20 @@ function origin_ok(): bool
     if (!is_array($parts)) {
         return false;
     }
+    // Detrás de un proxy (Vercel, Cloudflare) el HTTPS llega en X-Forwarded-Proto.
+    $forwarded = strtolower(trim(explode(',', $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')[0]));
+    $https = $forwarded === 'https' || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
     $originHost = $parts['host'] ?? '';
-    $originPort = $parts['port'] ?? (($parts['scheme'] ?? 'http') === 'https' ? 443 : 80);
+    $originScheme = $parts['scheme'] ?? ($https ? 'https' : 'http');
+    $originPort = $parts['port'] ?? ($originScheme === 'https' ? 443 : 80);
     $host = $_SERVER['HTTP_HOST'] ?? '';
     $hostName = $host;
-    $hostPort = 80;
+    $hostPort = $https ? 443 : 80;
     if (strpos($host, ':') !== false) {
         [$hostName, $port] = explode(':', $host, 2);
         $hostPort = (int)$port;
     }
-    return strcasecmp($originHost, $hostName) === 0 && (int)$originPort === $hostPort;
+    return strcasecmp($originHost, $hostName) === 0 && (int)$originPort === (int)$hostPort;
 }
 
 function current_user(PDO $db): ?array
