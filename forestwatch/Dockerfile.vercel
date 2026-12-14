@@ -1,0 +1,16 @@
+# Imagen PHP para Vercel (FrankenPHP). Vercel enruta el tráfico al puerto 80.
+FROM dunglas/frankenphp:1-php8.4-alpine
+
+# La base de datos es SQLite: necesita la extensión pdo_sqlite.
+RUN install-php-extensions pdo_sqlite || true
+
+WORKDIR /app
+COPY . /app
+
+# La app necesita escribir la base (reportes, usuarios, sesiones).
+RUN chown -R www-data:www-data /app/api/data && chmod 775 /app/api/data
+
+COPY Caddyfile /etc/caddy/Caddyfile
+ENV PORT=80
+EXPOSE 80
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]

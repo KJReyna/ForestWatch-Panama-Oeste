@@ -1,0 +1,11 @@
+:{$PORT:80} {
+	root * /app
+	encode zstd gzip
+
+	# Las rutas del API viven en api/index.php y leen la variable route.
+	@api path_regexp api ^/api/(.*)$
+	rewrite @api /api/index.php?route={re.api.1}
+
+	index index.html
+	php_server
+}
