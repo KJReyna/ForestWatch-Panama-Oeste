@@ -1,0 +1,15 @@
+# Vercel detecta este archivo en la raíz del repositorio y lo corre como contenedor.
+# La app está en forestwatch/: se copia a /app para que quede en la raíz del sitio.
+FROM dunglas/frankenphp:1-php8.4-alpine
+
+RUN install-php-extensions pdo_sqlite || true
+
+WORKDIR /app
+COPY forestwatch/ /app/
+
+RUN chown -R www-data:www-data /app/api/data && chmod 775 /app/api/data
+
+COPY Caddyfile /etc/caddy/Caddyfile
+ENV PORT=80
+EXPOSE 80
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]
