@@ -2,16 +2,6 @@
 
 Vigilancia de la cobertura vegetal de **Panamá Oeste** con imágenes reales del satélite **Sentinel-2** (2023 vs 2025) y reporte ciudadano.
 
-## Entregables del curso
-
-| Entrega | Archivo |
-|---|---|
-| 1. La app | `forestwatch/index.html` (versión XAMPP/PHP en `xampp-forestwatch/`) |
-| 2. Documento para presentar (resumen 8–12 págs.) | `docs/Documento_Resumen_ForestWatch_Panama.docx` |
-| 3. Documento Informativo Digital | `entrega/Documento_Informativo_Digital_ForestWatch.html` |
-| Presentación del semestral (PPTX) | `entrega/Presentacion_ForestWatch_Panama.pptx` |
-| Guion del video (4–6 min) | `entrega/Guion_Video_ForestWatch.md` |
-
 ## Resultados reales
 
 - 5 zonas: Valle Hermoso (Arraiján), La Chorrera, Capira, Chame y San Carlos.
