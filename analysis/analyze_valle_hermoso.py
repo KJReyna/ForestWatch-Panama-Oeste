@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Analisis real de NDVI para Valle Hermoso, Arraijan, Panama Oeste.
+"""Análisis NDVI con Sentinel-2 para una zona de Panamá Oeste.
 
-Fuente: Sentinel-2 L2A, Earth Search (AWS Open Data).
-No usa datos simulados. Descarga solo la ventana del area de estudio
-mediante lecturas por rango de los COG publicos.
+Lee escenas reales de Earth Search (AWS) y guarda las alertas en la base local.
 """
 
 from __future__ import annotations
@@ -14,6 +12,7 @@ import json
 import os
 import sqlite3
 import sys
+import warnings
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -28,18 +27,23 @@ from rasterio.enums import Resampling
 from rasterio.windows import from_bounds
 from rasterio.warp import transform as warp_transform
 from rasterio.warp import transform_bounds
-import matplotlib
+from matplotlib import colormaps
+
+# Píxeles con nube en todas las escenas: se dejan en blanco sin llenar la terminal.
+warnings.filterwarnings("ignore", message="All-NaN slice encountered")
+warnings.filterwarnings("ignore", message="invalid value encountered in cast")
 
 SEARCH_URL = "https://earth-search.aws.element84.com/v1/search"
-BBOX = [-79.7395, 8.9142, -79.7126, 8.9412]
-PLACE = "Valle Hermoso"
-DISTRICT = "Arraiján"
-SLUG = "valle_hermoso"
-ID_PREFIX = "FW-VH"
+# Se llenan en main() desde los argumentos. Sin zona por defecto.
+BBOX: list[float] | None = None
+PLACE = ""
+DISTRICT = ""
+SLUG = ""
+ID_PREFIX = ""
 TILE = "17PPK"
 PERIOD_BEFORE = ("2023-01-01", "2023-04-30")
 PERIOD_AFTER = ("2025-01-01", "2025-04-30")
-MAX_CLOUD = 20
+MAX_CLOUD = 35
 CELL_METERS = 400
 MAX_SCENES = 5
 CLOUD_CLASSES = {0, 1, 3, 6, 8, 9, 10, 11}
@@ -65,13 +69,13 @@ def search_items(period: tuple[str, str], limit: int) -> list[dict]:
         "bbox": BBOX,
         "datetime": f"{period[0]}T00:00:00Z/{period[1]}T23:59:59Z",
         "limit": limit * 4,
-        "query": {"eo:cloud_cover": {"lt": 35}},
+        "query": {"eo:cloud_cover": {"lt": MAX_CLOUD}},
         "sortby": [{"field": "properties.eo:cloud_cover", "direction": "asc"}],
     }
     res = requests.post(SEARCH_URL, json=body, timeout=40)
     res.raise_for_status()
     items = res.json().get("features", [])
-    # Prefer scenes from the same UTM tile so the pixel grid is identical.
+    # Mismo tile en todas las escenas, para que las imágenes coincidan.
     items = [i for i in items if f"_{TILE}_" in i["id"]]
     scored = []
     for item in items:
@@ -157,10 +161,9 @@ def composite(items: list[dict]) -> dict:
     comp = np.nanmedian(stack, axis=0)
     valid_fraction = valid_stack.mean(axis=0)
     rgb = {}
+    bvalid = np.stack([s["valid"][:rows, :cols] for s in scenes])
     for band in ("red", "green", "blue"):
         bstack = np.stack([s[band][:rows, :cols] for s in scenes])
-        # Mask cloud pixels per scene before median so RGB matches NDVI mask
-        bvalid = np.stack([s["valid"][:rows, :cols] for s in scenes])
         bstack = np.where(bvalid, bstack, np.nan)
         rgb[band] = np.nanmedian(bstack, axis=0)
     return {
@@ -174,17 +177,13 @@ def composite(items: list[dict]) -> dict:
     }
 
 
-SECTOR_BOUNDARY = Path(__file__).resolve().parent.parent / "costa-en-riesgo" / "tools" / "pan_adm3_simple.geojson"
+SECTOR_BOUNDARY = Path(__file__).resolve().parent.parent / "forestwatch" / "data" / "panama_limites.geojson"
 _SECTOR_FEATURES: list[dict] | None = None
 _SECTOR_CACHE: dict[tuple[float, float], str | None] = {}
 
 
 def _pretty_sector(name: str) -> str:
-    name = name.replace("(CAB.)", "").strip()
-    name = name.replace("DEMOSTENES", "DEMÓSTENES")
-    small = {"de", "del", "la", "las", "los", "y", "el", "o"}
-    parts = name.lower().split()
-    return " ".join(p if i and p in small else p.capitalize() for i, p in enumerate(parts))
+    return name.replace("(CAB.)", "").strip()
 
 
 def _in_ring(x: float, y: float, ring: list) -> bool:
@@ -213,6 +212,9 @@ def locate_sector(lat: float, lng: float) -> str | None:
             _SECTOR_FEATURES = []
     result = None
     for feature in _SECTOR_FEATURES:
+        props = feature.get("properties", {})
+        if props.get("level") != "corregimiento":
+            continue
         geom = feature.get("geometry") or {}
         coords = geom.get("coordinates")
         if not coords:
@@ -224,7 +226,7 @@ def locate_sector(lat: float, lng: float) -> str | None:
         else:
             continue
         if hit:
-            result = _pretty_sector(feature.get("properties", {}).get("shapeName", ""))
+            result = _pretty_sector(props.get("name", ""))
             break
     _SECTOR_CACHE[key] = result
     return result
@@ -236,8 +238,7 @@ def cell_alerts(before: dict, after: dict) -> tuple[list[dict], list[dict]]:
     rows, cols = b.shape
     cell_px = max(1, int(round(CELL_METERS / 10)))
     transform = before["transform"]
-    # transform ya es la transformacion de la ventana recortada: no aplicar
-    # otra vez el desplazamiento de la ventana original.
+    # window_transform ya incluye el desplazamiento de la ventana.
     west = float(transform.c)
     north = float(transform.f)
     east = west + cols * float(transform.a)
@@ -321,16 +322,16 @@ def stats(composite_result: dict) -> dict:
 
 def save_png(array: np.ndarray, path: Path, kind: str = "ndvi") -> None:
     if kind == "ndvi":
-        cmap = matplotlib.colormaps["RdYlGn"]
+        cmap = colormaps["RdYlGn"]
         data = np.clip(array, 0, 0.9) / 0.9
         rgba = cmap(data, bytes=True)
         rgba[..., 3] = np.where(np.isfinite(array), 255, 0)
         img = Image.fromarray(rgba, "RGBA")
     elif kind == "rgb":
-        # True-colour composite from B04/B03/B02 medians (array is HxWx3 uint8-ready)
+        # imagen RGB verdadera ya escalada
         img = Image.fromarray(array, "RGB")
     else:
-        cmap = matplotlib.colormaps["RdBu"]
+        cmap = colormaps["RdBu"]
         data = np.clip((-array + 0.3) / 0.6, 0, 1)
         rgba = cmap(data, bytes=True)
         rgba[..., 3] = np.where(np.isfinite(array), 255, 0)
@@ -341,10 +342,7 @@ def save_png(array: np.ndarray, path: Path, kind: str = "ndvi") -> None:
 
 
 def rgb_composite(comp: dict) -> np.ndarray:
-    """True-colour (red, green, blue) uint8 from masked medians; blue uses
-    the red band scaled (Sentinel-2 blue B02 is not read, so we reuse the
-    green band darkened to keep colours natural-ish). Better: use nir as
-    a guard — where vegetation is dense, darken green slightly."""
+    """Imagen RGB en uint8, lista para guardar como PNG."""
     r = comp["rgb"]["red"].astype("float32")
     g = comp["rgb"]["green"].astype("float32")
     b = comp["rgb"]["blue"].astype("float32")
@@ -402,7 +400,6 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE analysis_runs ADD COLUMN date TEXT")
     if "slug" not in run_cols:
         conn.execute("ALTER TABLE analysis_runs ADD COLUMN slug TEXT")
-    conn.execute("UPDATE analysis_runs SET slug = 'valle_hermoso' WHERE slug IS NULL AND place = 'Valle Hermoso'")
 
 
 def update_database(db_path: Path, result: dict, alerts: list[dict]) -> None:
@@ -460,12 +457,12 @@ def update_database(db_path: Path, result: dict, alerts: list[dict]) -> None:
 def main() -> None:
     global PLACE, DISTRICT, SLUG, ID_PREFIX, TILE, BBOX
     parser = argparse.ArgumentParser()
-    parser.add_argument("--place", default=PLACE, help="Nombre de la zona")
-    parser.add_argument("--district", default=DISTRICT, help="Distrito")
-    parser.add_argument("--slug", default=SLUG, help="Nombre corto para archivos")
-    parser.add_argument("--prefix", default=ID_PREFIX, help="Prefijo de IDs de alerta")
-    parser.add_argument("--tile", default=TILE, help="Cuadricula Sentinel-2")
-    parser.add_argument("--bbox", nargs=4, type=float, metavar=("W", "S", "E", "N"), help="BBox W S E N")
+    parser.add_argument("--place", required=True, help="Nombre de la zona")
+    parser.add_argument("--district", required=True, help="Distrito")
+    parser.add_argument("--slug", required=True, help="Nombre corto para archivos")
+    parser.add_argument("--prefix", required=True, help="Prefijo de IDs de alerta")
+    parser.add_argument("--tile", default=TILE, help="Cuadrícula Sentinel-2")
+    parser.add_argument("--bbox", nargs=4, required=True, type=float, metavar=("W", "S", "E", "N"), help="BBox W S E N")
     parser.add_argument("--scenes", type=int, default=MAX_SCENES, help="Escenas por periodo")
     parser.add_argument("--db", action="append", default=[], help="Base SQLite a actualizar (repetible)")
     parser.add_argument("--no-db", action="store_true", help="No actualizar bases")
@@ -476,8 +473,7 @@ def main() -> None:
     SLUG = args.slug
     ID_PREFIX = args.prefix
     TILE = args.tile
-    if args.bbox:
-        BBOX = args.bbox
+    BBOX = args.bbox
 
     print(f"Buscando escenas Sentinel-2 para {PLACE}...")
     before_items = search_items(PERIOD_BEFORE, args.scenes)
